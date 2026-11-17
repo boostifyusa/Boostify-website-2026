@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 
 import { HomePageV2 } from './pages/HomePageV2';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { MobileActionBar } from './components/MobileActionBar';
 import { Analytics } from './lib/analytics';
 
 // Lazy load pages for better performance
@@ -140,6 +141,7 @@ export function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
+          <MobileActionBar />
         </ErrorBoundary>
       </Router>
     </HelmetProvider>

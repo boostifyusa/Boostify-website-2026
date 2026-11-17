@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
@@ -12,7 +12,8 @@ import {
   Rocket,
   Bot,
   Factory,
-  ArrowRight
+  ArrowRight,
+  Phone
 } from
   'lucide-react';
 
@@ -85,22 +86,72 @@ const navLinks = [
   }];
 
 
-export function Navigation() {
+// `inkOnPhone`: on phone widths the bar turns ink with a white lockup so it runs
+// straight into a dark hero (the homepage). Desktop is always the white bar.
+export function Navigation({ inkOnPhone = false }: { inkOnPhone?: boolean } = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  // Services start open, as on SmartSites: the most useful links should not hide behind a tap
+  const [svcOpen, setSvcOpen] = useState(true);
+  const { pathname } = useLocation();
+  // Phones on a dark-hero page: the bar is the hero's own surface at the top
+  // (transparent, so it is the same grey, glow and texture), solid ink while
+  // the hero is still under it, then white once white sections take over.
+  // Always solid when it has a colour; never see-through over content.
+  const [phase, setPhase] = useState<'top' | 'dark' | 'light'>('top');
+  useEffect(() => {
+    if (!inkOnPhone) return;
+    const onScroll = () => {
+      // every dark band at the top of the page counts (hero, then the logo band)
+      const heroBottom = Math.max(0, ...[...document.querySelectorAll('[data-nav-dark]')]
+        .filter(el => (el as HTMLElement).offsetHeight > 0)
+        .map(el => el.getBoundingClientRect().bottom));
+      setPhase(window.scrollY < 8 ? 'top' : heroBottom > 68 ? 'dark' : 'light');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  }, [inkOnPhone, pathname]);
+  const ink = isOpen || (inkOnPhone && phase !== 'light');
+  const phoneBar = isOpen
+    ? 'bg-dark border-white/10'
+    : !inkOnPhone || phase === 'light'
+      ? 'bg-white border-gray-light shadow-[0_1px_12px_rgba(17,17,17,0.06)]'
+      : phase === 'top'
+        ? 'bg-transparent border-transparent'
+        : 'bg-dark border-white/10';
+
+  useEffect(() => { setIsOpen(false); }, [pathname]);
+  useEffect(() => { if (!isOpen) setSvcOpen(true); }, [isOpen]);
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [isOpen]);
+
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-light transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-2 z-50">
+      <nav className={`fixed top-0 left-0 w-full z-50 border-b ${phoneBar} md:bg-white md:border-gray-light md:shadow-[0_1px_12px_rgba(17,17,17,0.06)]`}>
+        <div className="max-w-7xl mx-auto pl-4 pr-3 md:px-6 py-3 md:py-4 flex justify-between items-center">
+          <Link to="/" className="flex items-center gap-2 z-50 min-w-0">
+            {ink &&
+              <img
+                src="/Group-116-white.webp"
+                alt="Boostify Logo"
+                width="1184"
+                height="152"
+                fetchPriority="high"
+                className="md:hidden h-[21px] min-[370px]:h-[26px] sm:h-8 w-auto object-contain" />
+            }
             <img
               src="/Group-116.webp"
               alt="Boostify Logo"
               width="1184"
               height="152"
               fetchPriority="high"
-              className="h-8 lg:h-10 w-auto object-contain" />
+              className={`${ink ? 'hidden md:block' : ''} h-[21px] min-[370px]:h-[26px] sm:h-8 lg:h-10 w-auto object-contain`} />
 
           </Link>
 
@@ -247,7 +298,7 @@ export function Navigation() {
                 (559) 785-3834
               </span>
               <span className="text-[8px] font-bold text-orange bg-orange/10 rounded px-1.5 py-0.5 uppercase tracking-widest leading-none">
-                Call · Text
+                Call
               </span>
             </a>
 
@@ -261,192 +312,109 @@ export function Navigation() {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-dark hover:text-orange transition-colors focus:outline-none z-50"
-            aria-label="Toggle menu">
+          {/* Mobile: tap-to-call sits beside the menu so the number is never
+              more than one tap away, then the menu button. */}
+          <div className="md:hidden flex items-center gap-1.5 z-50">
+            <a
+              href="tel:+15597853834"
+              className="inline-flex items-center gap-1.5 h-10 pl-3 pr-3.5 rounded-lg bg-orange text-white text-sm font-bold active:bg-orange-hover"
+              aria-label="Call Boostify USA at (559) 785-3834">
+              <Phone size={15} strokeWidth={2.5} />
+              Call
+            </a>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className={`p-2 hover:text-orange transition-colors focus:outline-none ${ink ? 'text-white' : 'text-dark'}`}
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}>
 
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+              {isOpen ? <X size={26} /> : <Menu size={26} />}
+            </button>
+          </div>
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isOpen &&
-          <>
-            <motion.div
-              initial={{
-                opacity: 0
-              }}
-              animate={{
-                opacity: 1
-              }}
-              exit={{
-                opacity: 0
-              }}
-              onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-dark/50 z-40 md:hidden backdrop-blur-sm" />
-
-            <motion.div
-              initial={{
-                x: '100%'
-              }}
-              animate={{
-                x: 0
-              }}
-              exit={{
-                x: '100%'
-              }}
-              transition={{
-                type: 'spring',
-                damping: 30,
-                stiffness: 300
-              }}
-              className="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-[60] shadow-2xl md:hidden flex flex-col pt-24 px-8 border-l border-gray-light overflow-y-auto">
-
-              <button
-                onClick={() => setIsOpen(false)}
-                className="absolute top-5 right-5 p-2 text-dark hover:text-orange transition-colors focus:outline-none"
-                aria-label="Close menu">
-                <X size={28} />
-              </button>
-
-              <div className="flex flex-col gap-6">
-                <Link
-                  to="/work"
-                  onClick={() => setIsOpen(false)}
-                  className="text-3xl font-bold text-dark hover:text-orange transition-colors tracking-tight">
-
-                  Our Work
-                </Link>
-
-                {/* Mobile Services Accordion */}
-                <div>
+      {/* Mobile menu: a full-screen ink sheet under the header. Services are
+          visible straight away as cards (the accordion hid the most useful
+          links), then the pages, then calling and booking pinned at the bottom
+          where a thumb already is. */}
+      {/* Mobile menu, after the references (Clicks Geek, Hook): a plain list
+          on the header's ink, hairlines between rows, Services opens in place,
+          then the two ways to reach us right under the list. No icons, no
+          descriptions, no cards. */}
+      {isOpen &&
+          <div
+            className="md:hidden fixed inset-0 z-40 bg-dark text-white pt-[67px] overflow-y-auto overscroll-contain"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu">
+            <nav className="px-6 pt-2 pb-8" aria-label="Mobile">
+              <ul className="border-b border-white/10">
+                <li>
                   <button
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="flex items-center justify-between w-full text-3xl font-bold text-dark hover:text-orange transition-colors tracking-tight">
-
+                    type="button"
+                    onClick={() => setSvcOpen(v => !v)}
+                    aria-expanded={svcOpen}
+                    className="w-full flex items-center justify-between py-[18px] text-[22px] font-bold tracking-tight">
                     Services
-                    <ChevronDown
-                      size={20}
-                      className={`transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180 text-orange' : ''}`} />
-
+                    <ChevronDown size={22} strokeWidth={2.25} className={`text-white/60 transition-transform duration-200 ${svcOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  <AnimatePresence>
-                    {mobileServicesOpen &&
-                      <motion.div
-                        initial={{
-                          height: 0,
-                          opacity: 0
-                        }}
-                        animate={{
-                          height: 'auto',
-                          opacity: 1
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0
-                        }}
-                        className="overflow-hidden">
-
-                        <div className="pt-3 pl-2 space-y-1">
-                          {serviceLinks.map((service, i) =>
-                            <Link
-                              key={i}
-                              to={service.href}
-                              onClick={() => setIsOpen(false)}
-                              className="flex items-center gap-3 py-2.5 px-3 rounded-lg hover:bg-light transition-colors">
-
-                              <div className="w-8 h-8 bg-orange/10 rounded-lg flex items-center justify-center text-orange shrink-0">
-                                <service.icon size={16} strokeWidth={2.5} />
-                              </div>
-                              <div>
-                                <div className="text-lg font-bold text-dark">
-                                  {service.name}
-                                </div>
-                                <div className="text-xs text-gray font-medium">
-                                  {service.desc}
-                                </div>
-                              </div>
-                            </Link>
-                          )}
+                  {svcOpen &&
+                    <ul className="pb-4 -mt-1">
+                      {[...serviceLinks, ...industryLinks].map((service) =>
+                        <li key={service.href}>
                           <Link
-                            to="/services"
+                            to={service.href}
                             onClick={() => setIsOpen(false)}
-                            className="block text-sm font-bold text-orange pl-3 pt-2">
-
-                            View All Services →
+                            className="block py-2.5 text-[17px] font-medium text-white/75 active:text-white">
+                            {service.name}
                           </Link>
+                        </li>
+                      )}
+                      <li>
+                        <Link
+                          to="/services"
+                          onClick={() => setIsOpen(false)}
+                          className="inline-flex items-center gap-1.5 pt-2.5 text-[15px] font-bold text-orange">
+                          All services <ArrowRight size={15} strokeWidth={2.5} />
+                        </Link>
+                      </li>
+                    </ul>
+                  }
+                </li>
+                {[
+                  { name: 'Our Work', href: '/work' },
+                  { name: 'Pricing', href: '/#pricing' },
+                  { name: 'About', href: '/about' },
+                  { name: 'Contact', href: '/contact' },
+                ].map(l =>
+                  <li key={l.href} className="border-t border-white/10">
+                    <Link
+                      to={l.href}
+                      onClick={() => setIsOpen(false)}
+                      className="block py-[18px] text-[22px] font-bold tracking-tight active:text-orange">
+                      {l.name}
+                    </Link>
+                  </li>
+                )}
+              </ul>
 
-                          <p className="pl-3 pt-5 pb-1 text-[11px] font-bold uppercase tracking-[0.13em] text-dark/40">Industries</p>
-                          {industryLinks.map((ind) =>
-                            <Link
-                              key={ind.href}
-                              to={ind.href}
-                              onClick={() => setIsOpen(false)}
-                              className="flex items-center gap-3 py-2.5 px-3 rounded-lg hover:bg-light transition-colors">
-
-                              <div className="w-8 h-8 bg-dark rounded-lg flex items-center justify-center text-white shrink-0">
-                                <ind.icon size={16} strokeWidth={2.5} />
-                              </div>
-                              <div>
-                                <div className="text-lg font-bold text-dark leading-tight">
-                                  {ind.name}
-                                </div>
-                                <div className="text-xs text-gray font-medium">
-                                  {ind.desc}
-                                </div>
-                              </div>
-                            </Link>
-                          )}
-                        </div>
-                      </motion.div>
-                    }
-                  </AnimatePresence>
-                </div>
-
-                <Link
-                  to="/about"
-                  onClick={() => setIsOpen(false)}
-                  className="text-3xl font-bold text-dark hover:text-orange transition-colors tracking-tight">
-
-                  About
-                </Link>
+              <div className="mt-8">
                 <Link
                   to="/contact"
                   onClick={() => setIsOpen(false)}
-                  className="text-3xl font-bold text-dark hover:text-orange transition-colors tracking-tight">
-
-                  Contact
+                  className="flex items-center justify-center gap-2 h-14 rounded-lg bg-orange text-white text-[17px] font-bold active:bg-orange-hover">
+                  Book a Free Call <ArrowRight size={19} strokeWidth={2.75} />
                 </Link>
-
-                <div className="h-px bg-gray-light w-full my-2" />
                 <a
                   href="tel:+15597853834"
-                  className="flex items-center gap-2.5">
-
-                  <span className="text-2xl font-black text-dark tracking-tight">
-                    (559) 785-3834
-                  </span>
-                  <span className="text-[8px] font-bold text-orange bg-orange/10 rounded px-1.5 py-0.5 uppercase tracking-widest leading-none">
-                    Call · Text
-                  </span>
+                  className="mt-3 flex items-center justify-center gap-2 h-14 rounded-lg border border-white/25 text-white text-[17px] font-bold active:bg-white/10">
+                  <Phone size={18} strokeWidth={2.5} /> (559) 785-3834
                 </a>
-                <div className="h-px bg-gray-light w-full my-2" />
-                <Link
-                  to="/contact"
-                  onClick={() => setIsOpen(false)}
-                  className="px-6 py-4 bg-orange text-white text-center font-bold text-lg rounded-lg hover:bg-orange-hover transition-colors shadow-lg">
-
-                  Book a Free Call
-                </Link>
               </div>
-            </motion.div>
-          </>
-        }
-      </AnimatePresence>
+            </nav>
+          </div>
+      }
     </>);
 
 }

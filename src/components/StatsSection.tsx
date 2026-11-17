@@ -23,7 +23,7 @@ export function StatsSection() {
     <section className="py-20 px-6 bg-orange text-white relative overflow-hidden">
       {/* Subtle Dot Pattern */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.08]"
+        className="hidden md:block absolute inset-0 pointer-events-none opacity-[0.08]"
         style={{
           backgroundImage:
           'radial-gradient(circle, white 1px, transparent 1px)',

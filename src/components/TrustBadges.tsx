@@ -77,7 +77,7 @@ export function TrustBadges() {
         <p className="text-xs font-bold text-gray uppercase tracking-[0.25em] text-center mb-10">
           Trusted by Organizations You Know
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-x-12 md:gap-x-20 gap-y-8">
+        <div className="grid grid-cols-2 place-items-center gap-x-6 gap-y-7 md:flex md:flex-wrap md:justify-center md:items-center md:gap-x-20 md:gap-y-8">
           {logos.map((logo) => (
             <img
               key={logo.id}

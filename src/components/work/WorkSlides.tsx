@@ -78,15 +78,25 @@ function PhoneSlides({ items }: { items: PortfolioItem[] }) {
 }
 
 /** Homepage work slides: one client at a time, the real site scrolling in a browser frame. */
+// On phones the strongest mobile builds lead, and the pressure-washing site sits out.
+const PHONE_LEAD = ['apex-films', 'green-and-clean'];
+const PHONE_SKIP = ['triple-c-pressure-washing'];
+const phoneOrder = [
+  ...PHONE_LEAD.map(s => featured.find(p => p.slug === s)).filter((p): p is PortfolioItem => Boolean(p)),
+  ...featured.filter(p => !PHONE_LEAD.includes(p.slug) && !PHONE_SKIP.includes(p.slug)),
+];
+
 export function WorkSlides() {
-  const items = featured;
   const phone = useIsPhone();
+  const items = phone ? phoneOrder : featured;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [dir, setDir] = useState(1);
   const [inView, setInView] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const timer = useRef<number>();
+
+  useEffect(() => { setI(0); }, [phone]);
 
   const go = useCallback((n: number) => {
     setDir(n > i || (i === items.length - 1 && n === 0) ? 1 : -1);

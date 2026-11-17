@@ -9,6 +9,13 @@ import { WorkSlides } from '../components/work/WorkSlides';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { CTASection } from '../components/CTASection';
 import { TrustBadges } from '../components/TrustBadges';
+import { HeroQuoteForm } from '../components/HeroQuoteForm';
+import { PhoneMockup } from '../components/PhoneMockup';
+import { TechMarquee } from '../components/TechMarquee';
+import portfolioMedia from '../data/portfolio-media.json';
+
+// Versioned phone captures (the ?v= hash busts the year-long asset cache when a capture is retaken)
+const phoneShot = (slug: string) => (portfolioMedia as Record<string, { mobile: string | null }>)[slug]?.mobile || `/work/${slug}/mobile.webp`;
 import { Link } from 'react-router-dom';
 import {
     ArrowRight, ArrowLeft, ArrowUpRight, Check, Zap, MapPin,
@@ -641,14 +648,35 @@ export function HomePageV2() {
                 </script>
             </SeoHead>
 
-            <Navigation />
+            <Navigation inkOnPhone />
 
             <main>
                 {/* ─── HERO (Original copy, original backgrounds, original browser mockups) ─── */}
-                <section className="relative pt-24 pb-16 md:pt-32 md:pb-20 px-6 overflow-hidden bg-white">
+                <section data-nav-dark className="relative pt-[6rem] pb-0 md:pt-32 md:pb-20 px-6 overflow-hidden bg-dark md:bg-white">
+                    {/* Phones: ink hero dressed in the brand motifs. Orange topographic
+                        contours (the Valley map texture from the desktop hero), the
+                        "boost signal" rings radiating from the work, a warm glow, and a
+                        little film grain so the ink never reads as flat black. */}
+                    <div className="md:hidden absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+                        <div
+                            className="absolute inset-0 opacity-[0.3]"
+                            style={{
+                                backgroundImage: 'url(/hero-topo-orange.webp)',
+                                backgroundSize: '900px auto',
+                                backgroundPosition: 'center top',
+                                maskImage: 'radial-gradient(70% 42% at 50% 40%, transparent 0%, transparent 58%, rgba(0,0,0,0.55) 80%, #000 100%)',
+                                WebkitMaskImage: 'radial-gradient(70% 42% at 50% 40%, transparent 0%, transparent 58%, rgba(0,0,0,0.55) 80%, #000 100%)',
+                            }}
+                        />
+                        <div className="absolute inset-0" style={{ background: 'radial-gradient(120% 45% at 50% 100%, rgba(232,89,12,0.2) 0%, rgba(232,89,12,0.05) 45%, rgba(17,17,17,0) 75%)' }} />
+                        <div
+                            className="absolute inset-0 opacity-[0.07] mix-blend-overlay"
+                            style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }}
+                        />
+                    </div>
                     {/* Topographic Background Pattern */}
                     <div
-                        className="absolute inset-0 pointer-events-none opacity-[0.4]"
+                        className="hidden md:block absolute inset-0 pointer-events-none opacity-[0.4]"
                         style={{
                             backgroundImage: 'url(/hero-bg-pattern-micro.webp)',
                             backgroundSize: 'cover',
@@ -659,7 +687,7 @@ export function HomePageV2() {
 
                     {/* Radial white fade */}
                     <div
-                        className="absolute inset-0 pointer-events-none"
+                        className="hidden md:block absolute inset-0 pointer-events-none"
                         style={{
                             background: 'radial-gradient(ellipse 60% 50% at 50% 40%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0) 100%)'
                         }}
@@ -667,13 +695,13 @@ export function HomePageV2() {
 
                     <div className="max-w-7xl mx-auto relative z-10">
                         {/* Centered Content */}
-                        <div className="text-center max-w-4xl mx-auto mb-16 relative">
+                        <div className="text-center max-w-4xl mx-auto mb-0 md:mb-16 relative">
                             <motion.h1
                                 suppressHydrationWarning
                                 initial={{ opacity: 1, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5 }}
-                                className="inline-flex items-center gap-2.5 text-xs md:text-sm font-bold uppercase tracking-[0.13em] text-orange-hover mb-8 text-wrap"
+                                className="inline-flex items-center gap-2 md:gap-2.5 text-xs md:text-sm font-bold uppercase tracking-[0.12em] md:tracking-[0.13em] text-orange md:text-orange-hover mb-5 md:mb-8 text-wrap"
                             >
                                 <MapPin size={14} strokeWidth={3} className="shrink-0" />
                                 <span className="md:hidden">Fresno web design, since 2014</span>
@@ -684,11 +712,11 @@ export function HomePageV2() {
                                 suppressHydrationWarning
                                 initial={{ opacity: 1, y: 0 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="text-5xl md:text-6xl lg:text-[5.2rem] font-black text-dark leading-[0.95] tracking-tighter mb-8 max-w-[15ch] mx-auto"
+                                className="text-5xl md:text-6xl lg:text-[5.2rem] font-black text-white md:text-dark leading-[0.95] tracking-tighter mb-6 md:mb-8 max-w-[15ch] mx-auto"
                             >
                                 Fresno Web Design That{' '}
-                                <span className="relative inline-block px-2 isolate">
-                                    <span className="absolute inset-0 bg-orange/20 -skew-y-2 rounded-sm -z-10" />
+                                <span className="relative inline-block md:px-2 isolate">
+                                    <span className="hidden md:block absolute inset-0 bg-orange/20 -skew-y-2 rounded-sm -z-10" />
                                     <motion.span
                                         suppressHydrationWarning
                                         initial={{ opacity: 1 }}
@@ -700,11 +728,25 @@ export function HomePageV2() {
                                 Makes the Phone Ring.
                             </motion.h2>
 
+                            {/* Phones: proof as one plain line under the headline */}
+                            <p className="md:hidden -mt-1 mb-6 flex items-center justify-center gap-2.5 text-[14px] font-semibold text-white/80">
+                                <a href="https://www.google.com/maps?cid=5709723330865512710" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline decoration-white/25 underline-offset-4">
+                                    <span className="flex items-center" aria-hidden="true">
+                                        {[0, 1, 2, 3, 4].map(i => (
+                                            <Star key={i} size={13} className="text-orange" fill="currentColor" strokeWidth={0} />
+                                        ))}
+                                    </span>
+                                    5.0 on Google
+                                </a>
+                                <span className="text-white/30" aria-hidden="true">/</span>
+                                <span>Fresno since 2014</span>
+                            </p>
+
                             <motion.p
                                 suppressHydrationWarning
                                 initial={{ opacity: 1, y: 0 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="text-xl md:text-2xl text-gray font-medium mb-10 leading-relaxed max-w-3xl mx-auto"
+                                className="text-base md:text-2xl text-white/65 md:text-gray font-medium mb-7 md:mb-10 leading-[1.6] md:leading-relaxed max-w-[33ch] md:max-w-3xl mx-auto"
                             >
                                 Web design in Fresno, CA, the rankings, the Google listing, and follow-up
                                 that catches calls you’d otherwise miss. All of it in house, and the
@@ -716,18 +758,36 @@ export function HomePageV2() {
                                 initial={{ opacity: 1, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: 0.3 }}
-                                className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+                                className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-4 md:mb-12"
                             >
                                 <Link
                                     to="/contact"
-                                    className="inline-flex items-center justify-center px-10 py-5 bg-orange text-white text-lg font-bold rounded-lg hover:bg-orange-hover transition-all duration-300 shadow-xl shadow-orange/20 hover:shadow-orange/30 transform hover:-translate-y-1 w-full sm:w-auto"
+                                    className="cta-shine group inline-flex items-center justify-center px-10 py-5 bg-orange text-white text-lg font-bold rounded-lg hover:bg-orange-hover active:scale-[0.98] transition-all duration-300 shadow-xl shadow-orange/20 hover:shadow-orange/30 transform hover:-translate-y-1 w-full sm:w-auto"
                                 >
-                                    Book a Free Call
-                                    <ArrowRight className="ml-2 h-6 w-6" />
+                                    <span className="relative z-10 inline-flex items-center">
+                                        Book a Free Call
+                                        <ArrowRight className="cta-arrow ml-2 h-6 w-6 transition-transform group-hover:translate-x-1" />
+                                    </span>
                                 </Link>
+
+                                {/* Phones: a live line to the owner instead of a second plain button */}
+                                <div className="md:hidden w-full flex items-center gap-3 rounded-xl border border-white/10 bg-[#1a1a1a] p-2.5 pl-3 text-left">
+                                    <a href="tel:+15597853834" className="flex flex-1 min-w-0 items-center gap-3">
+                                        <span className="relative shrink-0">
+                                            <img src="/1733568683912.jpg" alt="Victor Joaquin, owner of Boostify USA" width={200} height={200} className="w-12 h-12 rounded-full object-cover ring-2 ring-white/15" />
+                                        </span>
+                                        <span className="min-w-0">
+                                            <span className="block text-[15px] font-bold text-white leading-tight">Talk to Victor</span>
+                                            <span className="block text-[13px] font-medium text-white/60 tabular-nums">(559) 785-3834</span>
+                                        </span>
+                                    </a>
+                                    <a href="tel:+15597853834" aria-label="Call Victor" className="shrink-0 w-11 h-11 rounded-full bg-white text-dark flex items-center justify-center active:scale-95 transition">
+                                        <Phone size={18} strokeWidth={2.5} />
+                                    </a>
+                                </div>
                                 <a
                                     href="#pricing"
-                                    className="inline-flex items-center justify-center px-10 py-5 bg-white text-dark border-2 border-dark font-bold text-lg rounded-lg hover:bg-dark hover:text-white transition-all duration-300 w-full sm:w-auto"
+                                    className="hidden md:inline-flex items-center justify-center px-10 py-5 bg-white text-dark border-2 border-dark font-bold text-lg rounded-lg hover:bg-dark hover:text-white transition-all duration-300 w-full sm:w-auto"
                                 >
                                     See What It Costs
                                 </a>
@@ -738,7 +798,7 @@ export function HomePageV2() {
                                 initial={{ opacity: 1 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.5, delay: 0.4 }}
-                                className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-bold text-dark uppercase tracking-wide mb-6"
+                                className="hidden md:flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-bold text-dark uppercase tracking-wide mb-6"
                             >
                                 <span className="flex items-center gap-2">
                                     <Check className="w-4 h-4 text-orange" strokeWidth={3} />
@@ -753,14 +813,53 @@ export function HomePageV2() {
                                     No contract
                                 </span>
                             </motion.div>
+
+                            {/* Phones: what removes the risk, then who vouches for us */}
+                            <div className="md:hidden">
+                                <p className="text-[13px] font-semibold text-white/55 mt-4">
+                                    No contract. You own the domain and the code.
+                                </p>
+                                <div className="mt-9 pt-8 border-t border-white/10 flex items-center justify-center gap-7" aria-label="Trusted by">
+                                    <img src="/logos/sba.svg" alt="U.S. Small Business Administration" width={250} height={70} className="h-7 w-auto brightness-0 invert opacity-60" />
+                                    <img src="/logos/fresno-state-white.webp" alt="Fresno State" width={400} height={85} className="h-6 w-auto opacity-70" />
+                                    <img src="/logos/google-partner-white.webp" alt="Google Partner" width={344} height={220} className="h-10 w-auto opacity-70" />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Phones: three real client sites rising out of the hero. Side
+                            phones tuck behind the centre one, about two thirds showing,
+                            so all three stay on screen at 375px. */}
+                        <div className="md:hidden relative h-[318px] mt-10 -mx-6 overflow-hidden" aria-label="Client websites built by Boostify USA">
+                            <PhoneMockup
+                                src={phoneShot('sequoia-air-co')}
+                                alt="Sequoia Air Co. website on a phone, built by Boostify USA"
+                                className="absolute top-12 left-[24%] -translate-x-1/2 w-[148px] -rotate-[7deg] brightness-[0.8]"
+                            />
+                            <PhoneMockup
+                                src={phoneShot('blc-custom-homes')}
+                                alt="BLC Custom Homes website on a phone, built by Boostify USA"
+                                className="absolute top-12 left-[76%] -translate-x-1/2 w-[148px] rotate-[7deg] brightness-[0.8]"
+                            />
+                            <PhoneMockup
+                                src={phoneShot('green-and-clean')}
+                                alt="Green & Clean website on a phone, built by Boostify USA"
+                                bar="dark"
+                                eager
+                                className="absolute top-0 left-1/2 -translate-x-1/2 w-[176px] z-10"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-dark via-dark/70 to-transparent z-20" aria-hidden="true" />
                         </div>
 
                     </div>
                 </section>
 
+                {/* Phones: the platforms band runs straight on from the dark hero */}
+                <TechMarquee className="md:hidden pt-6 pb-12" />
+
                 {/* ─── OVERLAPPING PORTFOLIO MOCKUP + FLOATING BADGES + STATS BAR ─── */}
-                <section className="relative z-20 pb-20 bg-white overflow-x-clip">
-                    <div className="max-w-6xl mx-auto px-6 -mt-10 md:-mt-20 relative">
+                <section className="relative z-20 pb-10 md:pb-20 bg-white overflow-x-clip">
+                    <div className="max-w-6xl mx-auto px-6 md:-mt-20 relative">
                         {/* Floating badges, leave on scroll */}
                         <motion.div
                             suppressHydrationWarning
@@ -802,7 +901,7 @@ export function HomePageV2() {
                             initial={{ opacity: 1, y: 40 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.7, delay: 0.4 }}
-                            className="bg-white rounded-xl border border-gray-light shadow-[0_30px_70px_-30px_rgba(17,17,17,0.45)] mb-16 overflow-hidden relative z-10"
+                            className="hidden md:block bg-white rounded-xl border border-gray-light shadow-[0_30px_70px_-30px_rgba(17,17,17,0.45)] mb-10 md:mb-16 overflow-hidden relative z-10"
                         >
                             {/* Browser chrome. The old version centred the URL field with
                                 mx-auto, which no browser does, and nested a rounded-t-2xl
@@ -836,9 +935,12 @@ export function HomePageV2() {
                             </div>
 
                             <div className="bg-gray-100 aspect-[16/10] w-full overflow-hidden relative">
+                                {/* lazy: this frame is desktop-only, and a lazy image inside a
+                                    hidden parent is never downloaded on phones */}
                                 <img
                                     src="/FTS-Mock.webp"
-                                    fetchPriority="high"
+                                    loading="lazy"
+                                    decoding="async"
                                     alt="Full Throttle Suspension website, built by Boostify USA"
                                     className="absolute inset-0 w-full h-full object-cover object-top"
                                 />
@@ -846,20 +948,22 @@ export function HomePageV2() {
                         </motion.div>
                     </div>
 
+                    {/* Phones: the platforms we build on, moving, right above the stats */}
+
                     {/* Stats Bar */}
-                    <div className="max-w-6xl mx-auto px-6 border-t border-gray-light py-12 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4 bg-white">
-                        <div className="text-center md:text-left flex-1 border-b md:border-b-0 md:border-r border-gray-light pb-8 md:pb-0 md:pr-8">
-                            <div className="text-sm text-gray font-bold tracking-widest uppercase mb-1">Established</div>
+                    <div className="max-w-6xl mx-auto px-6 md:border-t border-gray-light pt-14 pb-10 md:py-12 grid grid-cols-2 md:flex md:flex-row md:items-center md:justify-between gap-y-9 gap-x-4 md:gap-4 bg-white">
+                        <div className="text-center md:text-left flex-1 md:border-r border-gray-light md:pr-8">
+                            <div className="text-[11px] md:text-sm text-gray font-bold tracking-[0.14em] md:tracking-widest uppercase mb-1">Established</div>
                             <div className="text-3xl font-black text-dark tracking-tighter">2014</div>
                         </div>
-                        <div className="text-center md:text-left flex-1 border-b md:border-b-0 md:border-r border-gray-light pb-8 md:pb-0 md:pr-8">
-                            <div className="text-sm text-gray font-bold tracking-widest uppercase mb-1">HQ & Local Reach</div>
+                        <div className="text-center md:text-left flex-1 md:border-r border-gray-light md:pr-8">
+                            <div className="text-[11px] md:text-sm text-gray font-bold tracking-[0.14em] md:tracking-widest uppercase mb-1">HQ & Local Reach</div>
                             <div className="text-3xl font-black text-dark tracking-tighter">
                                 Fresno, CA
                             </div>
                         </div>
-                        <div className="text-center md:text-left flex-1 border-b md:border-b-0 md:border-r border-gray-light pb-8 md:pb-0 md:pr-8">
-                            <div className="text-sm text-gray font-bold tracking-widest uppercase mb-1">Custom builds from</div>
+                        <div className="text-center md:text-left flex-1 md:border-r border-gray-light md:pr-8">
+                            <div className="text-[11px] md:text-sm text-gray font-bold tracking-[0.14em] md:tracking-widest uppercase mb-1">Custom builds from</div>
                             <div className="text-3xl font-black text-dark tracking-tighter">$1,995</div>
                         </div>
                         <div className="text-center md:text-left flex-1">
@@ -885,14 +989,19 @@ export function HomePageV2() {
                 {/* ─── TRUST BADGES ─── */}
                 {/* Was a duplicated inline copy of the shared component with
                     hand-drawn logo approximations. Now the real marks, once. */}
-                <TrustBadges />
+                <div className="hidden md:block">
+                    <TrustBadges />
+                </div>
+
+                {/* ─── SELECTED WORK: live client sites, scrolling in a browser frame ─── */}
+                <WorkSlides />
 
                 {/* ─── SERVICES ───
                     A drag-and-arrow rail rather than a grid. The motion means something:
                     there are seven service pages and they do not fit, so the rail
                     bleeds off the right edge to say so. Card widths vary, which keeps
                     it from reading as another identical card grid. */}
-                <section id="services" className="py-24 md:py-32 px-6 bg-white overflow-hidden">
+                <section id="services" className="py-16 md:py-32 px-6 bg-white overflow-hidden">
                     <div className="max-w-6xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-20 items-end mb-14">
                             <div>
@@ -1035,39 +1144,13 @@ export function HomePageV2() {
                     </div>
                 </section>
 
-                {/* ─── THE SPEC ───
-                    Primitive: a two-column spec sheet on hairline rules. No icons, no
-                    cards, no eyebrow. Reads like documentation, which is the point. */}
-                <section className="py-20 md:py-24 px-6 bg-light">
-                    <div className="max-w-6xl mx-auto">
-                        <h2 className="text-4xl md:text-5xl font-black text-dark tracking-tight max-w-[22ch] mb-5">
-                            What’s included in my website?
-                        </h2>
-                        <p className="lede text-lg text-gray font-medium leading-relaxed max-w-[58ch] mb-14">
-                            Lots of web designers promise fast and mobile-friendly, and few say what that
-                            means. Here is what you get, in plain terms, with the number underneath each one
-                            so you can hold us to it.
-                        </p>
-
-                        <dl className="border-t border-dark/15">
-                            {included.map((item, i) => (
-                                <div key={i} className="grid grid-cols-1 md:grid-cols-[15rem_1fr] gap-2 md:gap-12 py-7 border-b border-dark/10">
-                                    <dt className="text-base font-black text-dark tracking-tight md:pt-0.5">
-                                        {item.title}
-                                    </dt>
-                                    <dd className="text-gray font-medium leading-relaxed max-w-[62ch]">
-                                        {item.body}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </div>
-                </section>
+                {/* ─── TESTIMONIALS (reused) ─── */}
+                <TestimonialsSection />
 
                 {/* ─── PRICING ───
                     Primitive: full-width rows, not a three-card pricing table. Price sits
                     in the left rail at display size; one CTA for the section, not three. */}
-                <section id="pricing" className="py-28 md:py-36 px-6 bg-dark text-white relative overflow-hidden">
+                <section id="pricing" className="py-20 md:py-36 px-6 bg-dark text-white relative overflow-hidden">
                     {/* Dot texture, masked so it fades to nothing before it reaches the
                         copy. CSS rather than an image: this is the section that claims a
                         speed budget, so it should not ship a background download. */}
@@ -1139,10 +1222,20 @@ export function HomePageV2() {
                     </div>
                 </section>
 
+                {/* ─── QUOTE FORM (phones) ─── after the prices, for the visitor who is ready */}
+                <section className="md:hidden px-6 pt-16 pb-14 bg-light">
+                    <div className="max-w-md mx-auto">
+                        <p className="text-center text-xs font-bold uppercase tracking-[0.13em] text-orange-hover mb-12">
+                            Ready for a number?
+                        </p>
+                        <HeroQuoteForm />
+                    </div>
+                </section>
+
                 {/* ─── INDUSTRIES ───
                     The only icon block left on the page, so it earns the icons. Denser
                     and quieter than the two sections above it; heading runs inline. */}
-                <section className="py-16 md:py-20 px-6 bg-white">
+                <section className="py-14 md:py-20 px-6 bg-white">
                     <div className="max-w-6xl mx-auto">
                         <h2 className="text-3xl md:text-4xl font-black text-dark tracking-tight mb-3">
                             Web design for the Fresno businesses we know well.
@@ -1165,17 +1258,90 @@ export function HomePageV2() {
                     </div>
                 </section>
 
-                {/* ─── SELECTED WORK: live client sites, scrolling in a browser frame ─── */}
-                <WorkSlides />
-
                 {/* ─── PROCESS (reused) ─── */}
                 <ProcessSection />
+
+                {/* ─── THE SPEC ───
+                    Primitive: a two-column spec sheet on hairline rules. No icons, no
+                    cards, no eyebrow. Reads like documentation, which is the point. */}
+                <section className="py-14 md:py-24 px-6 bg-light">
+                    <div className="max-w-6xl mx-auto">
+                        <h2 className="text-4xl md:text-5xl font-black text-dark tracking-tight max-w-[22ch] mb-5">
+                            What’s included in my website?
+                        </h2>
+                        <p className="lede text-lg text-gray font-medium leading-relaxed max-w-[58ch] mb-14">
+                            Lots of web designers promise fast and mobile-friendly, and few say what that
+                            means. Here is what you get, in plain terms, with the number underneath each one
+                            so you can hold us to it.
+                        </p>
+
+                        <dl className="border-t border-dark/15">
+                            {included.map((item, i) => (
+                                <div key={i} className="grid grid-cols-1 md:grid-cols-[15rem_1fr] gap-2 md:gap-12 py-7 border-b border-dark/10">
+                                    <dt className="text-base font-black text-dark tracking-tight md:pt-0.5">
+                                        {item.title}
+                                    </dt>
+                                    <dd className="text-gray font-medium leading-relaxed max-w-[62ch]">
+                                        {item.body}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </div>
+                </section>
 
                 {/* ─── STATS (reused, orange bar) ─── */}
                 <StatsSection />
 
+                {/* ─── WORK WE TURN DOWN ───
+                    Each row reads in three beats: the job, why it gets a no, and where
+                    it should go instead. The redirect is the valuable part, so it gets
+                    its own rule and label rather than running on inside the paragraph. */}
+                <section className="py-16 md:py-32 px-6 bg-white">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="mb-16">
+                            <h2 className="text-4xl md:text-5xl font-black text-dark mb-5 tracking-tight max-w-[20ch]">
+                                Web design jobs we turn down, and where to send them.
+                            </h2>
+                            <p className="lede text-lg md:text-xl text-gray font-medium leading-relaxed max-w-[62ch]">
+                                We get asked for these most weeks and we say no, even though it costs us money. Some are better handled by someone else, and we’ll point you there.
+                            </p>
+                        </div>
+
+                        <div className="border-t border-dark/15">
+                            {turndown.map((item, i) => (
+                                <div key={i} className="grid grid-cols-1 md:grid-cols-[1.6rem_1fr] gap-x-5 gap-y-4 py-9 border-b border-dark/10">
+                                    <span
+                                        aria-hidden="true"
+                                        className="hidden md:flex items-center justify-center w-6 h-6 rounded-full border-2 border-dark/20 mt-1"
+                                    >
+                                        <span className="block w-2.5 h-0.5 bg-dark/40 rounded-full" />
+                                    </span>
+
+                                    <div>
+                                        <h3 className="text-xl md:text-2xl font-black text-dark tracking-tight mb-3">
+                                            {item.job}
+                                        </h3>
+                                        <p className="text-gray font-medium leading-relaxed max-w-[64ch] mb-5">
+                                            {item.why}
+                                        </p>
+                                        <div className="border-l-2 border-orange pl-5">
+                                            <p className="text-[0.7rem] font-bold uppercase tracking-[0.13em] text-orange-hover mb-1">
+                                                Instead
+                                            </p>
+                                            <p className="font-bold text-dark leading-relaxed max-w-[58ch]">
+                                                {item.instead}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
                 {/* ─── SERVICE AREA: real geography, and the internal links that were missing ─── */}
-                <section className="py-24 md:py-28 px-6 bg-light">
+                <section className="py-16 md:py-28 px-6 bg-light">
                     <div className="max-w-6xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-16 lg:gap-24 items-start">
                             <div>
@@ -1240,60 +1406,10 @@ export function HomePageV2() {
                 {/* ─── BLOG / SHOWCASE (reused) ─── */}
                 <WorkShowcase />
 
-                {/* ─── TESTIMONIALS (reused) ─── */}
-                <TestimonialsSection />
-
-                {/* ─── WORK WE TURN DOWN ───
-                    Each row reads in three beats: the job, why it gets a no, and where
-                    it should go instead. The redirect is the valuable part, so it gets
-                    its own rule and label rather than running on inside the paragraph. */}
-                <section className="py-24 md:py-32 px-6 bg-white">
-                    <div className="max-w-6xl mx-auto">
-                        <div className="mb-16">
-                            <h2 className="text-4xl md:text-5xl font-black text-dark mb-5 tracking-tight max-w-[20ch]">
-                                Web design jobs we turn down, and where to send them.
-                            </h2>
-                            <p className="lede text-lg md:text-xl text-gray font-medium leading-relaxed max-w-[62ch]">
-                                We get asked for these most weeks and we say no, even though it costs us money. Some are better handled by someone else, and we’ll point you there.
-                            </p>
-                        </div>
-
-                        <div className="border-t border-dark/15">
-                            {turndown.map((item, i) => (
-                                <div key={i} className="grid grid-cols-1 md:grid-cols-[1.6rem_1fr] gap-x-5 gap-y-4 py-9 border-b border-dark/10">
-                                    <span
-                                        aria-hidden="true"
-                                        className="hidden md:flex items-center justify-center w-6 h-6 rounded-full border-2 border-dark/20 mt-1"
-                                    >
-                                        <span className="block w-2.5 h-0.5 bg-dark/40 rounded-full" />
-                                    </span>
-
-                                    <div>
-                                        <h3 className="text-xl md:text-2xl font-black text-dark tracking-tight mb-3">
-                                            {item.job}
-                                        </h3>
-                                        <p className="text-gray font-medium leading-relaxed max-w-[64ch] mb-5">
-                                            {item.why}
-                                        </p>
-                                        <div className="border-l-2 border-orange pl-5">
-                                            <p className="text-[0.7rem] font-bold uppercase tracking-[0.13em] text-orange-hover mb-1">
-                                                Instead
-                                            </p>
-                                            <p className="font-bold text-dark leading-relaxed max-w-[58ch]">
-                                                {item.instead}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
                 {/* ─── HOW TO VET AN AGENCY (including us) ───
                     Heading sits in a left rail so the five questions read straight down
                     one column. Five items in a two-up grid would leave a hole. */}
-                <section className="py-20 md:py-24 px-6 bg-light">
+                <section className="py-14 md:py-24 px-6 bg-light">
                     <div className="max-w-6xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-[19rem_1fr] gap-10 lg:gap-20 items-start">
                             <div className="lg:sticky lg:top-28">
@@ -1325,7 +1441,7 @@ export function HomePageV2() {
                 {/* ─── FAQ ───
                     Native <details> so answers ship in the static HTML. Marker reset
                     covers WebKit too; see faq-details in index.css. */}
-                <section className="py-20 md:py-24 px-6 bg-white">
+                <section className="py-14 md:py-24 px-6 bg-white">
                     <div className="max-w-6xl mx-auto">
                         <h2 className="text-4xl md:text-5xl font-black text-dark tracking-tight max-w-[18ch] mb-12">
                             Fresno web design questions we get every week.
@@ -1333,7 +1449,7 @@ export function HomePageV2() {
 
                         <div className="border-t border-dark/15 max-w-5xl">
                             {faqs.map((faq, i) => (
-                                <details key={i} open className="faq-details group border-b border-dark/10">
+                                <details key={i} open={i === 0} className="faq-details group border-b border-dark/10">
                                     <summary className="flex items-start justify-between gap-6 cursor-pointer py-6 -mx-3 px-3 rounded-md hover:bg-dark/[0.03] transition-colors">
                                         <h3 className="text-lg md:text-xl font-black text-dark tracking-tight max-w-[46ch]">
                                             {faq.q}

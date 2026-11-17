@@ -46,7 +46,13 @@ function PhoneShell({ url, top, className = '', children }: { url?: string; top?
   const light = luminance(top) > 0.55;
   const ink = light ? '#111' : '#fff';
   return (
-    <div className={`relative bg-[#101010] p-[2.4%] rounded-[15.5%/7.1%] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.55)] ring-1 ring-black/50 ${className}`}>
+    <div className={`relative rounded-[15.5%/7.1%] p-[0.9%] bg-[linear-gradient(145deg,#b4b4ba_0%,#5c5c61_14%,#2a2a2d_40%,#1d1d1f_62%,#6e6e74_100%)] ring-1 ring-white/15 shadow-[0_0_0_1px_rgba(0,0,0,0.6),0_40px_80px_-25px_rgba(0,0,0,0.75),0_12px_24px_-12px_rgba(0,0,0,0.5)] ${className}`}>
+      {/* side buttons: action, volume up, volume down, power */}
+      <span className="absolute -left-[1%] top-[16.5%] h-[4.5%] w-[1.3%] rounded-l-sm bg-gradient-to-b from-[#9a9aa0] to-[#3a3a3d]" aria-hidden="true" />
+      <span className="absolute -left-[1%] top-[24%] h-[8%] w-[1.3%] rounded-l-sm bg-gradient-to-b from-[#9a9aa0] to-[#3a3a3d]" aria-hidden="true" />
+      <span className="absolute -left-[1%] top-[33.5%] h-[8%] w-[1.3%] rounded-l-sm bg-gradient-to-b from-[#9a9aa0] to-[#3a3a3d]" aria-hidden="true" />
+      <span className="absolute -right-[1%] top-[25.5%] h-[12%] w-[1.3%] rounded-r-sm bg-gradient-to-b from-[#9a9aa0] to-[#3a3a3d]" aria-hidden="true" />
+      <div className="rounded-[14.8%/6.8%] bg-black p-[1.8%]">
       <div className="wk-phone relative overflow-hidden rounded-[13.6%/6.3%] aspect-[390/844] flex flex-col bg-white">
         <div className="wk-phone-status relative shrink-0 flex items-center justify-between px-[8%]" style={{ height: '5.924%', background: top || '#fff', color: ink }}>
           <span className="font-semibold tracking-tight">9:41</span>
@@ -66,6 +72,9 @@ function PhoneShell({ url, top, className = '', children }: { url?: string; top?
           </div>
           <span className="absolute bottom-[12%] left-1/2 -translate-x-1/2 w-[35%] h-[5%] min-h-[2px] rounded-full bg-black/80" aria-hidden="true" />
         </div>
+        {/* glass sheen */}
+        <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0)_35%)]" aria-hidden="true" />
+      </div>
       </div>
     </div>
   );

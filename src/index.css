@@ -176,3 +176,36 @@ p, li, dd, dt, figcaption { text-wrap: pretty; }
     }
   }
 }
+
+/* ─── Hero CTA motion (phones) ───────────────────────────────────────────
+   A light sweep across the primary button, a slow glow, and an arrow nudge,
+   all on the same 3.6s beat so the button breathes rather than flashes.
+   Transform and opacity only; off for reduced motion. */
+@media (max-width: 767px) {
+  .cta-shine { position: relative; overflow: hidden; isolation: isolate; }
+  .cta-shine::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 38%;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-140%) skewX(-18deg);
+    animation: cta-shine 3.6s ease-in-out 1.4s infinite; pointer-events: none;
+  }
+  .cta-arrow { animation: cta-arrow 3.6s ease-in-out 1.4s infinite; }
+}
+@keyframes cta-shine { 0% { transform: translateX(-140%) skewX(-18deg); } 40%, 100% { transform: translateX(320%) skewX(-18deg); } }
+@keyframes cta-arrow { 0%, 55%, 100% { transform: translateX(0); } 66% { transform: translateX(6px); } 77% { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .cta-shine::after, .cta-arrow { animation: none !important; }
+}
+
+/* ─── Tech marquee ───────────────────────────────────────────────────────
+   Each row holds two identical copies; sliding by exactly half loops it with
+   no seam. Edges fade so chips enter and leave softly. */
+.tech-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.tech-track { display: flex; width: max-content; animation: tech-scroll var(--tech-dur, 60s) linear infinite; }
+.tech-mask:hover .tech-track, .tech-mask:active .tech-track { animation-play-state: paused; }
+.tech-track.is-reverse { animation-direction: reverse; }
+@keyframes tech-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tech-track { animation: none; } }

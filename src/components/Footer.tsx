@@ -6,7 +6,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12 mb-24">
           <div className="text-left">
-            <div className="bg-white p-2 inline-flex rounded mb-8">
+            <img
+              src="/Group-116-white.webp"
+              alt="Boostify Logo"
+              width="1184"
+              height="152"
+              loading="lazy"
+              className="md:hidden h-7 w-auto object-contain mb-6" />
+            <div className="hidden md:inline-flex bg-white p-2 rounded mb-8">
               <img
                 src="/Group-116.webp"
                 alt="Boostify Logo"

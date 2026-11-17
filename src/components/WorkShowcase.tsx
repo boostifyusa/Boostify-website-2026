@@ -56,8 +56,8 @@ export function WorkShowcase() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange/10 text-orange text-xs font-bold uppercase tracking-widest mb-6">
-              <span className="w-2 h-2 rounded-full bg-orange animate-pulse" />
+              className="inline-flex items-center gap-2 md:px-3 md:py-1 rounded-full md:bg-orange/10 text-orange-hover md:text-orange text-xs font-bold uppercase tracking-[0.12em] md:tracking-widest mb-4 md:mb-6">
+              <span className="hidden md:inline-block w-2 h-2 rounded-full bg-orange animate-pulse" />
               From the Blog
             </motion.div>
             <motion.h2

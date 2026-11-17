@@ -6,7 +6,7 @@ export function CTASection() {
   return (
     <section
       id="contact"
-      className="pt-32 pb-40 md:pb-56 px-6 bg-dark relative overflow-hidden">
+      className="pt-20 pb-32 md:pt-32 md:pb-56 px-6 bg-dark relative overflow-hidden">
 
       {/* Section art. Replaced two blurred colour blobs; the band is drawn on the
           same #111111 as the section so it sits flush with no seam, and its whole

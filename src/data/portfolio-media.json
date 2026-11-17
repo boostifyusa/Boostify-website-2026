@@ -247,7 +247,7 @@
    "w": 900,
    "h": 3426
   },
-  "mobile": "/work/apex-films/mobile.webp?v=7647e1ed",
+  "mobile": "/work/apex-films/mobile.webp?v=71790d3c",
   "inner": [
    {
     "src": "/work/apex-films/inner-1.webp?v=f99f4fa2",
@@ -280,11 +280,11 @@
     "title": "About"
    }
   ],
-  "mobileTop": "#121210",
+  "mobileTop": "#090909",
   "mobileFull": {
-   "src": "/work/apex-films/mobile-full.webp?v=d224dbef",
+   "src": "/work/apex-films/mobile-full.webp?v=1e89d52c",
    "w": 520,
-   "h": 9000
+   "h": 6200
   }
  },
  "green-and-clean": {
@@ -295,7 +295,7 @@
    "w": 900,
    "h": 3568
   },
-  "mobile": "/work/green-and-clean/mobile.webp?v=7fae127b",
+  "mobile": "/work/green-and-clean/mobile.webp?v=836fc4d6",
   "inner": [
    {
     "src": "/work/green-and-clean/inner-1.webp?v=42ff5bba",
@@ -328,11 +328,11 @@
     "title": "General contracting"
    }
   ],
-  "mobileTop": "#cad0cc",
+  "mobileTop": "#243b42",
   "mobileFull": {
-   "src": "/work/green-and-clean/mobile-full.webp?v=a7370f36",
+   "src": "/work/green-and-clean/mobile-full.webp?v=d38d1062",
    "w": 520,
-   "h": 9000
+   "h": 6200
   }
  },
  "fresno-management-company": {

@@ -58,10 +58,10 @@ function GoogleLogo() {
 }
 export function TestimonialsSection() {
   return (
-    <section className="py-32 px-6 bg-light">
+    <section className="py-16 md:py-32 px-6 bg-light">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 md:mb-16">
           <motion.h2
             initial={{
               opacity: 1,
@@ -77,11 +77,11 @@ export function TestimonialsSection() {
             transition={{
               duration: 0.5
             }}
-            className="text-5xl md:text-6xl font-black text-dark mb-6 tracking-tight">
+            className="text-[2.6rem] md:text-6xl font-black text-dark mb-3 md:mb-6 tracking-tight leading-[1.02] md:leading-normal">
 
             Loved by{' '}
-            <span className="relative inline-block px-2 isolate">
-              <span className="absolute inset-0 bg-orange/20 -skew-y-2 rounded-sm -z-10" />
+            <span className="relative inline-block md:px-2 isolate text-orange md:text-dark">
+              <span className="hidden md:block absolute inset-0 bg-orange/20 -skew-y-2 rounded-sm -z-10" />
               Locals
             </span>
           </motion.h2>
@@ -101,7 +101,7 @@ export function TestimonialsSection() {
               duration: 0.5,
               delay: 0.1
             }}
-            className="text-xl text-gray font-medium mb-8">
+            className="text-lg md:text-xl text-gray font-medium mb-4 md:mb-8">
 
             Don't just take our word for it.
           </motion.p>
@@ -126,7 +126,7 @@ export function TestimonialsSection() {
               duration: 0.5,
               delay: 0.2
             }}
-            className="inline-flex items-center gap-3 bg-white px-6 py-3 rounded-full shadow-md border border-gray-100 hover:shadow-lg transition-shadow cursor-pointer">
+            className="hidden md:inline-flex items-center gap-3 bg-white px-6 py-3 rounded-full shadow-md border border-gray-100 hover:shadow-lg transition-shadow cursor-pointer">
 
             <GoogleLogo />
             <div className="flex flex-col items-start">
@@ -145,10 +145,20 @@ export function TestimonialsSection() {
               </span>
             </div>
           </motion.a>
+
+          {/* Phones: the rating as one plain line, not a badge */}
+          <a
+            href="https://www.google.com/maps?cid=5709723330865512710"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="md:hidden inline-flex items-center gap-2 text-[15px] font-semibold text-dark underline decoration-dark/20 underline-offset-4">
+            <GoogleLogo />
+            5.0 from 8 Google reviews
+          </a>
         </div>
 
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        {/* Reviews: a swipe row on phones, a grid from md up */}
+        <div className="service-rail flex md:grid md:grid-cols-3 gap-4 md:gap-8 mb-8 md:mb-12 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0">
           {testimonials.map((testimonial, index) =>
             <motion.div
               key={index}
@@ -167,7 +177,7 @@ export function TestimonialsSection() {
                 delay: index * 0.1,
                 duration: 0.5
               }}
-              className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
+              className="w-[85%] shrink-0 snap-center md:w-auto bg-white p-6 md:p-8 rounded-xl md:rounded-2xl md:shadow-sm border border-gray-light md:border-gray-100 hover:shadow-md transition-shadow duration-300 flex flex-col h-auto md:h-full">
 
               {/* Card Header */}
               <div className="flex items-center justify-between mb-6">
@@ -191,7 +201,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Quote */}
-              <p className="text-lg text-dark font-medium leading-relaxed mb-8 flex-1">
+              <p className="text-base md:text-lg text-dark font-medium leading-relaxed mb-6 md:mb-8 flex-1">
                 "{testimonial.quote}"
               </p>
 
