@@ -169,7 +169,10 @@ function sectionOf(el: Element | null): string {
 }
 
 function formNameOf(form: Element) {
-    return clean(form.getAttribute('name') || form.id || sectionOf(form) || 'form', 40);
+    const own = form.getAttribute('name') || form.id || form.getAttribute('aria-label');
+    if (own) return clean(own, 40);
+    const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
+    return clean(`${path} form`, 40);
 }
 
 /** New page view: reset per-page marks and watch this page's sections. */
