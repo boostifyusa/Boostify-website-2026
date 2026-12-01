@@ -13,6 +13,12 @@ import { useLocation } from 'react-router-dom';
  *   (config uses send_page_view:false so the first page is not double-counted).
  * - generate_lead fires after a form submission the server accepted.
  * - click_to_call / click_email fire on any tel: / mailto: link click.
+ * - Google Ads conversions (AW-17583401175): real form lead, phone link click,
+ *   audit signup. Leads only fire when /api/contact answers lead:true.
+ * - Engagement signals for a clearer picture (GA4 only, never Ads conversions):
+ *   ui_click (label + section + link), click_directions, form_start,
+ *   form_submit_click, section_view, scroll_depth 25/50/75/90,
+ *   engaged_time 30/60/120 s, copy_phone / copy_email / copy_text.
  * No PII goes to GA: no names, emails, phone numbers or messages.
  */
 
@@ -67,18 +73,122 @@ function init() {
     s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(s);
 
-    // Delegated, capture phase: catches every tel:/mailto: link, present or future.
+    // Delegated, capture phase: catches every link and button, present or future.
     document.addEventListener('click', (e) => {
-        const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-        if (!a) return;
-        const href = a.getAttribute('href') || '';
+        const el = (e.target as Element | null)?.closest?.('a[href], button, [role="button"], summary') as HTMLElement | null;
+        if (!el) return;
+        const href = el.getAttribute('href') || '';
+        const where = { page: window.location.pathname, section: sectionOf(el), label: labelOf(el) };
         if (href.startsWith('tel:')) {
-            trackEvent('click_to_call', { page: window.location.pathname });
+            trackEvent('click_to_call', where);
             adsConversion(ADS_LABEL.call);
         } else if (href.startsWith('mailto:')) {
-            trackEvent('click_email', { page: window.location.pathname });
+            trackEvent('click_email', where);
+        } else if (/google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl/i.test(href)) {
+            trackEvent('click_directions', where);
+        } else if (el.closest('form') && (el as HTMLButtonElement).type === 'submit') {
+            trackEvent('form_submit_click', { ...where, form_name: formNameOf(el.closest('form')!) });
+        } else {
+            // Every other link/button: which CTA, in which section, where it goes.
+            trackEvent('ui_click', { ...where, link_url: href.slice(0, 100) });
         }
     }, true);
+
+    // Someone started typing in a form (once per form per page view).
+    document.addEventListener('focusin', (e) => {
+        const form = (e.target as Element | null)?.closest?.('form');
+        if (!form || startedForms.has(form)) return;
+        startedForms.add(form);
+        trackEvent('form_start', { page: window.location.pathname, form_name: formNameOf(form), section: sectionOf(form) });
+    }, true);
+
+    // Copying the phone number or email is a quiet buying signal. The text itself is never sent.
+    document.addEventListener('copy', () => {
+        const t = String(window.getSelection?.() || '').trim();
+        if (!t) return;
+        const kind = /@/.test(t) ? 'email' : (t.replace(/\D/g, '').length >= 10 && t.replace(/[\d\s().+-]/g, '').length === 0 ? 'phone' : 'text');
+        trackEvent('copy_' + kind, { page: window.location.pathname, length: t.length });
+    });
+
+    // Scroll depth 25/50/75/90 per page view.
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (h <= 0) return;
+        const pct = (window.scrollY / h) * 100;
+        for (const mark of [25, 50, 75, 90]) {
+            if (pct >= mark && !scrollMarks.has(mark)) {
+                scrollMarks.add(mark);
+                trackEvent('scroll_depth', { page: window.location.pathname, percent: mark });
+            }
+        }
+    }, { passive: true });
+
+    // Engaged time on a page: 30 s, 60 s and 120 s with the tab visible.
+    setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        visibleSeconds += 5;
+        for (const mark of [30, 60, 120]) {
+            if (visibleSeconds >= mark && !timeMarks.has(mark)) {
+                timeMarks.add(mark);
+                trackEvent('engaged_time', { page: window.location.pathname, seconds: mark });
+            }
+        }
+    }, 5000);
+}
+
+// ---- Easter-egg engagement signals (GA4 only; never Ads conversions) ----
+let startedForms = new WeakSet<Element>();
+let scrollMarks = new Set<number>();
+let timeMarks = new Set<number>();
+let visibleSeconds = 0;
+let seenSections = new Set<string>();
+let sectionObserver: IntersectionObserver | null = null;
+
+function clean(s: string | null | undefined, n = 60) {
+    return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+}
+
+function labelOf(el: Element) {
+    return clean(el.getAttribute('aria-label') || (el as HTMLElement).innerText || el.getAttribute('title'));
+}
+
+/** A readable name for the section an element sits in: its id, else its first heading. */
+function sectionOf(el: Element | null): string {
+    const sec = el?.closest?.('section, header, footer, nav, [data-section], [id]');
+    if (!sec) return '';
+    const named = sec.getAttribute('data-section') || sec.id;
+    if (named) return clean(named, 40);
+    if (sec.tagName === 'NAV' || sec.tagName === 'HEADER') return 'header';
+    if (sec.tagName === 'FOOTER') return 'footer';
+    return clean(sec.querySelector('h1, h2, h3')?.textContent, 40);
+}
+
+function formNameOf(form: Element) {
+    return clean(form.getAttribute('name') || form.id || sectionOf(form) || 'form', 40);
+}
+
+/** New page view: reset per-page marks and watch this page's sections. */
+function resetPageSignals() {
+    startedForms = new WeakSet<Element>();
+    scrollMarks = new Set<number>();
+    timeMarks = new Set<number>();
+    visibleSeconds = 0;
+    seenSections = new Set<string>();
+    if (typeof IntersectionObserver === 'undefined') return;
+    sectionObserver?.disconnect();
+    sectionObserver = new IntersectionObserver((entries) => {
+        for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            const name = sectionOf(en.target) || '';
+            if (!name || seenSections.has(name)) continue;
+            seenSections.add(name);
+            trackEvent('section_view', { page: window.location.pathname, section: name });
+        }
+    }, { threshold: 0, rootMargin: '-40% 0px -40% 0px' }); // counts once it reaches the middle of the screen
+    // Lazy routes render after the page view: give them a moment, then observe.
+    setTimeout(() => {
+        document.querySelectorAll('main section, section[id], [data-section]').forEach((s) => sectionObserver?.observe(s));
+    }, 1200);
 }
 
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
@@ -122,6 +232,7 @@ export function Analytics() {
     useEffect(() => {
         if (!enabled()) return;
         init();
+        resetPageSignals();
         // Lazy routes set document.title via Helmet after mount: wait for a
         // title change (max ~1.5 s) so the page_view carries the right title.
         // The first load of a prerendered page already has its real title.
