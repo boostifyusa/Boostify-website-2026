@@ -30,6 +30,7 @@ declare global {
 }
 
 const GA_ID: string = (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim();
+const GA_ID_LINKED: string = (import.meta.env.VITE_GA_MEASUREMENT_ID_LINKED || 'G-W4SZ0Y97QY').trim();
 
 // Google Ads (account 592-137-4819). These IDs are public tag labels, not secrets.
 // Conversion actions were created 2026-12-01; each counts once per ad click.
@@ -65,6 +66,10 @@ function init() {
     };
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { send_page_view: false });
+    // Second GA4 property: the one in the Boostify USA GA account that is linked to
+    // Google Ads 592-137-4819 (set up Sep 2025 but never received live data).
+    // Events without send_to go to every configured property.
+    if (GA_ID_LINKED && GA_ID_LINKED !== GA_ID) window.gtag('config', GA_ID_LINKED, { send_page_view: false });
     // Ads config sets the conversion linker cookie from the ad click's gclid.
     if (ADS_ID) window.gtag('config', ADS_ID);
 
