@@ -168,6 +168,12 @@ const seoRedirects = {
     '/service/web-design/web-design-fresno': '/',
     '/service/web-design': '/web-design',
     '/service/lead-generation': '/local-seo',
+    // Old URLs real Googlebot still requested and got 404 on (nginx logs, Nov 17 - Dec 1 2026).
+    '/service/lead-generation-2': '/local-seo',
+    '/home': '/',
+    '/feed': '/',
+    '/comments/feed': '/',
+    '/www.': '/',
     '/web-design/fresno': '/',
     '/web-design/why-web-design-fresno-is-broken-and-how-boostify-usa-is-fixing-it': '/',
     '/why-web-design-fresno-is-broken-and-how-boostify-usa-is-fixing-it': '/',
