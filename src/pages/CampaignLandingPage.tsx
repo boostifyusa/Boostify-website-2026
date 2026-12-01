@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, ChevronDown, Star, Layout, Search, MousePointerClick, Zap, Bot, ArrowRight, Check, CheckCircle } from 'lucide-react';
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { leadContext } from '../lib/attribution';
-import { trackLead } from '../lib/analytics';
+import { trackLead, isRealLead } from '../lib/analytics';
 
 const FAQItem = ({ question, answer }: { question: string; answer: React.ReactNode }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -95,7 +95,7 @@ const AuditForm = () => {
                 }
             }
 
-            trackLead('Campaign Landing Page', payload.service);
+            if (await isRealLead(response)) trackLead('Campaign Landing Page', payload.service);
             setSubmitted(true);
         } catch (err: any) {
             console.error('Submission error:', err);

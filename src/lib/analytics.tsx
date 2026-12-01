@@ -25,6 +25,23 @@ declare global {
 
 const GA_ID: string = (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim();
 
+// Google Ads (account 592-137-4819). These IDs are public tag labels, not secrets.
+// Conversion actions were created 2026-12-01; each counts once per ad click.
+const ADS_ID: string = (import.meta.env.VITE_GADS_ID || 'AW-17583401175').trim();
+const ADS_LABEL = {
+    lead: (import.meta.env.VITE_GADS_LEAD_LABEL || 'CGUaCK3G98IdENfRtcBB').trim(),   // Lead form (real)
+    call: (import.meta.env.VITE_GADS_CALL_LABEL || 'OQtmCJLg98IdENfRtcBB').trim(),   // Phone link click
+    audit: (import.meta.env.VITE_GADS_AUDIT_LABEL || '5fApCJXg98IdENfRtcBB').trim(), // Free audit signup
+};
+
+function adsConversion(label: string) {
+    if (!ADS_ID || !label || !enabled()) return;
+    init();
+    try {
+        window.gtag('event', 'conversion', { send_to: `${ADS_ID}/${label}`, transport_type: 'beacon' });
+    } catch { /* never break the page */ }
+}
+
 function enabled() {
     return Boolean(GA_ID) && typeof window !== 'undefined' && !navigator.webdriver;
 }
@@ -42,6 +59,8 @@ function init() {
     };
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { send_page_view: false });
+    // Ads config sets the conversion linker cookie from the ad click's gclid.
+    if (ADS_ID) window.gtag('config', ADS_ID);
 
     const s = document.createElement('script');
     s.async = true;
@@ -55,6 +74,7 @@ function init() {
         const href = a.getAttribute('href') || '';
         if (href.startsWith('tel:')) {
             trackEvent('click_to_call', { page: window.location.pathname });
+            adsConversion(ADS_LABEL.call);
         } else if (href.startsWith('mailto:')) {
             trackEvent('click_email', { page: window.location.pathname });
         }
@@ -73,6 +93,27 @@ export function trackLead(formName: string, serviceRequested?: string) {
         service_requested: serviceRequested || '',
         page: typeof window !== 'undefined' ? window.location.pathname : '',
     });
+    adsConversion(ADS_LABEL.lead);
+}
+
+/** Free SEO audit signups: their own event and a secondary Ads conversion, not a lead. */
+export function trackAuditSignup() {
+    trackEvent('audit_signup', { page: typeof window !== 'undefined' ? window.location.pathname : '' });
+    adsConversion(ADS_LABEL.audit);
+}
+
+/**
+ * /api/contact answers {lead:false} for submissions its spam screen caught
+ * (pitches, scams). Those must not fire generate_lead or an Ads conversion.
+ * Anything unreadable counts as a lead, so a real one is never dropped.
+ */
+export async function isRealLead(res: Response): Promise<boolean> {
+    try {
+        const body = await res.clone().json();
+        return body?.lead !== false;
+    } catch {
+        return true;
+    }
 }
 
 /** Mount once inside <Router>. Sends page_view on load and on each route change. */

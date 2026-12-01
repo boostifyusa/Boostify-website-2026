@@ -70,7 +70,7 @@ function ContactForm() {
 
       const data = await response.json();
 
-      trackLead('Contact Form', formData.service);
+      if (data?.lead !== false) trackLead('Contact Form', formData.service);
       setSubmitted(true);
     } catch (err: any) {
       console.error('Submission error:', err);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle, Lock } from 'lucide-react';
 import { leadContext } from '../lib/attribution';
-import { trackLead } from '../lib/analytics';
+import { trackLead, isRealLead } from '../lib/analytics';
 
 // Four-field quote form for the first screen on phones. Posts to the same
 // /api/contact endpoint as the contact page, so the lead takes the same path:
@@ -78,7 +78,7 @@ export function HeroQuoteForm({ className = '' }: { className?: string }) {
                 try { msg = (await res.json()).error || msg; } catch { /* html error page */ }
                 throw new Error(msg);
             }
-            trackLead('Homepage Quote Form', data.service);
+            if (await isRealLead(res)) trackLead('Homepage Quote Form', data.service);
             setState('sent');
         } catch (err: any) {
             setError(err?.message === 'recaptcha' ? 'The spam check did not load.' : (err?.message || 'Something went wrong.'));

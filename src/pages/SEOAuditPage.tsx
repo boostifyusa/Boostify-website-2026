@@ -12,7 +12,7 @@ import { StepSelectKeyword } from '../components/seo-audit/StepSelectKeyword';
 import { StepRunning } from '../components/seo-audit/StepRunning';
 import { StepResults } from '../components/seo-audit/StepResults';
 import { leadContext } from '../lib/attribution';
-import { trackLead } from '../lib/analytics';
+import { trackAuditSignup } from '../lib/analytics';
 
 
 const STEPS = {
@@ -187,7 +187,7 @@ export function SEOAuditPage() {
                 const data = await response.json();
                 throw new Error(data.error || 'Failed to send PIN');
             }
-            trackLead('SEO Audit', 'Free SEO Audit');
+            trackAuditSignup();
             setStep(STEPS.VERIFY_PIN);
             // Start resend cooldown (60s)
             setResendCooldown(60);

@@ -397,6 +397,47 @@ function forwardLeadToGHL(lead, body = {}) {
     }
 }
 
+// Spam screen for hand-typed form pitches (sellers, scams) that pass reCAPTCHA.
+// Signals: a visitor country outside the US (Cloudflare CF-IPCountry), a phone
+// number that cannot be a US/NANP number, sales-pitch wording about OUR site, or
+// a link-stuffed message. Real prospects write about "my website", not "your website".
+const LEAD_COUNTRIES = new Set(['US', 'PR']);
+const PITCH_RE = new RegExp([
+    'backlinks?', 'guest ?posts?', 'link ?building', 'domain authority',
+    'rank(ing)? your (web)?site', 'your (web)?site(\'s)? (seo|ranking|rankings|traffic|design|redesign|speed)',
+    'first page of google', 'top of google', 'outsourc', 'offshore', 'virtual assistant',
+    'white[ -]?label (seo|services|partner|development)', 'whats ?app', 'telegram', 'skype',
+    'link insertions?', 'high[ -]?(da|dr|authority)', 'agencies like yours', 'a business like yours',
+    'reviews? sellers?', 'sell(ing)? reviews', 'positive \\(?5', 'partnership opportunit',
+    'crypto', 'bitcoin', 'usdt', 'forex', 'investment opportunit', 'business (loan|funding)',
+    'merchant cash', 'over ?pa(y|id|yment)', 'cashier\'?s? check', 'money order',
+    'we are an? (seo|digital|web|marketing|software|development) (agency|company|team|firm|expert)',
+    'i am an? (seo|freelanc|web developer|digital market)', 'seo (expert|services|package|specialist)',
+].join('|'), 'i');
+
+function screenLead({ phone, message }, req) {
+    const reasons = [];
+    const country = String(req.headers['cf-ipcountry'] || '').toUpperCase();
+    if (country && !LEAD_COUNTRIES.has(country)) reasons.push(`country:${country}`);
+
+    // Short or incomplete numbers are typos, not spam: only clearly foreign shapes count.
+    const rawPhone = String(phone || '').trim();
+    if (rawPhone) {
+        const digits = rawPhone.replace(/\D/g, '');
+        const foreignPlus = rawPhone.startsWith('+') && !rawPhone.startsWith('+1');
+        const tooLong = digits.length >= 11 && !(digits.length === 11 && digits[0] === '1');
+        const badArea = digits.length === 10 && (digits[0] === '0' || digits[0] === '1');
+        if (foreignPlus || tooLong || badArea) reasons.push('non-us-phone');
+    }
+
+    const text = String(message || '');
+    if (PITCH_RE.test(text)) reasons.push('pitch-wording');
+    const links = (text.match(/https?:\/\/|www\./gi) || []).length;
+    if (links > 2) reasons.push(`links:${links}`);
+
+    return { spam: reasons.length > 0, reasons, country };
+}
+
 // Main Contact Route
 app.post('/api/contact', async (req, res) => {
     try {
@@ -431,6 +472,17 @@ app.post('/api/contact', async (req, res) => {
         if (!verifyData.success || verifyData.score < 0.5) {
             console.log('ReCAPTCHA Failed:', verifyData);
             return res.status(400).json({ error: 'System detected potential spam. Please try again.' });
+        }
+
+        // Hand-typed pitches and scams pass reCAPTCHA (ClickUp 868mw704m). They get a
+        // normal-looking success, but no GHL opportunity, no email alert and no
+        // conversion (the client fires generate_lead / the Ads conversion only on lead:true).
+        // The durable log above still holds them; this adds a second line with the reasons.
+        const screen = screenLead({ phone, message, name, email }, req);
+        if (screen.spam) {
+            console.log(`Lead screened as spam [${service || 'Contact Form'}]: ${email || phone} (${screen.reasons.join(', ')})`);
+            logLead({ source: 'SCREENED-SPAM', name, email, phone, service, reasons: screen.reasons, country: screen.country });
+            return res.status(200).json({ success: true, lead: false });
         }
 
         // reCAPTCHA passed: hand the lead to GoHighLevel (never blocks the response).
@@ -481,7 +533,7 @@ app.post('/api/contact', async (req, res) => {
         };
 
         // Send to Brevo
-        const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+        const response = await fetch((process.env.BREVO_BASE || 'https://api.brevo.com/v3') + '/smtp/email', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
@@ -499,7 +551,7 @@ app.post('/api/contact', async (req, res) => {
         }
 
         console.log('Email sent successfully:', data);
-        res.status(200).json({ success: true, messageId: data.messageId });
+        res.status(200).json({ success: true, lead: true, messageId: data.messageId });
 
     } catch (error) {
         console.error('Server Error:', error);
@@ -1000,7 +1052,7 @@ app.post('/api/audit/send-pin', async (req, res) => {
 </html>`
         };
 
-        const emailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+        const emailRes = await fetch((process.env.BREVO_BASE || 'https://api.brevo.com/v3') + '/smtp/email', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
@@ -1044,7 +1096,7 @@ app.post('/api/audit/send-pin', async (req, res) => {
         };
 
         // Fire and forget — don't block user flow
-        fetch('https://api.brevo.com/v3/smtp/email', {
+        fetch((process.env.BREVO_BASE || 'https://api.brevo.com/v3') + '/smtp/email', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
@@ -1524,7 +1576,7 @@ app.post('/api/partners/signup', async (req, res) => {
                 subject: `Your Boostify Partner Code: ${pin}`,
                 htmlContent: `<div style="font-family:sans-serif;text-align:center;padding:20px;"><h2>Boostify Partner Login</h2><p>Your verification code is: <strong style="font-size: 24px;">${pin}</strong></p><p>This code will expire in 15 minutes.</p></div>`
             };
-            fetch('https://api.brevo.com/v3/smtp/email', {
+            fetch((process.env.BREVO_BASE || 'https://api.brevo.com/v3') + '/smtp/email', {
                 method: 'POST',
                 headers: { 'accept': 'application/json', 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
                 body: JSON.stringify(emailPayload)
@@ -1568,7 +1620,7 @@ app.post('/api/partners/send-pin', async (req, res) => {
                 subject: `Your Boostify Partner Code: ${pin}`,
                 htmlContent: `<div style="font-family:sans-serif;text-align:center;padding:20px;"><h2>Boostify Partner Login</h2><p>Your verification code is: <strong style="font-size: 24px;">${pin}</strong></p><p>This code will expire in 15 minutes.</p></div>`
             };
-            fetch('https://api.brevo.com/v3/smtp/email', {
+            fetch((process.env.BREVO_BASE || 'https://api.brevo.com/v3') + '/smtp/email', {
                 method: 'POST',
                 headers: { 'accept': 'application/json', 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
                 body: JSON.stringify(emailPayload)
@@ -1653,7 +1705,7 @@ app.post('/api/partners/leads', async (req, res) => {
                 subject: `🤝 New Partner Lead from ${partner.name}`,
                 htmlContent: `<div style="font-family:sans-serif;padding:20px;"><h2>New Partner Lead</h2><p><strong>Partner:</strong> ${partner.name} (${partner.businessName})</p><hr><p><strong>Client Name:</strong> ${clientName}</p><p><strong>Client Business:</strong> ${clientBusiness}</p><p><strong>Client Phone:</strong> ${clientPhone}</p><p><strong>Client Email:</strong> ${clientEmail}</p><p><strong>Notes:</strong> ${notes}</p></div>`
             };
-            fetch('https://api.brevo.com/v3/smtp/email', {
+            fetch((process.env.BREVO_BASE || 'https://api.brevo.com/v3') + '/smtp/email', {
                 method: 'POST',
                 headers: { 'accept': 'application/json', 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
                 body: JSON.stringify(adminPayload)

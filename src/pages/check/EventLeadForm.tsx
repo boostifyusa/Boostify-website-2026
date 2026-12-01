@@ -5,7 +5,7 @@ import {
   useGoogleReCaptcha,
 } from 'react-google-recaptcha-v3';
 import { leadContext } from '../../lib/attribution';
-import { trackLead } from '../../lib/analytics';
+import { trackLead, isRealLead } from '../../lib/analytics';
 
 /**
  * Compact lead-capture form for the Table Mountain QR flow. Posts to the same
@@ -109,7 +109,7 @@ function FormInner({
         }
       }
 
-      trackLead(source, source);
+      if (await isRealLead(res)) trackLead(source, source);
       setSubmitted(true);
     } catch (err: any) {
       setError(
