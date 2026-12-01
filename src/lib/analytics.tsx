@@ -39,7 +39,42 @@ const ADS_LABEL = {
     lead: (import.meta.env.VITE_GADS_LEAD_LABEL || 'CGUaCK3G98IdENfRtcBB').trim(),   // Lead form (real)
     call: (import.meta.env.VITE_GADS_CALL_LABEL || 'OQtmCJLg98IdENfRtcBB').trim(),   // Phone link click
     audit: (import.meta.env.VITE_GADS_AUDIT_LABEL || '5fApCJXg98IdENfRtcBB').trim(), // Free audit signup
+    webcall: (import.meta.env.VITE_GADS_WEBCALL_LABEL || 'XpJZCMOx-sIdENfRtcBB').trim(), // Calls from website (60 s+)
 };
+const SITE_PHONE_DIGITS = '5597853834';
+const SITE_PHONE_SHOWN = /\(559\)\s?785-3834|559[-.\s]785[-.\s]3834/g;
+
+// Website call tracking: for visitors who came from an ad, Google hands us a
+// forwarding number that rings through to (559) 785-3834 and records the call.
+// The site re-renders on every route, so swap the number now and on every change.
+let forwarding: { shown: string; tel: string } | null = null;
+let swapObserver: MutationObserver | null = null;
+
+function swapPhoneNumbers(root: ParentNode) {
+    if (!forwarding) return;
+    const walker = document.createTreeWalker(root as Node, NodeFilter.SHOW_TEXT);
+    const hits: Text[] = [];
+    while (walker.nextNode()) {
+        const n = walker.currentNode as Text;
+        SITE_PHONE_SHOWN.lastIndex = 0;
+        if (n.nodeValue && SITE_PHONE_SHOWN.test(n.nodeValue)) hits.push(n);
+    }
+    for (const n of hits) n.nodeValue = (n.nodeValue || '').replace(SITE_PHONE_SHOWN, forwarding.shown);
+    (root as Element).querySelectorAll?.('a[href^="tel:"]').forEach((a) => {
+        if ((a.getAttribute('href') || '').replace(/\D/g, '').endsWith(SITE_PHONE_DIGITS)) a.setAttribute('href', `tel:${forwarding!.tel}`);
+    });
+}
+
+function onForwardingNumber(formatted: string, mobile: string) {
+    if (!formatted) return;
+    forwarding = { shown: formatted, tel: String(mobile || formatted).replace(/[^\d+]/g, '') };
+    swapPhoneNumbers(document.body);
+    if (!swapObserver) {
+        let t: ReturnType<typeof setTimeout> | undefined;
+        swapObserver = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => swapPhoneNumbers(document.body), 50); });
+        swapObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+}
 
 function adsConversion(label: string) {
     if (!ADS_ID || !label || !enabled()) return;
@@ -72,6 +107,14 @@ function init() {
     if (GA_ID_LINKED && GA_ID_LINKED !== GA_ID) window.gtag('config', GA_ID_LINKED, { send_page_view: false });
     // Ads config sets the conversion linker cookie from the ad click's gclid.
     if (ADS_ID) window.gtag('config', ADS_ID);
+    // Exposed so the swap can be checked in a browser console without an ad click.
+    (window as unknown as { __phoneSwapTest?: typeof onForwardingNumber }).__phoneSwapTest = onForwardingNumber;
+    if (ADS_ID && ADS_LABEL.webcall) {
+        window.gtag('config', `${ADS_ID}/${ADS_LABEL.webcall}`, {
+            phone_conversion_number: '(559) 785-3834',
+            phone_conversion_callback: onForwardingNumber,
+        });
+    }
 
     const s = document.createElement('script');
     s.async = true;
