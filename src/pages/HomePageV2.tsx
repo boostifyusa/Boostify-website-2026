@@ -84,17 +84,17 @@ const homeSchema = {
 // ─── Service rail ───────────────────────────────────────────────────────────
 const services = [
     { to: '/web-design', kind: 'web', featured: true, name: 'Web Design', cta: 'See the build spec',
-      blurb: 'Hand-coded or WordPress on a lean setup. It loads in under two seconds on a phone and you can still edit the parts you need to edit.' },
+      blurb: 'Hand-coded or WordPress, built lean to load in under two seconds on a phone. You can still edit the parts you need to edit.' },
     { to: '/local-seo', kind: 'seo', name: 'Local SEO', cta: 'How ranking works',
-      blurb: 'Everything that decides if you show up in the top three on Google Maps.' },
+      blurb: 'What decides if you show up in the top three on Google Maps.' },
     { to: '/local-marketing', kind: 'map', name: 'Local Marketing', cta: 'Campaigns and LSAs',
-      blurb: 'Profile management, Local Service Ads, reviews, and the call tracking that shows which one paid.' },
+      blurb: 'Profile management, Local Service Ads, reviews, and call tracking.' },
     { to: '/app-development', kind: 'app', name: 'App Development', cta: 'What we build',
-      blurb: 'Customer portals, booking, and internal tools for when a regular website is not the right fit.' },
+      blurb: 'Customer portals, booking, and internal tools.' },
     { to: '/ai-automation', kind: 'ai', name: 'AI Automation', cta: 'Where it helps',
-      blurb: 'Intake, follow-up, and after-hours replies so your leads aren\u2019t sitting there until Monday.' },
+      blurb: 'Intake, follow-up, and after-hours replies.' },
     { to: '/maintenance', kind: 'care', name: 'Website Care', cta: 'Plans from $99',
-      blurb: 'Updates, backups, uptime and form monitoring, and content changes on request.' },
+      blurb: 'Updates, backups, uptime and form monitoring.' },
 ];
 
 // Card artwork. Per the brand system these are small device/product mockups
@@ -281,36 +281,12 @@ function ServiceVisual({ kind }: { kind: string }) {
 // because the phone is quiet. The technical line still earns the search traffic
 // and gives them something to hold us to.
 const included = [
-    {
-        icon: Code2,
-        title: 'It loads before they give up',
-        body: 'Hand-coded if the website rarely changes, WordPress if you want to be able to edit it yourself. About half of what we build is WordPress, and all of it goes out lean. Most slow WordPress sites run a paid theme with thirty or forty plugins, and a plugin can load its scripts on every page.',
-    },
-    {
-        icon: Gauge,
-        title: 'Fast on the phones your customers use',
-        body: 'LCP under 2.5 seconds and CLS under 0.1, measured on a mid-range Android over 4G. Many web designers skip that last part. Your website was designed on a Mac wired to fiber, and that\u2019s not the machine your customer is holding in a truck cab.',
-    },
-    {
-        icon: Braces,
-        title: 'Your hours and number show up in the search result',
-        body: 'People see them before they click through. We add schema (JSON-LD) that gives Google your address, hours and phone in a format it can\u2019t get wrong, so it isn\u2019t guessing from your footer and getting it wrong.',
-    },
-    {
-        icon: FileText,
-        title: 'You can change your own prices and hours',
-        body: 'Most shops only need to edit five things: hours, phone, staff, prices and photos. We set those up so you can change them yourself without calling anyone. Everything else stays locked so a quick edit on Tuesday can\u2019t break the whole site.',
-    },
-    {
-        icon: Building2,
-        title: 'You can tell which calls came from the map',
-        body: 'We set up your Google Business Profile with the right categories, service areas and tracked links. Once that\u2019s done you can finally see which calls came from the map and which came from search. Without it every lead just shows up as direct.',
-    },
-    {
-        icon: ServerCog,
-        title: 'You keep the rankings you already have',
-        body: 'Every URL on the old site gets inventoried and pointed at its replacement with a 301 before launch. This is the step that gets skipped, and skipping it\u2019s why a redesign so often quietly costs a business its traffic. The map is a spreadsheet and you get a copy.',
-    },
+    { icon: Code2, title: 'It loads before they give up', body: 'Hand-coded or WordPress, built lean.' },
+    { icon: Gauge, title: 'Fast on the phones your customers use', body: 'LCP under 2.5 seconds, CLS under 0.1, on a mid-range Android.' },
+    { icon: Braces, title: 'Your hours and number show up in the search result', body: 'Schema (JSON-LD) gives Google your address, hours and phone.' },
+    { icon: FileText, title: 'You can change your own prices and hours', body: 'Hours, phone, staff, prices and photos are yours to edit.' },
+    { icon: Building2, title: 'You can tell which calls came from the map', body: 'Google Business Profile set up with tracked links.' },
+    { icon: ServerCog, title: 'You keep the rankings you already have', body: 'Every old URL gets a 301 redirect before launch.' },
 ];
 
 // ─── Published pricing (same numbers we quote on the phone) ──────────────────
@@ -319,58 +295,34 @@ const tiers = [
         name: 'Template build',
         price: '$649',
         unit: 'one time',
-        who: 'A business that needs a website up this month and does not need anything custom.',
-        points: ['Up to 5 pages', 'Your branding on a proven layout', 'Mobile, SSL, and basic schema', 'Live in about a week'],
+        who: 'Up this month, nothing custom.',
+        points: ['Up to 5 pages', 'Mobile, SSL, and basic schema', 'Live in about a week'],
     },
     {
         name: 'Custom build',
         price: '$1,995',
         unit: 'starting',
-        who: 'A business that competes on Google and needs a site that brings in work.',
-        points: ['Designed and coded for you', 'Core Web Vitals work included', 'Full schema and GBP setup', 'Live in 3 to 5 weeks'],
+        who: 'Competes on Google, brings in work.',
+        points: ['Designed and coded for you', 'Full schema and GBP setup', 'Live in 3 to 5 weeks'],
         featured: true,
     },
     {
         name: 'Care plan',
         price: '$99',
         unit: 'per month',
-        who: 'Anyone who doesn\u2019t want to worry about updates, backups, or a broken form.',
-        points: ['Content changes on request', 'Uptime and form monitoring', 'Security patches and backups', 'Cancel any month'],
+        who: 'No update or backup worries.',
+        points: ['Content changes on request', 'Uptime and form monitoring', 'Cancel any month'],
     },
 ];
 
 // ─── Fresno sectors, with the specific thing each one actually needs ─────────
 const industries = [
-    {
-        icon: Tractor,
-        name: 'Agriculture and equipment',
-        body: 'Growers and dealers sell on spec sheets and service area, and most ag websites in the Valley hide both under a stock photo of a field. We build searchable equipment lists and a quote form that reaches a phone someone answers during harvest.',
-    },
-    {
-        icon: Wrench,
-        name: 'HVAC, plumbing, roofing, electrical',
-        body: 'Trade jobs are won on Google Maps at 9pm in July by whoever loads first and shows a phone number. One page per service, so each one can rank on its own, with call tracking on every one.',
-    },
-    {
-        icon: Scale,
-        name: 'Legal practices',
-        body: 'One page per practice area, because one services page can\u2019t rank for seven things at once. Attorney bios with real bar numbers, and intake forms that keep the spam bots out of a small firm\u2019s inbox.',
-    },
-    {
-        icon: Stethoscope,
-        name: 'Dental and medical',
-        body: 'New patient paperwork and appointment requests that don\u2019t go through regular email. Text big enough to read at arm\u2019s length, which matters once you see who is filling out the form.',
-    },
-    {
-        icon: UtensilsCrossed,
-        name: 'Restaurants and food',
-        body: 'Your menu as HTML text, not a PDF or a photo of the board, because Google can\u2019t read a picture of the word birria. That one detail is why most restaurant sites miss the search for the dish by name.',
-    },
-    {
-        icon: Truck,
-        name: 'Auto, truck, and fleet',
-        body: 'Bay counts, turnaround times, fleet account pages, and hours that match your Google listing, because on most shop sites they don\u2019t. Full Throttle Suspension is one of ours, the website at the top of this page.',
-    },
+    { icon: Tractor, name: 'Agriculture and equipment', body: 'Spec sheets, service area, and a quote form.' },
+    { icon: Wrench, name: 'HVAC, plumbing, roofing, electrical', body: 'One page per service, with call tracking.' },
+    { icon: Scale, name: 'Legal practices', body: 'One page per practice area.' },
+    { icon: Stethoscope, name: 'Dental and medical', body: 'New patient forms and appointment requests.' },
+    { icon: UtensilsCrossed, name: 'Restaurants and food', body: 'Your menu as text, not a PDF.' },
+    { icon: Truck, name: 'Auto, truck, and fleet', body: 'Hours that match your Google listing.' },
 ];
 
 // ─── Service area ────────────────────────────────────────────────────────────
@@ -393,85 +345,25 @@ const cityPages = [
 
 // ─── Jobs we say no to, and where they should go instead ────────────────────
 const turndown = [
-    {
-        job: 'A $200 website',
-        why: 'Nobody can write and build a real site from scratch for $200. You\u2019d be paying for a template that already exists, with a markup.',
-        instead: 'Go straight to Squarespace or Wix and do it yourself in a weekend. You will get the same result and keep the difference.',
-    },
-    {
-        job: 'A store carrying more than a few hundred products',
-        why: 'Inventory sync, sales tax, shipping rules and returns are their own specialty with their own experts. If we took the job we would be learning it on your money and on your launch date.',
-        instead: 'A Shopify Plus partner. Ask us and we\u2019ll name two in the Valley.',
-    },
-    {
-        job: 'Guaranteed number one on Google',
-        why: 'No agency controls Google. The ones who guarantee number one are either picking a keyword nobody searches or they\u2019re planning to blame you in month four.',
-        instead: 'Hire someone who shows you their process and reports. Skip anyone selling a guarantee.',
-    },
-    {
-        job: 'Live in 48 hours',
-        why: 'Rushed launches skip the redirects, and that\u2019s the one step that protects the rankings you already have.',
-        instead: 'If your old site is still up, we can fix what\u2019s broken this week and build the new one properly behind it.',
-    },
-];
-
-// ─── Questions worth asking any agency, including us ─────────────────────────
-const vetting = [
-    {
-        q: 'Who owns the domain and the hosting account the day I leave?',
-        a: 'If the answer is anything but you, the site lives in their account and stays with them. Get that in writing before you pay a deposit. Ours says you own it and the transfer is always free.',
-    },
-    {
-        q: 'What did the last three sites you shipped score on PageSpeed?',
-        a: 'Anyone can promise a score for a site that doesn\u2019t exist yet. Ask for three live websites, open pagespeed.web.dev while you\u2019re still on the phone, and test them yourself.',
-    },
-    {
-        q: 'Are the reviews on your website real, and where do I read them?',
-        a: 'Ours sit on our Google Business Profile. There are eight and they\u2019re all five stars. Eight is a small number and we would rather you see the real count than a badge we drew ourselves in Illustrator.',
-    },
-    {
-        q: 'What happens to my rankings during the rebuild?',
-        a: 'If they don\u2019t bring up redirects on their own, your traffic is probably going to drop after launch and they\u2019ll tell you it\u2019s normal for a redesign.',
-    },
-    {
-        q: 'Who picks up the phone in six months?',
-        a: 'Ours is (559) 785-3834 and it rings in Fresno. Ask where the number you\u2019re dialing rings, and ask before you sign anything.',
-    },
+    { job: 'A $200 website', why: 'Use Squarespace or Wix and build it yourself in a weekend.', instead: '' },
+    { job: 'A store carrying more than a few hundred products', why: 'That is a Shopify Plus partner\u2019s job. Ask us and we\u2019ll name two in the Valley.', instead: '' },
+    { job: 'Guaranteed number one on Google', why: 'No agency controls Google. Skip anyone selling a guarantee.', instead: '' },
+    { job: 'Live in 48 hours', why: 'Rushed launches skip the redirects that protect your rankings.', instead: '' },
 ];
 
 // ─── FAQ (rendered in HTML, mirrored into FAQPage schema) ───────────────────
 const faqs = [
     {
-        q: 'I called two web designers and neither would give me a number. What does website design in Fresno cost?',
-        a: 'Template build, $649, paid once. Custom build, $1,995 and up, depending on how many pages have to be built rather than assembled. Care plan, $99 a month, optional, cancel whenever. An agency that won’t quote a range before a discovery call is keeping the option to price you off your reaction.',
+        q: 'What does website design in Fresno cost?',
+        a: 'Pricing starts at a $649 template build, paid once. Custom build, $1,995 and up. Care plan, $99 a month, cancel whenever.',
     },
     {
         q: 'Are you a web designer or a web developer?',
-        a: 'Both. We’re a Fresno web design company that also does website development, and people looking for a web developer in Fresno usually want the same thing as people looking for a designer: a site that loads fast and makes the phone ring. We hand-code the sites that rarely change and build in WordPress when you want to edit it yourself. We did the WordPress build for Fresno State’s news site and trained their staff on it.',
+        a: 'Both. One team handles the design and the code, so you can hire us as a web developer in Fresno. We hand-code sites that rarely change and use WordPress when you want to edit it yourself.',
     },
     {
-        q: 'My busy season starts in six weeks. Can you be live by then?',
-        a: 'A template build, yes. A custom build takes 3 to 5 weeks, so we’ll tell you on the first call whether six is enough. The staging link goes up in week two and stays live until launch so you can check where it stands.',
-    },
-    {
-        q: 'My last web designer won’t hand over my domain. Who owns what when we’re all done?',
-        a: 'You do. Domain, hosting account, code, content and analytics, transferred on request, in writing, for free. Whoever holds the registrar login controls the domain no matter who paid the invoice, so get that login in your name before you pay any web designer in Fresno a deposit, us included.',
-    },
-    {
-        q: 'I rank on the first page right now and I am scared a rebuild kills it. Does it?',
-        a: 'It does when the URLs go unmapped. Google has your old addresses indexed, and a new site with new addresses orphans every one of them unless each old URL gets a 301 redirect to its replacement before launch. We inventory the old site, write the redirect map, keep the titles and headings that are already earning the ranking, and watch Search Console for two weeks after launch.',
-    },
-    {
-        q: 'I already paid for a website two years ago. Do I have to start over?',
-        a: 'Often not. If the platform is current and the problem is speed or thin content, fixing it costs less than replacing it and we’ll say so. An abandoned theme carrying forty plugins costs more to repair than to rebuild, because every fix has to be re-tested against every plugin.',
-    },
-    {
-        q: 'I am in Visalia, not Fresno. Does that change anything?',
-        a: 'No. Most of our work is Fresno and Clovis, and we build across Madera, Sanger, Visalia, Tulare, Hanford, Merced and Modesto. We’ll drive out to your shop.',
-    },
-    {
-        q: 'Do I have to hire a second company for SEO after the site is built?',
-        a: 'No. Schema, page structure, internal links and Google Business Profile setup ship inside the custom build. SEO sold as a separate retainer right after launch usually means it was left out of the launch on purpose.',
+        q: 'I rank on the first page right now. Does a rebuild kill it?',
+        a: 'It does when the URLs go unmapped. Each old URL needs a 301 redirect to its replacement before launch, and we watch Search Console for two weeks after.',
     },
 ];
 
@@ -979,8 +871,7 @@ export function HomePageV2() {
                     {/* Slogan / Bridge */}
                     <div className="max-w-6xl mx-auto px-6 py-10 text-center">
                         <p className="text-lg md:text-xl text-gray font-medium tracking-tight max-w-3xl mx-auto">
-                            We are a family-operated web design shop on N Figarden Drive. Every site on this
-                            page was designed and coded by the same three people who answer the phone at{' '}
+                            Family-operated. The three people who built these sites answer{' '}
                             <a href="tel:+15597853834" className="text-dark font-bold hover:text-orange transition-colors">(559) 785-3834</a>.
                         </p>
                     </div>
@@ -994,7 +885,7 @@ export function HomePageV2() {
                 </div>
 
                 {/* ─── SELECTED WORK: live client sites, scrolling in a browser frame ─── */}
-                <WorkSlides />
+                <WorkSlides brief />
 
                 {/* ─── SERVICES ───
                     A drag-and-arrow rail rather than a grid. The motion means something:
@@ -1009,9 +900,7 @@ export function HomePageV2() {
                                     Web design first. The rest when you need it.
                                 </h2>
                                 <p className="lede text-lg md:text-xl text-gray font-medium leading-relaxed max-w-[52ch]">
-                                    Web design, search, and the listings that tie them together. Hand-coded or
-                                    WordPress, whichever suits how often you change it. None of it
-                                    subcontracted.
+                                    The website, search, and the listings that tie them together.
                                 </p>
                             </div>
 
@@ -1024,7 +913,7 @@ export function HomePageV2() {
                                         Which one do I need?
                                     </p>
                                     <p className="lede text-dark font-medium leading-relaxed max-w-[44ch]">
-                                        Start with the website. Every other service here sends people to it, so it has to load fast and make the phone easy to tap first.
+                                        Start with the website.
                                     </p>
                                 </div>
 
@@ -1102,9 +991,6 @@ export function HomePageV2() {
                         >
                             <div>
                                 <h3 className="text-2xl font-black tracking-tight mb-2">Everything, on one page.</h3>
-                                <p className="text-white/60 font-medium leading-relaxed">
-                                    Scope, what is included at each tier, and what we hand off at the end.
-                                </p>
                             </div>
                             <span className="inline-flex items-center gap-2 font-bold text-orange mt-8">
                                 All services
@@ -1128,10 +1014,8 @@ export function HomePageV2() {
 
                         <div className="border-t border-dark/15 pt-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-start">
                             <p className="text-lg text-gray font-medium leading-relaxed max-w-[62ch]">
-                                <span className="text-dark font-bold">Each site we build ships against the same build spec.</span>{' '}
-                                The $649 template and the $1,995 custom build both get a redirect map, schema
-                                and a speed budget, since those are the parts a cheaper quote usually leaves
-                                out to hit a lower number.
+                                <span className="text-dark font-bold">Each site ships against the same build spec.</span>{' '}
+                                Every build gets a redirect map, schema and a speed budget.
                             </p>
                             <Link
                                 to="/services"
@@ -1145,7 +1029,7 @@ export function HomePageV2() {
                 </section>
 
                 {/* ─── TESTIMONIALS (reused) ─── */}
-                <TestimonialsSection />
+                <TestimonialsSection limit={2} />
 
                 {/* ─── PRICING ───
                     Primitive: full-width rows, not a three-card pricing table. Price sits
@@ -1171,9 +1055,7 @@ export function HomePageV2() {
                             What does web design cost in Fresno?
                         </h2>
                         <p className="lede text-lg md:text-xl text-white/60 font-medium leading-relaxed max-w-[58ch] mb-16">
-                            Many Fresno web designers make you sit through a discovery call before anyone
-                            quotes a number, because a price quoted after forty minutes of rapport can be
-                            shaped by how much you seem able to pay, so ours are printed here.
+                            Our prices are printed here, before any call.
                         </p>
 
                         <div className="border-t border-white/15">
@@ -1212,8 +1094,7 @@ export function HomePageV2() {
                                 Get a quote <ArrowRight size={18} />
                             </Link>
                             <p className="text-white/50 font-medium leading-relaxed max-w-[54ch]">
-                                No contracts on any of it. You own the domain, the hosting account, and the
-                                code, and we transfer all three on request at no charge. Full breakdowns are on{' '}
+                                No contracts. You own the domain, the hosting account, and the code. Full breakdowns are on{' '}
                                 <Link to="/web-design" className="text-orange font-bold hover:underline">web design</Link>,{' '}
                                 <Link to="/maintenance" className="text-orange font-bold hover:underline">maintenance</Link>, and{' '}
                                 <Link to="/website-maintenance-cost" className="text-orange font-bold hover:underline">maintenance cost</Link>.
@@ -1241,7 +1122,7 @@ export function HomePageV2() {
                             Web design for the Fresno businesses we know well.
                         </h2>
                         <p className="lede text-lg text-gray font-medium leading-relaxed max-w-[62ch] mb-12">
-                            A restaurant website and a roofing website fail for different reasons, and we’ve built enough of both to know which.
+                            Restaurant and roofing websites fail for different reasons.
                         </p>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-9">
@@ -1259,7 +1140,7 @@ export function HomePageV2() {
                 </section>
 
                 {/* ─── PROCESS (reused) ─── */}
-                <ProcessSection />
+                <ProcessSection brief />
 
                 {/* ─── THE SPEC ───
                     Primitive: a two-column spec sheet on hairline rules. No icons, no
@@ -1270,9 +1151,7 @@ export function HomePageV2() {
                             What’s included in my website?
                         </h2>
                         <p className="lede text-lg text-gray font-medium leading-relaxed max-w-[58ch] mb-14">
-                            Lots of web designers promise fast and mobile-friendly, and few say what that
-                            means. Here is what you get, in plain terms, with the number underneath each one
-                            so you can hold us to it.
+                            A number under each one.
                         </p>
 
                         <dl className="border-t border-dark/15">
@@ -1301,10 +1180,10 @@ export function HomePageV2() {
                     <div className="max-w-6xl mx-auto">
                         <div className="mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-dark mb-5 tracking-tight max-w-[20ch]">
-                                Web design jobs we turn down, and where to send them.
+                                Jobs we turn down, and where to send them.
                             </h2>
                             <p className="lede text-lg md:text-xl text-gray font-medium leading-relaxed max-w-[62ch]">
-                                We get asked for these most weeks and we say no, even though it costs us money. Some are better handled by someone else, and we’ll point you there.
+                                We say no to these.
                             </p>
                         </div>
 
@@ -1322,17 +1201,19 @@ export function HomePageV2() {
                                         <h3 className="text-xl md:text-2xl font-black text-dark tracking-tight mb-3">
                                             {item.job}
                                         </h3>
-                                        <p className="text-gray font-medium leading-relaxed max-w-[64ch] mb-5">
+                                        <p className="text-gray font-medium leading-relaxed max-w-[64ch]">
                                             {item.why}
                                         </p>
-                                        <div className="border-l-2 border-orange pl-5">
-                                            <p className="text-[0.7rem] font-bold uppercase tracking-[0.13em] text-orange-hover mb-1">
-                                                Instead
-                                            </p>
-                                            <p className="font-bold text-dark leading-relaxed max-w-[58ch]">
-                                                {item.instead}
-                                            </p>
-                                        </div>
+                                        {item.instead && (
+                                            <div className="border-l-2 border-orange pl-5">
+                                                <p className="text-[0.7rem] font-bold uppercase tracking-[0.13em] text-orange-hover mb-1">
+                                                    Instead
+                                                </p>
+                                                <p className="font-bold text-dark leading-relaxed max-w-[58ch]">
+                                                    {item.instead}
+                                                </p>
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             ))}
@@ -1349,7 +1230,7 @@ export function HomePageV2() {
                                     Where we work.
                                 </h2>
                                 <p className="text-lg text-gray font-medium leading-relaxed mb-6">
-                                    Our web design company is at 6362 N Figarden Dr. #118, near Herndon and Bullard. Most of our clients are within twenty minutes of us. We would still rather meet at your shop, because the best stuff to put on your website is usually sitting in your yard.
+                                    Our Fresno office is at 6362 N Figarden Dr. #118, near Herndon and Bullard.
                                 </p>
                                 <p className="text-lg text-gray font-medium leading-relaxed mb-8">
                                     We take walk-ins and on-site meetings across{' '}
@@ -1359,8 +1240,7 @@ export function HomePageV2() {
                                             {i < neighborhoods.length - 2 ? ', ' : i === neighborhoods.length - 2 ? ', and ' : '. '}
                                         </span>
                                     ))}
-                                    Anywhere past that, we work over a screen share and it makes no difference
-                                    to the build.
+
                                 </p>
                                 <a
                                     href="https://www.google.com/maps/place/Boostify+USA+Web+Design+%26+SEO/@36.8250248,-119.8709754,17z/data=!3m2!1e3!4b1!4m6!3m5!1s0x809479893e14f2eb:0x4f3d031e35ffc106!8m2!3d36.8250248!4d-119.8684005!16s%2Fg%2F11cmpmyllw"
@@ -1390,13 +1270,11 @@ export function HomePageV2() {
                                     ))}
                                 </div>
                                 <p className="text-gray font-medium leading-relaxed">
-                                    Each of those pages covers pricing, timelines, and the questions we get
-                                    most often in that city. If yours is not listed, we still build there,
-                                    and{' '}
+                                    If yours is not listed,{' '}
                                     <Link to="/local-marketing" className="text-dark font-bold hover:text-orange transition-colors">
                                         the Central Valley page
                                     </Link>{' '}
-                                    covers the rest of the region.
+                                    covers the rest.
                                 </p>
                             </div>
                         </div>
@@ -1404,39 +1282,7 @@ export function HomePageV2() {
                 </section>
 
                 {/* ─── BLOG / SHOWCASE (reused) ─── */}
-                <WorkShowcase />
-
-                {/* ─── HOW TO VET AN AGENCY (including us) ───
-                    Heading sits in a left rail so the five questions read straight down
-                    one column. Five items in a two-up grid would leave a hole. */}
-                <section className="py-14 md:py-24 px-6 bg-light">
-                    <div className="max-w-6xl mx-auto">
-                        <div className="grid grid-cols-1 lg:grid-cols-[19rem_1fr] gap-10 lg:gap-20 items-start">
-                            <div className="lg:sticky lg:top-28">
-                                <h2 className="text-2xl md:text-3xl font-black text-dark mb-3 tracking-tight">
-                                    What should I ask a web designer before I pay a deposit?
-                                </h2>
-                                <p className="lede text-gray font-medium leading-relaxed">
-                                    Ask us. Then ask the next three shops you call. A portfolio only shows you
-                                    the work that went well.
-                                </p>
-                            </div>
-
-                            <ol className="border-t border-dark/10">
-                                {vetting.map((item, i) => (
-                                    <li key={i} className="py-6 border-b border-dark/10">
-                                        <h3 className="text-lg font-black text-dark mb-2 tracking-tight max-w-[52ch]">
-                                            {item.q}
-                                        </h3>
-                                        <p className="text-gray font-medium leading-relaxed max-w-[62ch]">
-                                            {item.a}
-                                        </p>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </div>
-                </section>
+                <WorkShowcase brief />
 
                 {/* ─── FAQ ───
                     Native <details> so answers ship in the static HTML. Marker reset
@@ -1472,8 +1318,7 @@ export function HomePageV2() {
                             <span>
                                 Not covered here? Call{' '}
                                 <a href="tel:+15597853834" className="text-dark font-bold hover:text-orange transition-colors">(559) 785-3834</a>{' '}
-                                and ask. We will tell you on the first call whether we are the right shop
-                                for the job, including when the answer is no.
+                                and ask.
                             </span>
                         </p>
                     </div>

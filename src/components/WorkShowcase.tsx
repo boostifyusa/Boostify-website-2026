@@ -42,7 +42,7 @@ const posts = [
   }
 ];
 
-export function WorkShowcase() {
+export function WorkShowcase({ brief = false }: { brief?: boolean }) {
   const MotionLink = motion(Link);
 
   return (
@@ -74,7 +74,7 @@ export function WorkShowcase() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-xl text-gray font-medium max-w-2xl">
-              How to compare Fresno web design companies, plus more on local SEO and Google Ads.
+              {brief ? 'How to compare agencies in Fresno.' : 'How to compare Fresno web design companies, plus more on local SEO and Google Ads.'}
             </motion.p>
           </div>
 
@@ -83,7 +83,7 @@ export function WorkShowcase() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="hidden md:block">
+            className={brief ? 'hidden' : 'hidden md:block'}>
             <div className="text-right">
               <div className="text-4xl font-black text-dark mb-1">Fresh</div>
               <div className="text-sm font-bold text-gray uppercase tracking-widest">
@@ -136,7 +136,7 @@ export function WorkShowcase() {
                       <span className="inline-block px-3 py-1 bg-orange text-white text-xs font-bold uppercase tracking-wider rounded-full">
                         {post.category}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-md border border-white/10 text-white text-xs font-bold uppercase tracking-wider rounded-full">
+                      <span className={`${brief ? 'hidden' : 'inline-flex'} items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-md border border-white/10 text-white text-xs font-bold uppercase tracking-wider rounded-full`}>
                         {post.tagIcon === 'mockup' ?
                           <Sparkles size={12} className="text-yellow-400" /> :
                           <BookOpen size={12} className="text-blue-300" />
@@ -172,9 +172,11 @@ export function WorkShowcase() {
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
                 Want results like these for your business?
               </h3>
-              <p className="text-white/60 font-medium">
-                Let's talk about what we can build together.
-              </p>
+              {!brief && (
+                <p className="text-white/60 font-medium">
+                  Let's talk about what we can build together.
+                </p>
+              )}
             </div>
             <Link
               to="/contact"

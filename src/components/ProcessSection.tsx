@@ -15,6 +15,7 @@ const steps = [
     description:
       'About forty-five minutes on the phone. What you sell, who buys it, and which jobs you\u2019d rather stop taking. If we\u2019re not the right fit we\u2019ll tell you right there, before you pay anything.',
     from: 'Your three best jobs from last year, and your worst one.',
+    brief: 'A forty-five minute call about what you sell.',
   },
   {
     number: '02',
@@ -24,6 +25,7 @@ const steps = [
     description:
       'Every page mapped before anything is designed. If you already have a site, this is where its URLs go into the redirect map that protects the rankings you\u2019ve got.',
     from: 'Photos of real work, and an hour to review the outline.',
+    brief: 'Every page is mapped, and old URLs go into a redirect map.',
   },
   {
     number: '03',
@@ -33,6 +35,7 @@ const steps = [
     description:
       'Built to the spec we agreed on. A staging link goes up on the first day of this phase and stays up, so you watch it come together instead of waiting for a reveal.',
     from: 'Notes on the staging site, whenever you get to them.',
+    brief: 'Built to spec, with a staging link that stays up.',
   },
   {
     number: '04',
@@ -42,12 +45,13 @@ const steps = [
     description:
       'Redirects go in before the DNS switch, not after. Analytics, Search Console and call tracking get wired up, then we watch the index for two weeks and fix whatever moves the wrong way.',
     from: 'Access to your domain registrar. That\u2019s the whole list.',
+    brief: 'Redirects go in before the DNS switch, then we watch the index for two weeks.',
   },
 ];
 
 const totalDays = steps.reduce((sum, s) => sum + s.days, 0);
 
-export function ProcessSection() {
+export function ProcessSection({ brief = false }: { brief?: boolean }) {
   return (
     <section className="py-24 md:py-32 px-6 bg-dark">
       <div className="max-w-6xl mx-auto">
@@ -56,7 +60,7 @@ export function ProcessSection() {
             Fresno website development, from first call to launch.
           </h2>
           <p className="text-lg text-white/55 font-medium leading-relaxed max-w-[46ch] lg:text-right lg:pb-2">
-            Four phases, about twenty-five working days, and a preview link you can open from week two on.
+            {brief ? 'Four phases, about twenty-five working days.' : 'Four phases, about twenty-five working days, and a preview link you can open from week two on.'}
           </p>
         </div>
 
@@ -111,12 +115,14 @@ export function ProcessSection() {
                 {step.title}
               </h3>
               <p className="text-white/55 font-medium leading-relaxed mb-5">
-                {step.description}
+                {brief ? step.brief : step.description}
               </p>
-              <p className="text-sm font-bold text-white/75 leading-relaxed">
-                <span className="text-orange">You provide: </span>
-                {step.from}
-              </p>
+              {!brief && (
+                <p className="text-sm font-bold text-white/75 leading-relaxed">
+                  <span className="text-orange">You provide: </span>
+                  {step.from}
+                </p>
+              )}
             </motion.div>
           ))}
         </div>

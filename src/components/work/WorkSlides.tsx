@@ -86,7 +86,7 @@ const phoneOrder = [
   ...featured.filter(p => !PHONE_LEAD.includes(p.slug) && !PHONE_SKIP.includes(p.slug)),
 ];
 
-export function WorkSlides() {
+export function WorkSlides({ brief = false }: { brief?: boolean } = {}) {
   const phone = useIsPhone();
   const items = phone ? phoneOrder : featured;
   const [i, setI] = useState(0);
@@ -157,10 +157,12 @@ export function WorkSlides() {
                 <div className="font-mono text-sm text-white/40 mb-5">{String(i + 1).padStart(2, '0')}</div>
                 <h3 className="text-4xl md:text-5xl font-black tracking-tight leading-[0.95] mb-4">{p.name}</h3>
                 <div className="text-white/60 font-medium mb-6">{p.industry}{p.city ? ` · ${p.city}` : ''}</div>
-                <p className="text-lg text-white/80 leading-relaxed max-w-[44ch] mb-7">{p.summary}</p>
-                <ul className="flex flex-wrap gap-2 mb-8">
-                  {p.services.map(s => <li key={s} className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/15 text-white/75">{s}</li>)}
-                </ul>
+                <p className={`text-lg text-white/80 leading-relaxed max-w-[44ch] ${brief ? 'mb-8' : 'mb-7'}`}>{p.summary}</p>
+                {!brief && (
+                  <ul className="flex flex-wrap gap-2 mb-8">
+                    {p.services.map(s => <li key={s} className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/15 text-white/75">{s}</li>)}
+                  </ul>
+                )}
                 <div className="flex flex-wrap items-center gap-5">
                   <Link to={`/work?p=${p.slug}`} className="inline-flex items-center gap-2 bg-orange hover:bg-orange-hover text-white font-bold px-6 py-3.5 rounded-lg transition-colors">
                     See the project <ArrowRight className="w-4 h-4" />

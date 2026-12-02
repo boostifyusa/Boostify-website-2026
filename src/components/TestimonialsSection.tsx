@@ -56,7 +56,8 @@ function GoogleLogo() {
     </svg>);
 
 }
-export function TestimonialsSection() {
+export function TestimonialsSection({ limit }: { limit?: number } = {}) {
+  const shown = limit ? [testimonials[1], testimonials[0]].slice(0, limit) : testimonials;
   return (
     <section className="py-16 md:py-32 px-6 bg-light">
       <div className="max-w-7xl mx-auto">
@@ -85,7 +86,7 @@ export function TestimonialsSection() {
               Locals
             </span>
           </motion.h2>
-          <motion.p
+          {!limit && <motion.p
             initial={{
               opacity: 1,
               y: 20
@@ -104,7 +105,7 @@ export function TestimonialsSection() {
             className="text-lg md:text-xl text-gray font-medium mb-4 md:mb-8">
 
             Don't just take our word for it.
-          </motion.p>
+          </motion.p>}
 
           {/* Google Rating Badge */}
           <motion.a
@@ -158,8 +159,8 @@ export function TestimonialsSection() {
         </div>
 
         {/* Reviews: a swipe row on phones, a grid from md up */}
-        <div className="service-rail flex md:grid md:grid-cols-3 gap-4 md:gap-8 mb-8 md:mb-12 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0">
-          {testimonials.map((testimonial, index) =>
+        <div className={`service-rail flex md:grid ${limit ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-4 md:gap-8 mb-8 md:mb-12 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0`}>
+          {shown.map((testimonial, index) =>
             <motion.div
               key={index}
               initial={{
