@@ -21,6 +21,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then(module => ({ defau
 const ContactPage = lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
 const OurWorkPage = lazy(() => import('./pages/OurWorkPage').then(module => ({ default: module.OurWorkPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(module => ({ default: module.PrivacyPolicyPage })));
+const BlogIndexPage = lazy(() => import('./pages/BlogIndexPage').then(module => ({ default: module.BlogIndexPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(module => ({ default: module.BlogPostPage })));
 const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage').then(module => ({ default: module.TermsOfServicePage })));
 const SMSProgramPage = lazy(() => import('./pages/SMSProgramPage').then(module => ({ default: module.SMSProgramPage })));
@@ -104,6 +105,7 @@ export function App() {
               <Route path="/terms" element={<TermsOfServicePage />} />
               <Route path="/sms" element={<SMSProgramPage />} />
               <Route path="/app-development" element={<AppDevelopmentPage />} />
+              <Route path="/blog" element={<BlogIndexPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/ai-automation" element={<AIPage />} />
               <Route path="/seo-audit" element={<SEOAuditPage />} />

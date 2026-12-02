@@ -37,10 +37,8 @@ const jobs = [
     name: 'A presence site',
     line: 'You need to exist, and you need to look legitimate.',
     who: [
-      'Most of your work already comes from referrals',
-      'People Google your name before they call you back',
-      'You are booked, and you want better jobs rather than more'],
-    does: 'Turns up on a search for your name, answers the handful of things every caller asks anyway, and makes the number easy to hit on a phone. That\u2019s the whole job, and it\u2019s a real one.',
+      'Most of your work already comes from referrals'],
+    does: 'Shows up when people search your name.',
     price: 'From $649',
     span: '2 to 3 weeks'
   },
@@ -50,33 +48,27 @@ const jobs = [
     name: 'A conversion machine',
     line: 'You need work from people outside your referral circle.',
     who: [
-      'Strangers land on you cold and have to be convinced',
-      'You are paying for traffic through ads or SEO and it has nowhere good to land',
-      'A booked calendar is the difference between two trucks and four'],
-    does: 'A page for each thing you sell instead of one page listing everything, so an ad or a search lands on the right one. Tracking on the calls, forms that survive spam, and a speed budget it has to clear before launch.',
+      'Strangers land on you cold and have to be convinced'],
+    does: 'A page for each thing you sell, with call tracking.',
     price: 'From $1,995',
     span: '3 to 5 weeks'
   }];
 
 const platforms = [
-  { you: 'You want to publish and edit the site yourself', build: 'WordPress', why: 'Roughly half our work. The editor is the whole reason, and for an owner changing things weekly without a developer it is still the best tool for the job.' },
-  { you: 'You sell physical products with inventory, tax and shipping', build: 'Shopify or headless commerce', why: 'We build the store. Inventory sync, tax tables and shipping rules are their own scope, so they get quoted separately rather than hidden in a page count.' },
-  { you: 'You have five to twenty pages that change a few times a year', build: 'Hand-coded and static', why: 'No database, no login, no plugin stack to patch monthly. It loads instantly and there is very little that can break.' },
-  { you: 'You need booking, a customer portal, or a real calculator', build: 'A custom application', why: 'A website is the wrong shape for this. Forcing it into one is how you get six plugins doing one job badly.' },
-  { you: 'You already run WordPress and it got slow', build: 'Repair before replace', why: 'Usually it\u2019s the theme and the plugin count causing it. That\u2019s cheaper to fix than to rebuild, and we\u2019ll tell you when that\u2019s the case.' }];
+  { you: 'You want to edit the site yourself', build: 'WordPress', why: 'Roughly half our work.' },
+  { you: 'Your pages change a few times a year', build: 'Hand-coded and static', why: 'No plugins to patch, and it loads fast.' },
+  { you: 'You need booking or a portal', build: 'A custom application', why: 'A website is the wrong shape.' }];
 
 const buildIncludes = [
-  { name: 'Design', body: 'We design the layout for your business and show it to you before any code gets written. Changes at that stage are free.' },
-  { name: 'Copywriting', body: 'We write it. Most small business sites lose people on the words rather than the design, and lines like "quality you can trust" do not tell anyone anything.' },
+  { name: 'Copywriting', body: 'We write it.' },
   // Outbound links anchored on the jargon itself, the way Rossmann anchors
   // "PC-3000" rather than a service name. Every spec we claim to build to points
   // at the published standard, so the claim is checkable instead of asserted.
-  { name: 'The build', body: 'Hand-coded and built mobile first. We check it against Core Web Vitals on a mid-priced phone before launch, because that\u2019s what most of your visitors are holding.',
+  { name: 'The build', body: 'Hand-coded and mobile first, checked against',
     href: 'https://web.dev/articles/vitals', linkText: 'Core Web Vitals' },
-  { name: 'SEO foundation', body: 'Page structure, internal links, titles, and JSON-LD with your real coordinates, written to Google\u2019s published spec.',
+  { name: 'SEO foundation', body: 'Titles, structure and JSON-LD to the',
     href: 'https://developers.google.com/search/docs/appearance/structured-data/local-business', linkText: 'LocalBusiness spec' },
-  { name: 'Forms that reach you', body: 'Tested on a phone, filtered against spam, and delivered to an address you check. We set up where they go during the build.' },
-  { name: 'Hosting, DNS and redirects', body: 'Your existing page addresses keep working after the switch. It\u2019s the step most rebuilds skip, and it\u2019s why traffic often drops after a redesign.',
+  { name: 'Redirects', body: 'Your old page addresses keep working, using a',
     href: 'https://developers.google.com/search/docs/crawling-indexing/301-redirects', linkText: '301 redirect' }];
 
 // Restructured for the comparison: a named dimension plus two SHORT cells.
@@ -86,26 +78,14 @@ const outcomes = [
   {
     dim: 'They open it on a phone',
     before: 'Pinch, zoom, hunt for the number',
-    after: 'The number is a button, before they scroll',
-    why: 'Most of your visitors are on a five-inch screen and standing somewhere noisy.'
-  },
-  {
-    dim: 'They want to know what you charge',
-    before: 'Call for a quote, so they don\u2019t',
-    after: 'A price or an honest range, on the page',
-    why: 'The ones who leave over this were not going to call and ask.'
-  },
-  {
-    dim: 'They came for one specific service',
-    before: 'Everything lives on the homepage',
-    after: 'A page built around that one service',
-    why: 'Also the thing that lets each one earn its own search traffic later.'
+    after: 'The number is a button',
+    why: 'Most visitors are on phones.'
   },
   {
     dim: 'Your hours or prices change',
-    before: 'Email the guy, wait, follow up twice',
-    after: 'You edit it yourself in about a minute',
-    why: 'Hours and prices go stale fastest, and stale ones cost you the call.'
+    before: 'Email the guy and wait',
+    after: 'You edit it yourself',
+    why: 'Stale hours cost you calls.'
   }];
 
 const areas = [
@@ -126,35 +106,19 @@ const areas = [
 // quoted elsewhere on this same page.
 const faqs = [
   {
-    question: 'I have a guy who does websites for $500. Why would I pay more?',
-    answer: 'Sometimes you should not, and if he delivers something that loads fast and you own outright, take it. What $500 usually skips is the copy, the redirect map, and anyone answering the phone in eight months. Ask him who owns the domain and what happens when it breaks, because those two answers tell you more about the next three years than the quote does.'
-  },
-  {
-    question: 'Can I just use Squarespace myself?',
-    answer: 'For a simple site, yes. A weekend and a subscription gets you something respectable and we would rather say that than sell you a build you didn\u2019t need. It stops working around the point you need a dozen service pages, real speed on a phone, and tracking that tells you where calls came from, which is also the point the subscription stops being the cheaper option.'
-  },
-  {
     question: 'How long does this take?',
-    answer: 'Two to three weeks for a simple site, three to five for a custom build. What moves that number isn\u2019t us, it\u2019s how fast photos and feedback come back. You get a staging link in the second week and it stays up, so you\u2019re never waiting on a reveal to find out where it stands.'
+    answer: 'Two to three weeks for a simple site, three to five for a custom build.'
   },
   {
     question: 'What happens if I want to leave?',
-    answer: 'You take everything. Domain, hosting, code, content, analytics, transferred on request in writing at no charge. There\u2019s no proprietary builder to be trapped in and no cancellation call to sit through. If an agency can\u2019t answer that in one sentence, that\u2019s your answer.'
-  },
-  {
-    question: 'Do I have to write the content?',
-    answer: 'No. We interview you for about an hour and write it, then you fix what we got wrong, which is a much easier job than a blank page. What we do need is photos of your actual work. Stock photos of another company\u2019s crew are visible from orbit and they cost you trust on the exact page where you were about to earn it.'
-  },
-  {
-    question: 'What does it cost to keep running?',
-    answer: 'Hosting and the domain are roughly $20 to $30 a month and you can pay those directly rather than through us. Our care plan is $99 a month, it\u2019s optional, and plenty of clients launch, take the keys, and we don\u2019t hear from them again until they open a second location.'
+    answer: 'You take everything: domain, hosting, code, content and analytics, at no charge.'
   }];
 
 export function WebDesignPage() {
   return (
     <div className="min-h-screen bg-white selection:bg-orange selection:text-white">
       <SeoHead
-        title="Web Design in Fresno, CA | Custom Websites From $649 | Boostify USA"
+        title="Web Design in Fresno, CA | Custom Websites From $649"
         description="Web design in Fresno, two ways: a site that makes you look legitimate, or one built to generate calls. Straight answers on scope, WordPress, pricing and what each one is for."
         canonicalUrl="/web-design"
       />
@@ -474,12 +438,11 @@ export function WebDesignPage() {
                   strokeWidth={2.5} />
               </motion.div>
               <h2 className="text-4xl md:text-5xl font-black text-dark mb-6 tracking-tight">
-                Three ways the work goes{' '}
-                <span className="text-red-500">somewhere else.</span>
+                Three ways Fresno customers{' '}
+                <span className="text-red-500">go somewhere else.</span>
               </h2>
               <p className="text-xl text-gray font-medium max-w-[68ch] mx-auto">
-                All three happen after a customer has already found you, which means the visit is
-                paid for before the site gets a chance to lose it.
+                All three happen after a customer has found you.
               </p>
             </div>
 
@@ -487,17 +450,17 @@ export function WebDesignPage() {
               {[
                 {
                   title: 'They left before it loaded',
-                  desc: 'On cell service, a heavy site takes long enough that people back out before it draws.',
+                  desc: 'Heavy sites load slowly on phones.',
                   icon: Clock
                 },
                 {
                   title: 'It looks like nobody is home',
-                  desc: 'Copyright 2019, stock photos of a crew that\u2019s not yours, prices long out of date, and people read all of it as a business that might not pick up.',
+                  desc: 'Old dates and stock photos.',
                   icon: X
                 },
                 {
                   title: 'They could not find it',
-                  desc: 'The number is an image, the service they wanted is three clicks in, and the form asks nine questions before it will submit.',
+                  desc: 'The number is an image.',
                   icon: Search
                 }].
                 map((item, i) =>
@@ -547,15 +510,11 @@ export function WebDesignPage() {
                   Built for Blazing Speed
                 </h2>
                 <p className="text-lg text-gray font-medium mb-8 leading-relaxed">
-                  We hand-code our sites using modern technology, not heavy page
-                  builders. This means near-instant load times, better Google
-                  rankings, and happier customers.
+                  Hand-coded, not built on heavy page builders.
                 </p>
                 <ul className="space-y-3">
                   {[
-                    '90+ Google PageSpeed Scores',
-                    'Optimized Images & Assets',
-                    'Global CDN Hosting'].
+                    '90+ Google PageSpeed Scores'].
                     map((item, i) =>
                       <li
                         key={i}
@@ -835,19 +794,15 @@ export function WebDesignPage() {
                   SEO Baked In, Not Sprinkled On
                 </h2>
                 <p className="text-lg text-gray font-medium mb-8 leading-relaxed">
-                  Most designers don't know SEO. We build every site with the
-                  proper structure, schema markup, and local keywords needed to
-                  rank. Based in Fresno? See our dedicated{' '}
+                  Built with schema markup. In Fresno? See our{' '}
                   <Link to="/" className="text-orange font-bold hover:underline">
                     Fresno web design
                   </Link>{' '}
-                  services.
+                  page.
                 </p>
                 <ul className="space-y-3">
                   {[
-                    'Proper Heading Structure',
-                    'Local Schema Markup',
-                    'Meta Tags & Descriptions'].
+                    'Local Schema Markup'].
                     map((item, i) =>
                       <li
                         key={i}
@@ -873,12 +828,10 @@ export function WebDesignPage() {
         <section className="py-20 md:py-28 px-6 bg-light/50">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-black text-dark tracking-tight max-w-[20ch] mb-5">
-              Which job are you hiring a website to do?
+              Which job should your Fresno website do?
             </h2>
             <p className="text-lg text-gray font-medium leading-relaxed max-w-[64ch] mb-14">
-              Nearly every agency sells the second one to everybody, because it costs more.
-              If nine out of ten of your jobs come from referrals, you would be buying a
-              machine you have no intention of feeding.
+              Many agencies sell the second one to everybody.
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6">
@@ -932,10 +885,8 @@ export function WebDesignPage() {
               Do you need WordPress?
             </h2>
             <p className="text-lg text-gray font-medium leading-relaxed max-w-[66ch] mb-12">
-              <a href="https://w3techs.com/technologies/details/cm-wordpress" target="_blank" rel="noopener noreferrer" className="text-dark font-bold hover:text-orange transition-colors">WordPress runs a huge share of the web</a>{' '}
-              and it is a good tool doing the job it was built for. It is also why a lot of small business sites are slow, because a
-              brochure site does not need a database, a login screen, and forty plugins that
-              want patching every month. The question is not which platform wins. It is how often you change your site.
+              <a href="https://w3techs.com/technologies/details/cm-wordpress" target="_blank" rel="noopener noreferrer" className="text-dark font-bold hover:text-orange transition-colors">WordPress runs a huge share of the web</a>,{' '}
+              but a brochure site does not need forty plugins.
             </p>
 
             <div className="overflow-x-auto -mx-6 px-6">
@@ -960,14 +911,11 @@ export function WebDesignPage() {
             </div>
 
             <p className="text-gray font-medium leading-relaxed max-w-[64ch] mt-8">
-              We build on all of these in house and we do not get paid more for picking
-              one. If the honest answer is that you should keep what you have, that is a
-              cheaper conversation for you and a shorter one for us, and a{' '}
+              A{' '}
               <Link to="/maintenance" className="text-dark font-bold hover:text-orange transition-colors">care plan</Link>{' '}
-              usually fixes a slow WordPress site for less than a rebuild costs. When the
-              job turns out to need booking, a portal, or logins, that is{' '}
+              often fixes a slow WordPress site. Booking or logins are{' '}
               <Link to="/app-development" className="text-dark font-bold hover:text-orange transition-colors">app development</Link>{' '}
-              rather than a website, and we will say so before you pay for the wrong thing.
+              rather than a website.
             </p>
           </div>
         </section>
@@ -986,11 +934,8 @@ export function WebDesignPage() {
               What changes the week after launch.
             </h2>
             <p className="text-lg text-gray font-medium leading-relaxed max-w-[58ch] mb-12">
-              Four things that are true of most local business sites, and what each one
-              turns into once the rebuild is live. Getting found for what you sell, rather
-              than just your own name, is{' '}
-              <Link to="/local-seo" className="text-dark font-bold hover:text-orange transition-colors">local SEO</Link>{' '}
-              and it starts the day the site ships.
+              Getting found for what you sell is{' '}
+              <Link to="/local-seo" className="text-dark font-bold hover:text-orange transition-colors">local SEO</Link>.
             </p>
 
             {/* Cells carry their own surface, so the panel can never drift out of
@@ -1102,12 +1047,6 @@ export function WebDesignPage() {
                 <h2 className="text-3xl md:text-4xl font-black text-dark tracking-tight mb-4">
                   Victor Joaquin builds these himself.
                 </h2>
-                <p className="text-lg text-gray font-medium leading-relaxed max-w-[68ch] mb-4">
-                  Not a project manager relaying notes to a contractor in another time zone.
-                  The person who takes your discovery call is the person who writes the copy,
-                  builds the pages, and is still reachable in month eight when something needs
-                  changing.
-                </p>
                 <p className="text-gray font-medium leading-relaxed max-w-[68ch] mb-6">
                   He built{' '}
                   <a href="https://today.fresnostate.edu" target="_blank" rel="noopener noreferrer" className="text-dark font-bold hover:text-orange transition-colors">
@@ -1117,9 +1056,7 @@ export function WebDesignPage() {
                   <a href="https://www.sba.gov" target="_blank" rel="noopener noreferrer" className="text-dark font-bold hover:text-orange transition-colors">
                     U.S. Small Business Administration
                   </a>{' '}
-                  to speak on SEO and AI, and runs the defense technology startup DarkSigma
-                  outside of Boostify. That is why you get a speed number and a redirect
-                  process in writing instead of adjectives.
+                  to speak on SEO and AI.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -1148,9 +1085,8 @@ export function WebDesignPage() {
               The "Love It" Guarantee
             </h2>
             <p className="text-xl text-white/80 font-medium mb-10 leading-relaxed">
-              We're confident in our craft. If you don't love the design we
-              create for you, we'll keep refining it until you do, or you don't
-              pay a dime for the build.
+              If you don't love the design, we'll keep refining it until you do,
+              or you don't pay for the build.
             </p>
             <div className="inline-block px-6 py-2 rounded-full border border-white/20 bg-white/5 text-sm font-bold uppercase tracking-wider">
               No Risk • 100% Satisfaction
@@ -1172,42 +1108,41 @@ export function WebDesignPage() {
                   What usually comes next.
                 </h2>
                 <p className="text-gray font-medium leading-relaxed">
-                  A site is the foundation, not the whole job. Here is the order most clients add things in, and the point at which each one starts
-                  paying for itself.
+                  What clients usually add.
                 </p>
               </div>
 
               <div className="divide-y divide-gray-light border-y border-gray-light">
                 {[
                   {
-                    when: 'Once the site is live and you want strangers, not just referrals',
+                    when: 'To reach strangers',
                     to: '/local-seo',
                     name: 'Local SEO',
-                    body: 'Getting into the three-result map pack is separate work from building the site. It\u2019s what puts you in front of people who haven\u2019t heard of you yet.'
+                    body: 'Map pack rankings.'
                   },
                   {
-                    when: 'When you need calls this month rather than next quarter',
+                    when: 'For calls this month',
                     to: '/local-marketing',
                     name: 'Local marketing and LSAs',
-                    body: 'Google Business Profile management, Local Service Ads, reviews, and the call tracking that tells you which one produced the phone call.'
+                    body: 'Local Service Ads and reviews.'
                   },
                   {
-                    when: 'The day after launch, if you would rather not think about it again',
+                    when: 'After launch',
                     to: '/maintenance',
                     name: 'Website care, from $99 a month',
-                    body: 'Updates, backups, uptime and form monitoring, and content changes on request, with no contract and nothing stopping you from starting it a year after launch.'
+                    body: 'Updates, backups and monitoring.'
                   },
                   {
-                    when: 'When the same question reaches you fifty times a month',
+                    when: 'For repeat questions',
                     to: '/ai-automation',
                     name: 'AI automation',
-                    body: 'Intake, follow-up, and the after-hours replies that otherwise sit in an inbox until Monday.'
+                    body: 'Intake and after-hours replies.'
                   },
                   {
-                    when: 'When a website is the wrong shape for the problem',
+                    when: 'When a website is the wrong shape',
                     to: '/app-development',
                     name: 'App development',
-                    body: 'Booking flows, customer portals, and internal tools. If you\u2019re trying to force this into a website with six plugins, stop.'
+                    body: 'Booking flows and portals.'
                   }
                 ].map((r) =>
                   <Link key={r.to} to={r.to} className="group grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-2 md:gap-10 py-6 hover:bg-light/60 transition-colors -mx-4 px-4">
@@ -1255,15 +1190,13 @@ export function WebDesignPage() {
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-20 items-start">
               <div>
                 <h2 className="text-3xl md:text-4xl font-black text-dark tracking-tight mb-4">
-                  Where we build.
+                  Where we build in Fresno.
                 </h2>
                 <p className="text-gray font-medium leading-relaxed mb-4">
-                  The office is at 6362 N Figarden Dr. #118 in Fresno, off Figarden between
-                  Herndon and Bullard. Most clients are inside twenty minutes of that door,
-                  and we would rather meet at your shop than ours.
+                  The office is at 6362 N Figarden Dr. #118 in Fresno.
                 </p>
                 <p className="text-gray font-medium leading-relaxed">
-                  Pick your city for local pricing, work we&rsquo;ve done nearby, and the questions businesses there ask us most.
+                  Pick your city for local pricing and nearby work.
                 </p>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -1309,11 +1242,10 @@ export function WebDesignPage() {
             </div>
 
             <p className="mt-10 text-gray font-medium leading-relaxed max-w-[64ch]">
-              Looking for Fresno specifically? The{' '}
+              The{' '}
               <Link to="/" className="text-dark font-bold hover:text-orange transition-colors">Fresno web design page</Link>{' '}
-              covers local pricing and examples. Otherwise call{' '}
-              <a href="tel:+15597853834" className="text-dark font-bold hover:text-orange transition-colors">(559) 785-3834</a>{' '}
-              and we will tell you which of the two jobs above you are hiring for.
+              covers local pricing and examples. Or call{' '}
+              <a href="tel:+15597853834" className="text-dark font-bold hover:text-orange transition-colors">(559) 785-3834</a>.
             </p>
           </div>
         </section>
@@ -1330,7 +1262,7 @@ export function WebDesignPage() {
                   References
                 </h2>
                 <p className="text-xs text-gray font-medium leading-relaxed max-w-[30ch]">
-                  The published standards behind the numbers we quote.
+                  The standards behind our numbers.
                 </p>
               </div>
 
@@ -1338,9 +1270,7 @@ export function WebDesignPage() {
                 {[
                   { t: 'Core Web Vitals thresholds', s: 'web.dev', h: 'https://web.dev/articles/vitals' },
                   { t: 'LocalBusiness structured data', s: 'Google Search Central', h: 'https://developers.google.com/search/docs/appearance/structured-data/local-business' },
-                  { t: '301 redirects and site moves', s: 'Google Search Central', h: 'https://developers.google.com/search/docs/crawling-indexing/301-redirects' },
-                    { t: 'PageSpeed Insights', s: 'Test any URL yourself', h: 'https://pagespeed.web.dev/' },
-                  { t: 'CMS usage across the web', s: 'W3Techs survey', h: 'https://w3techs.com/technologies/details/cm-wordpress' }
+                  { t: '301 redirects and site moves', s: 'Google Search Central', h: 'https://developers.google.com/search/docs/crawling-indexing/301-redirects' }
                 ].map((r) =>
                   <li key={r.h} className="py-2.5">
                     <a href={r.h} target="_blank" rel="noopener noreferrer" className="group flex items-baseline gap-2">

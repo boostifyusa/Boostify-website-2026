@@ -6,6 +6,7 @@ import { blogPosts } from './src/data/posts'
 const dynamicRoutes = [
   ...Object.keys(blogPosts).map(slug => `/blog/${slug}`),
   // Static Routes
+  '/blog',
   '/services',
   '/web-design',
   '/local-seo',

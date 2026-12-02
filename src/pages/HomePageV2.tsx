@@ -596,8 +596,7 @@ export function HomePageV2() {
                                 className="inline-flex items-center gap-2 md:gap-2.5 text-xs md:text-sm font-bold uppercase tracking-[0.12em] md:tracking-[0.13em] text-orange md:text-orange-hover mb-5 md:mb-8 text-wrap"
                             >
                                 <MapPin size={14} strokeWidth={3} className="shrink-0" />
-                                <span className="md:hidden">Fresno web design, since 2014</span>
-                                <span className="hidden md:inline">Fresno web design &amp; SEO, since 2014</span>
+                                <span>Fresno web design<span className="hidden md:inline"> &amp; SEO</span>, since 2014</span>
                             </motion.h1>
 
                             <motion.h2

@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import fetch from 'node-fetch';
 
 import compression from 'compression';
+import crypto from 'crypto';
 
 dotenv.config();
 
@@ -14,6 +15,13 @@ const PORT = process.env.PORT || 3001;
 app.use(compression());
 app.use(cors());
 app.use(express.json());
+
+// API responses are never cached. A route that wants caching (the static-map
+// proxy) sets its own Cache-Control, which replaces this.
+app.use('/api', (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+});
 
 // ─── Canonical Host ──────────────────────────────────────────────────
 // nginx hands every hostname on :443 to this app, so www., the old
@@ -203,7 +211,6 @@ const seoRedirects = {
     '/guides/taking-photos': '/web-design',
     '/support-policy': '/terms',
     '/tos': '/terms',
-    '/blog': '/',
     '/category/web-design': '/web-design',
     '/category/development': '/web-design',
     '/category/ui-ux-design': '/web-design',
@@ -240,6 +247,53 @@ app.use((req, res, next) => {
     next();
 });
 
+// ─── Prerendered HTML: validators, not a freshness window ──────────────
+// Last-Modified is the file's mtime and the ETag is a hash of its content, with
+// Cache-Control "max-age=0, must-revalidate": browsers, Cloudflare and crawlers may
+// keep a copy but must ask before using it, and get a 304 while it is unchanged.
+// A deploy swaps in new files (new mtime, new hash), so the next request after a
+// deploy gets the new page; nothing is ever served from a stale freshness window.
+// The parsed file is kept in memory and reloaded when its mtime or size changes.
+const prerenderedCache = new Map();
+
+function sendPrerenderedEntry(req, res, entry) {
+    res.set({
+        'Cache-Control': 'public, max-age=0, must-revalidate',
+        'Last-Modified': entry.lastModified,
+        'ETag': entry.etag,
+    });
+    if (req.fresh) return res.status(304).end();
+    return res.status(200).type('html').send(entry.html);
+}
+
+function sendPrerendered(req, res, file) {
+    fs.stat(file, (statErr, st) => {
+        if (statErr) {
+            console.error('Prerender stat error:', statErr.message);
+            return res.sendFile(file);
+        }
+        const hit = prerenderedCache.get(file);
+        if (hit && hit.mtimeMs === st.mtimeMs && hit.size === st.size) {
+            return sendPrerenderedEntry(req, res, hit);
+        }
+        fs.readFile(file, 'utf8', (err, html) => {
+            if (err) {
+                console.error('SSR injection error:', err?.message);
+                return res.sendFile(file); // Fallback to unmodified
+            }
+            const entry = {
+                mtimeMs: st.mtimeMs,
+                size: st.size,
+                html,
+                lastModified: st.mtime.toUTCString(),
+                etag: `W/"${crypto.createHash('sha1').update(html).digest('base64url')}"`,
+            };
+            prerenderedCache.set(file, entry);
+            sendPrerenderedEntry(req, res, entry);
+        });
+    });
+}
+
 // ─── SSR Middleware ──────────────────────────────────────────────────
 // Handle all page requests, serving prerendered HTML or dynamic skeletons.
 // Assets are excluded via the first guard inside the middleware.
@@ -270,6 +324,12 @@ app.use((req, res, next) => {
     const specificIndexPath = path.join(DIST_DIR, normalizedPath, 'index.html');
     const isPrerendered = fs.existsSync(specificIndexPath);
 
+    // Prerendered pages are complete files: serve them with validators so a
+    // repeat visit or a crawler gets a 304 when nothing changed.
+    if (isPrerendered) {
+        return sendPrerendered(req, res, specificIndexPath);
+    }
+
     const indexPath = isPrerendered ? specificIndexPath : path.join(DIST_DIR, 'index.html');
 
     const schemas = ssrSchemas.get(normalizedPath) || ssrSchemas.get(req.path);
@@ -279,12 +339,6 @@ app.use((req, res, next) => {
         if (err) {
             console.error('SSR injection error:', err?.message);
             return res.sendFile(indexPath); // Fallback to unmodified
-        }
-
-        // If we serve a pre-rendered file, it already has meta tags and content.
-        // We skip the dynamic injection to avoid "double" tags and ensure the best content is served.
-        if (isPrerendered) {
-            return res.status(200).send(html);
         }
 
         let modified = html;

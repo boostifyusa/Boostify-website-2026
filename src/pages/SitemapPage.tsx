@@ -59,10 +59,10 @@ const sitemapLinks = [
     },
     {
         category: 'Insights & Resources',
-        links: Object.entries(blogPosts).map(([slug, post]: [string, any]) => ({
+        links: [{ name: 'Blog', path: '/blog' }, ...Object.entries(blogPosts).map(([slug, post]: [string, any]) => ({
             name: post.title,
             path: `/blog/${slug}`
-        }))
+        }))]
     }
 ];
 

@@ -26,6 +26,8 @@ ln -sfn "$APP/node_modules" "$STAGE/node_modules"
 
 cd "$STAGE"
 rm -rf dist
+# The staging copy has no .git; clean-sitemap.js reads each page's last commit date from the live repo.
+export SITEMAP_GIT_DIR="$APP/.git"
 NODE_OPTIONS=--max-old-space-size=1536 npm run build
 
 # Every page in the sitemap must have its prerendered file.

@@ -37,7 +37,7 @@ export function SeoHead({
             <meta name="description" content={description} />
             {keywords && <meta name="keywords" content={keywords} />}
             {noIndex && <meta name="robots" content="noindex, nofollow" />}
-            {!noIndex && <meta name="robots" content="index, follow" />}
+            {!noIndex && <meta name="robots" content="index, follow, max-image-preview:large" />}
 
             {/* Canonical URL */}
             {fullCanonicalUrl && <link rel="canonical" href={fullCanonicalUrl} />}

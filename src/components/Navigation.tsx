@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Menu,
   X,
@@ -79,6 +79,15 @@ const navLinks = [
   {
     name: 'About',
     href: '/about'
+  },
+  {
+    name: 'Blog',
+    href: '/blog',
+    // The bar has no spare width at 768-799px and 1024-1279px (it already wraps at
+    // 1024-1199px), so there Blog stays in the HTML but is not drawn, rather than
+    // pushing the bar onto a second line. Everywhere else it sits with the others;
+    // under 768px it is in the menu sheet, and the footer links it at every width.
+    cls: 'hidden min-[800px]:max-[1023px]:inline xl:inline'
   },
   {
     name: 'Contact',
@@ -182,28 +191,23 @@ export function Navigation({ inkOnPhone = false }: { inkOnPhone?: boolean } = {}
 
                   </Link>
 
-                  <AnimatePresence>
-                    {servicesOpen &&
-                      <motion.div
-                        initial={{
-                          opacity: 0,
-                          y: 8,
-                          x: '-42%'
-                        }}
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          x: '-42%'
-                        }}
-                        exit={{
-                          opacity: 0,
-                          y: 8,
-                          x: '-42%'
-                        }}
-                        transition={{
-                          duration: 0.15
-                        }}
-                        className="absolute top-full left-1/2 pt-3">
+                  {/* Always in the DOM (and so in the prerendered HTML) so crawlers see
+                      the Services links. Closed = transparent and `invisible`, which also
+                      takes the links out of the tab order and the hover area; the
+                      visibility change is timed to the 150ms fade so it looks the same
+                      as the old mount/unmount. */}
+                  <motion.div
+                    initial={false}
+                    animate={{
+                      opacity: servicesOpen ? 1 : 0,
+                      y: servicesOpen ? 0 : 8,
+                      x: '-42%'
+                    }}
+                    transition={{
+                      duration: 0.15
+                    }}
+                    style={{ transition: 'visibility 0.15s' }}
+                    className={`absolute top-full left-1/2 pt-3 ${servicesOpen ? 'visible' : 'invisible'}`}>
 
                         <div className="bg-white rounded-xl border border-gray-light shadow-xl w-[min(700px,calc(100vw-3rem))] grid grid-cols-[1fr_15.5rem] overflow-hidden">
                           <div className="p-3">
@@ -274,15 +278,13 @@ export function Navigation({ inkOnPhone = false }: { inkOnPhone?: boolean } = {}
                             )}
                           </div>
                         </div>
-                      </motion.div>
-                    }
-                  </AnimatePresence>
+                  </motion.div>
                 </div> :
 
                 <Link
                   key={link.name}
                   to={link.href}
-                  className="text-dark font-semibold hover:text-orange transition-colors duration-200 tracking-tight">
+                  className={`text-dark font-semibold hover:text-orange transition-colors duration-200 tracking-tight${'cls' in link && link.cls ? ` ${link.cls}` : ''}`}>
 
                   {link.name}
                 </Link>
@@ -386,6 +388,7 @@ export function Navigation({ inkOnPhone = false }: { inkOnPhone?: boolean } = {}
                   { name: 'Our Work', href: '/work' },
                   { name: 'Pricing', href: '/#pricing' },
                   { name: 'About', href: '/about' },
+                  { name: 'Blog', href: '/blog' },
                   { name: 'Contact', href: '/contact' },
                 ].map(l =>
                   <li key={l.href} className="border-t border-white/10">
