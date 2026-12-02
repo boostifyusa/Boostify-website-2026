@@ -186,6 +186,32 @@ export function PrivacyPolicyPage() {
                         small files stored on your device that help us analyze
                         web traffic and remember your preferences.
                       </p>
+                      <p className="mt-3">
+                        We use Google Analytics and Microsoft Clarity to see how
+                        visitors use our website, including pages viewed,
+                        clicks, scrolling and session replays, so we can
+                        improve it. Form fields are masked and not recorded.
+                        Google and Microsoft collect this data with cookies and
+                        similar technologies. See the{' '}
+                        <a
+                          href="https://privacy.microsoft.com/privacystatement"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-orange underline"
+                        >
+                          Microsoft Privacy Statement
+                        </a>{' '}
+                        and{' '}
+                        <a
+                          href="https://policies.google.com/privacy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-orange underline"
+                        >
+                          Google Privacy Policy
+                        </a>
+                        .
+                      </p>
                     </div>
 
                     <div>

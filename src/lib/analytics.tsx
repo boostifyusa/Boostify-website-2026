@@ -20,6 +20,8 @@ import { useLocation } from 'react-router-dom';
  *   form_submit_click, section_view, scroll_depth 25/50/75/90,
  *   engaged_time 30/60/120 s, copy_phone / copy_email / copy_text.
  * No PII goes to GA: no names, emails, phone numbers or messages.
+ * - Microsoft Clarity loads with GA (same opt-out rules): recordings and heatmaps.
+ *   Ad visits (gclid/gbraid/wbraid) carry the Clarity tag traffic=google_ads.
  */
 
 declare global {
@@ -41,6 +43,10 @@ const ADS_LABEL = {
     audit: (import.meta.env.VITE_GADS_AUDIT_LABEL || '5fApCJXg98IdENfRtcBB').trim(), // Free audit signup
     webcall: (import.meta.env.VITE_GADS_WEBCALL_LABEL || 'XpJZCMOx-sIdENfRtcBB').trim(), // Calls from website (60 s+)
 };
+// Microsoft Clarity (project "boostifyusa.com", owner victor@boostifyusa.com): session
+// recordings and heatmaps. Public project ID, not a secret. Clarity's default masking
+// hides what people type into form fields.
+const CLARITY_ID: string = (import.meta.env.VITE_CLARITY_ID || 'zmlbeazm28').trim();
 const SITE_PHONE_DIGITS = '5597853834';
 const SITE_PHONE_SHOWN = /\(559\)\s?785-3834|559[-.\s]785[-.\s]3834/g;
 
@@ -84,6 +90,30 @@ function adsConversion(label: string) {
     } catch { /* never break the page */ }
 }
 
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+
+/** Loads Clarity once (Microsoft's standard snippet) and tags visits that came from a Google ad. */
+function initClarity() {
+    if (!CLARITY_ID) return;
+    const w = window as unknown as { clarity?: ClarityFn };
+    if (w.clarity) return;
+    const fn: ClarityFn = function clarity() {
+        // eslint-disable-next-line prefer-rest-params
+        (fn.q = fn.q || []).push(arguments);
+    };
+    w.clarity = fn;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+    document.head.appendChild(s);
+    try {
+        const p = new URLSearchParams(window.location.search);
+        if (p.has('gclid') || p.has('gbraid') || p.has('wbraid')) fn('set', 'traffic', 'google_ads');
+        const campaign = p.get('utm_campaign');
+        if (campaign) fn('set', 'utm_campaign', campaign.slice(0, 100));
+    } catch { /* never break the page */ }
+}
+
 function enabled() {
     return Boolean(GA_ID) && typeof window !== 'undefined' && !navigator.webdriver;
 }
@@ -120,6 +150,8 @@ function init() {
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(s);
+
+    initClarity();
 
     // Delegated, capture phase: catches every link and button, present or future.
     document.addEventListener('click', (e) => {
