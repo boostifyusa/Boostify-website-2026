@@ -150,6 +150,20 @@ loadAuditConfig();
 // Watch for changes
 // Config watcher included in central watcher below
 
+// ─── Social short links ─────────────────────────────────────────────
+// boostifyusa.com/ig, /yt, /fb, /tt, /li (bio links) and /yt/<video-slug> etc.
+// forward to the home page with UTM tags, so visits from social apps are
+// attributed even when the in-app browser hides the referrer. 302 + noindex:
+// they are links, not pages, and their targets may change.
+const SOCIAL_SHORT = { ig: 'instagram', yt: 'youtube', fb: 'facebook', tt: 'tiktok', li: 'linkedin' };
+app.get(/^\/(ig|yt|fb|tt|li)(?:\/([a-z0-9-]{1,60}))?\/?$/i, (req, res) => {
+    const source = SOCIAL_SHORT[req.params[0].toLowerCase()];
+    const campaign = (req.params[1] || 'bio').toLowerCase();
+    res.set('Cache-Control', 'no-store');
+    res.set('X-Robots-Tag', 'noindex');
+    res.redirect(302, `/?utm_source=${source}&utm_medium=social&utm_campaign=${campaign}`);
+});
+
 // ─── SEO 301 Redirects ──────────────────────────────────────────────
 // Includes every URL from the old WordPress site (pre Feb 2026) so its
 // links and rankings land on the live equivalent instead of a 404.
