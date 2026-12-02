@@ -109,7 +109,7 @@ const outcomes = [
   }];
 
 const areas = [
-  { name: 'Our office', to: '/' },
+  { name: 'Fresno', to: '/' },
   { name: 'Clovis', to: '/clovis-web-design' },
   { name: 'Visalia', to: '/visalia-web-design' },
   { name: 'Madera', to: '/madera-marketing-agency' },
@@ -154,15 +154,15 @@ export function WebDesignPage() {
   return (
     <div className="min-h-screen bg-white selection:bg-orange selection:text-white">
       <SeoHead
-        title="Custom Web Design for Small Business | Boostify USA"
-        description="Two kinds of website: one that makes you look legitimate, one built to generate calls. Straight answers on scope, WordPress, pricing and what each one is for."
+        title="Web Design in Fresno, CA | Custom Websites From $649 | Boostify USA"
+        description="Web design in Fresno, two ways: a site that makes you look legitimate, or one built to generate calls. Straight answers on scope, WordPress, pricing and what each one is for."
         canonicalUrl="/web-design"
       />
       <SchemaJSON
         type="Service"
         data={{
           name: "Web Design",
-          description: "Professional web design services for local businesses in the Central Valley.",
+          description: "Professional web design services for local businesses in Fresno, CA.",
           provider: {
             "@type": "ProfessionalService",
             "@id": "https://boostifyusa.com/#localbusiness",
@@ -188,7 +188,7 @@ export function WebDesignPage() {
               { "@type": "ContactPoint", "telephone": "+1-559-785-3834", "contactType": "customer service" }
             ]
           },
-          areaServed: "Central Valley, CA",
+          areaServed: "Fresno, CA",
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "Web design",
@@ -306,12 +306,12 @@ export function WebDesignPage() {
                 Custom Web Design
               </div>
               <h1 className="text-5xl md:text-7xl font-black text-dark mb-6 tracking-tighter leading-[0.95]">
-                Web Design That Works As{' '}
+                Web Design in Fresno That Works As{' '}
                 <span className="text-orange">Hard As You Do.</span>
               </h1>
               <p className="text-xl text-gray font-medium mb-10 leading-relaxed max-w-lg">
                 Stop losing customers to ugly, slow websites. We build custom
-                digital storefronts that turn Central Valley neighbors into paying
+                digital storefronts that turn Fresno neighbors into paying
                 customers.
               </p>
 
@@ -730,7 +730,7 @@ export function WebDesignPage() {
                 <div className="bg-white/10 rounded-full px-4 py-3 flex items-center gap-3 mb-6 border border-white/10">
                   <Search size={16} className="text-white/30" />
                   <span className="text-white/70 text-sm font-medium">
-                    plumber near me
+                    plumber near me fresno
                   </span>
                   <div className="w-0.5 h-4 bg-orange ml-auto" />
                 </div>
@@ -747,7 +747,7 @@ export function WebDesignPage() {
                     Your business, and the service they searched for
                   </div>
                   <div className="text-white/40 text-xs leading-relaxed mb-2">
-                    Fast, reliable plumbing services in the Central Valley.
+                    Fast, reliable plumbing services in Fresno & Clovis.
                     Licensed & insured. Call today for a free estimate...
                   </div>
                   <div className="flex items-center gap-1">
@@ -788,7 +788,7 @@ export function WebDesignPage() {
                   <div className="space-y-2">
                     {[
                       {
-                        keyword: 'plumber near me',
+                        keyword: 'plumber fresno',
                         rank: '#1',
                         change: '+3'
                       },
@@ -798,7 +798,7 @@ export function WebDesignPage() {
                         change: '+5'
                       },
                       {
-                        keyword: 'drain cleaning near me',
+                        keyword: 'drain cleaning fresno',
                         rank: '#1',
                         change: '+7'
                       }].
@@ -837,11 +837,11 @@ export function WebDesignPage() {
                 <p className="text-lg text-gray font-medium mb-8 leading-relaxed">
                   Most designers don't know SEO. We build every site with the
                   proper structure, schema markup, and local keywords needed to
-                  rank. Our{' '}
+                  rank. Based in Fresno? See our dedicated{' '}
                   <Link to="/" className="text-orange font-bold hover:underline">
-                    web design in Fresno
+                    Fresno web design
                   </Link>{' '}
-                  page covers local pricing and examples.
+                  services.
                 </p>
                 <ul className="space-y-3">
                   {[
@@ -1309,9 +1309,9 @@ export function WebDesignPage() {
             </div>
 
             <p className="mt-10 text-gray font-medium leading-relaxed max-w-[64ch]">
-              Looking for local pricing and examples? The{' '}
-              <Link to="/" className="text-dark font-bold hover:text-orange transition-colors">main web design page</Link>{' '}
-              covers them. Otherwise call{' '}
+              Looking for Fresno specifically? The{' '}
+              <Link to="/" className="text-dark font-bold hover:text-orange transition-colors">Fresno web design page</Link>{' '}
+              covers local pricing and examples. Otherwise call{' '}
               <a href="tel:+15597853834" className="text-dark font-bold hover:text-orange transition-colors">(559) 785-3834</a>{' '}
               and we will tell you which of the two jobs above you are hiring for.
             </p>

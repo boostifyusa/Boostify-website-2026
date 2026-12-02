@@ -25,11 +25,6 @@ const GROUPS: { key: string; label: string; why: string; slugs: string[] }[] = [
   },
 ];
 
-// This page is not the Fresno page, so client blurbs drop the city.
-const withoutCity = (s: string) => s
-  .replace(/\ba Fresno /g, 'a local ')
-  .replace(/the Big Fresno Hmong New Year/g, 'its Hmong New Year event');
-
 const bySlug = new Map(portfolio.map(p => [p.slug, p]));
 const groups = GROUPS
   .map(g => ({ ...g, items: g.slugs.map(s => bySlug.get(s)).filter((p): p is PortfolioItem => !!p) }))
@@ -111,7 +106,7 @@ export function BuiltOn() {
                         <span className={`font-black tracking-tight ${on ? 'text-dark' : 'text-dark/70 group-hover:text-dark'}`}>{it.name}</span>
                         {it.stack && <span className="text-[11px] font-bold text-dark/40 shrink-0">{it.stack}</span>}
                       </span>
-                      <span className="block text-sm text-gray font-medium mt-0.5">{it.industry}</span>
+                      <span className="block text-sm text-gray font-medium mt-0.5">{it.industry}{it.city ? `, ${it.city}` : ''}</span>
                     </button>
                   </li>
                 );
@@ -182,7 +177,7 @@ export function BuiltOn() {
                   exit={{ opacity: 0, transition: { duration: 0.12 } }}
                   className="text-gray font-medium leading-relaxed max-w-[56ch]"
                 >
-                  <span className="font-black text-dark">{p.name}. </span>{withoutCity(p.summary)}
+                  <span className="font-black text-dark">{p.name}. </span>{p.summary}
                 </motion.p>
               </AnimatePresence>
               <div className="flex items-center gap-5 shrink-0">

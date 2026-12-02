@@ -25,8 +25,8 @@ const ssrMeta = new Map([
         canonical: `${SITE_URL}/services`
     }],
     ['/web-design', {
-        title: 'Web Design: High-Converting Custom Local Websites',
-        description: 'Custom, SEO-optimized web design for Central Valley businesses. Mobile-first, fast loading, and built to convert visitors into customers.',
+        title: 'Web Design in Fresno, CA | Custom Websites From $649 | Boostify USA',
+        description: 'Web design in Fresno for Central Valley businesses. Mobile-first, fast loading, and built to convert visitors into customers.',
         canonical: `${SITE_URL}/web-design`
     }],
     ['/local-seo', {
