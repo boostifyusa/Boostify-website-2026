@@ -354,36 +354,218 @@ const GHL_LEAD_WEBHOOK_URL = process.env.GHL_LEAD_WEBHOOK_URL ||
     'https://services.leadconnectorhq.com/hooks/7ubVUyyBfsidQFxjmyAG/webhook-trigger/145cf9b3-3df3-4002-9fd8-67625f84a7cb';
 const GHL_TIMEOUT_MS = 5000;
 
+// BEGIN lead-payload (pure functions, no I/O: scripts can extract and test this block)
 function cleanStr(v, max = 5000) {
     return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
-function forwardLeadToGHL(lead, body = {}) {
+// ─── Visitor attribution ─────────────────────────────────────────────
+// The lead forms send `attribution` (first touch, as before) and `visitor`
+// (lead id, last touch, visit count, journey, GA4 + Clarity ids); see
+// src/lib/attribution.ts. Everything becomes flat, bounded strings for the GHL
+// webhook and the leads.json record. IDs are checked against their real
+// formats, and the Clarity link is built here, so a forged form body cannot
+// put an arbitrary link into the CRM.
+const CLARITY_PROJECT_ID = process.env.CLARITY_PROJECT_ID || 'zmlbeazm28';
+const MATCH_TYPES = { e: 'exact', p: 'phrase', b: 'broad' };
+const AD_DEVICES = { m: 'mobile', t: 'tablet', c: 'computer' };
+const AD_NETWORKS = { g: 'google search', s: 'search partners', d: 'display', ytv: 'youtube', vp: 'video partners', x: 'performance max' };
+
+function asObj(v) {
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+}
+/** One-line bounded string (numbers allowed); control characters become spaces. */
+function cleanLine(v, max = 500) {
+    const s = typeof v === 'number' && Number.isFinite(v) ? String(v) : cleanStr(v, max * 2);
+    return s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
+}
+function cleanId(v, re, max = 64) {
+    const s = cleanLine(v, max);
+    return re.test(s) ? s : '';
+}
+function cleanInt(v, max) {
+    const n = typeof v === 'number' ? v : (typeof v === 'string' && /^\d+$/.test(v.trim()) ? Number(v) : NaN);
+    return Number.isFinite(n) && n >= 0 ? String(Math.min(Math.floor(n), max)) : '';
+}
+function cleanIso(v) {
+    const s = cleanLine(v, 40);
+    const t = s ? Date.parse(s) : NaN;
+    return Number.isNaN(t) ? '' : new Date(t).toISOString();
+}
+function expand(map, v) {
+    const s = cleanLine(v, 40);
+    return map[s.toLowerCase()] || s;
+}
+function visitorIp(req) {
+    const h = asObj(req && req.headers);
+    const cf = cleanLine(h['cf-connecting-ip'], 64);
+    if (cf) return cf;
+    const xff = cleanLine(String(h['x-forwarded-for'] || '').split(',')[0], 64);
+    return xff || cleanLine(req && req.socket && req.socket.remoteAddress, 64);
+}
+/** "Mobile, iOS, Safari" from a user agent; enough for a human reading the CRM. */
+function describeUserAgent(ua) {
+    if (!ua) return '';
+    if (/bot|crawl|spider|headless|lighthouse/i.test(ua)) return 'Bot or automation';
+    const type = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua) ? 'Tablet' : (/Mobi|iPhone|iPod|Android/i.test(ua) ? 'Mobile' : 'Desktop');
+    const os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows'
+        : /CrOS/.test(ua) ? 'ChromeOS' : /Mac OS X|Macintosh/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : '';
+    const browser = /Edg(e|A|iOS)?\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /OPR\/|Opera/.test(ua) ? 'Opera'
+        : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
+    return [type, os, browser].filter(Boolean).join(', ');
+}
+function fmtUtc(iso) {
+    return iso ? iso.replace('T', ' ').slice(0, 16) + ' UTC' : '';
+}
+function fmtSeconds(s) {
+    const n = Number(s);
+    if (!s || !Number.isFinite(n)) return '';
+    if (n < 120) return `${n}s`;
+    if (n < 3600) return `${Math.floor(n / 60)}m ${n % 60}s`;
+    return `${Math.floor(n / 3600)}h ${Math.floor((n % 3600) / 60)}m`;
+}
+
+/** Flat string fields for the CRM and leads.json. Never throws. */
+function buildAttributionFields(body = {}, req = null) {
+    try {
+        const b = asObj(body);
+        const a = asObj(b.attribution);
+        const v = asObj(b.visitor);
+        const lt = asObj(v.last_touch);
+        const ua = cleanLine(asObj(req && req.headers)['user-agent'], 500);
+        const clarityUser = cleanId(v.clarity_user_id, /^[A-Za-z0-9]{1,64}$/);
+        const claritySession = cleanId(v.clarity_session_id, /^[A-Za-z0-9]{1,64}$/);
+        const f = {
+            lead_id: cleanId(v.lead_id, /^[A-Za-z0-9-]{8,64}$/),
+            // First touch (the record utm_*/gclid/landing_page/referrer come from)
+            first_source: cleanLine(a.source, 200),
+            first_medium: cleanLine(a.medium, 200),
+            first_touch_at: cleanIso(a.at),
+            utm_term: cleanLine(a.utm_term, 300),
+            utm_content: cleanLine(a.utm_content, 300),
+            gbraid: cleanLine(a.gbraid, 500),
+            wbraid: cleanLine(a.wbraid, 500),
+            fbclid: cleanLine(a.fbclid, 500),
+            msclkid: cleanLine(a.msclkid, 500),
+            keyword: cleanLine(a.kw, 300),
+            match_type: expand(MATCH_TYPES, a.mt),
+            campaign_id: cleanLine(a.cmp, 40),
+            ad_group_id: cleanLine(a.adg, 40),
+            ad_id: cleanLine(a.cr, 40),
+            device: expand(AD_DEVICES, a.dev),
+            network: expand(AD_NETWORKS, a.net),
+            searcher_location_id: cleanLine(a.loc, 40),
+            interest_location_id: cleanLine(a.ploc, 40),
+            // Last touch
+            last_source: cleanLine(lt.source, 200),
+            last_medium: cleanLine(lt.medium, 200),
+            last_campaign: cleanLine(lt.utm_campaign, 200),
+            last_keyword: cleanLine(lt.kw, 300),
+            last_landing_page: cleanLine(lt.landing_page, 1000),
+            last_referrer: cleanLine(lt.referrer, 1000),
+            last_touch_at: cleanIso(lt.at),
+            // Visits and this visit's journey
+            visit_count: cleanInt(v.visit_count, 100000),
+            first_seen: cleanIso(v.first_seen),
+            first_visit_source: cleanLine(v.first_visit_source, 300),
+            days_to_convert: cleanInt(v.days_to_convert, 100000),
+            journey: cleanLine(v.journey, 2000),
+            pages_viewed: cleanInt(v.pages_viewed, 100000),
+            seconds_on_site: cleanInt(v.seconds_on_site, 10000000),
+            // Identity links
+            ga_client_id: cleanId(v.ga_client_id, /^\d{1,20}\.\d{1,20}$/),
+            ga_session_id: cleanId(v.ga_session_id, /^\d{1,20}$/),
+            clarity_user_id: clarityUser,
+            clarity_session_id: claritySession,
+            clarity_url: clarityUser && claritySession
+                ? `https://clarity.microsoft.com/player/${CLARITY_PROJECT_ID}/${clarityUser}/${claritySession}` : '',
+            // From the request itself (Cloudflare headers)
+            visitor_ip: visitorIp(req),
+            visitor_country: cleanId(String(asObj(req && req.headers)['cf-ipcountry'] || '').toUpperCase(), /^[A-Z0-9]{2}$/, 2),
+            user_agent: ua,
+            visitor_device: describeUserAgent(ua),
+        };
+        f.attribution_summary = attributionSummary(f, a, lt);
+        return f;
+    } catch (err) {
+        console.error('buildAttributionFields error (non-fatal):', err.message);
+        return {};
+    }
+}
+
+/** The same story as one readable block for a single CRM field. */
+function attributionSummary(f, a, lt) {
+    const join = (parts, sep = ' | ') => parts.filter(Boolean).join(sep);
+    const touch = (src, med, campaign, kw, mt, dev, at) => join([
+        src || med ? `${src || '?'} / ${med || '?'}` : '',
+        campaign && `campaign: ${campaign}`,
+        kw && `keyword: ${kw}${mt ? ` (${mt})` : ''}`,
+        !kw && mt && `match type: ${mt}`,
+        dev && `ad device: ${dev}`,
+        at && fmtUtc(at),
+    ]);
+    const lines = [];
+    if (f.lead_id) lines.push(`Lead ID: ${f.lead_id}`);
+    const first = touch(f.first_source, f.first_medium, cleanLine(a.utm_campaign, 200), f.keyword, f.match_type, f.device, f.first_touch_at);
+    if (first) lines.push(`First touch: ${first}`);
+    const landing = cleanLine(a.landing_page, 1000);
+    const referrer = cleanLine(a.referrer, 1000);
+    if (landing) lines.push(`  Landing page: ${landing}`);
+    if (referrer) lines.push(`  Referrer: ${referrer}`);
+    const last = touch(f.last_source, f.last_medium, f.last_campaign, f.last_keyword,
+        expand(MATCH_TYPES, lt.mt), expand(AD_DEVICES, lt.dev), f.last_touch_at);
+    if (last) lines.push(`Last touch: ${last}`);
+    if (f.last_landing_page && f.last_landing_page !== landing) lines.push(`  Landing page: ${f.last_landing_page}`);
+    if (f.last_referrer && f.last_referrer !== referrer) lines.push(`  Referrer: ${f.last_referrer}`);
+    if (f.first_seen) lines.push(`First visit: ${join([fmtUtc(f.first_seen), f.first_visit_source], ', ')}`);
+    if (f.journey) lines.push(`Journey (this visit): ${f.journey}`);
+    const visit = join([
+        f.pages_viewed && `Pages viewed: ${f.pages_viewed}`,
+        f.seconds_on_site && `Time on site: ${fmtSeconds(f.seconds_on_site)}`,
+        f.visit_count && `Visits: ${f.visit_count}`,
+        f.days_to_convert && `Days to convert: ${f.days_to_convert}`,
+    ]);
+    if (visit) lines.push(visit);
+    const who = join([f.visitor_ip && `IP ${f.visitor_ip}`, f.visitor_country, f.visitor_device]);
+    if (who) lines.push(`Visitor: ${who}`);
+    if (f.ga_client_id) lines.push(`GA4 client ID: ${f.ga_client_id}${f.ga_session_id ? ` (session ${f.ga_session_id})` : ''}`);
+    if (f.clarity_url) lines.push(`Clarity recording: ${f.clarity_url}`);
+    return lines.join('\n').slice(0, 6000);
+}
+
+/** The GHL webhook body: the original fields (names unchanged) plus the attribution fields. */
+function buildGhlPayload(lead, body = {}, req = null) {
+    const attribution = (body.attribution && typeof body.attribution === 'object') ? body.attribution : {};
+    const fullName = cleanStr(lead.name, 200);
+    const [firstName, ...rest] = fullName.split(/\s+/);
+    let email = cleanStr(lead.email, 320);
+    if (/@boostifyusa\.local$/i.test(email)) email = ''; // campaign form placeholder
+    return {
+        first_name: firstName || '',
+        last_name: rest.join(' '),
+        full_name: fullName,
+        email,
+        phone: cleanStr(lead.phone, 40),
+        service_requested: cleanStr(lead.service, 200),
+        message: cleanStr(lead.message),
+        source_page: cleanStr(body.sourcePage, 500),
+        form_name: cleanStr(body.formName, 200) || lead.formName || '',
+        sms_consent: Boolean(lead.smsConsent),
+        utm_source: cleanStr(attribution.utm_source, 200),
+        utm_medium: cleanStr(attribution.utm_medium, 200),
+        utm_campaign: cleanStr(attribution.utm_campaign, 200),
+        gclid: cleanStr(attribution.gclid, 500),
+        landing_page: cleanStr(attribution.landing_page, 1000),
+        referrer: cleanStr(attribution.referrer, 1000),
+        ...buildAttributionFields(body, req),
+    };
+}
+// END lead-payload
+
+function forwardLeadToGHL(lead, body = {}, req = null) {
     if (!GHL_LEAD_WEBHOOK_URL || GHL_LEAD_WEBHOOK_URL === 'off') return;
     try {
-        const attribution = (body.attribution && typeof body.attribution === 'object') ? body.attribution : {};
-        const fullName = cleanStr(lead.name, 200);
-        const [firstName, ...rest] = fullName.split(/\s+/);
-        let email = cleanStr(lead.email, 320);
-        if (/@boostifyusa\.local$/i.test(email)) email = ''; // campaign form placeholder
-        const payload = {
-            first_name: firstName || '',
-            last_name: rest.join(' '),
-            full_name: fullName,
-            email,
-            phone: cleanStr(lead.phone, 40),
-            service_requested: cleanStr(lead.service, 200),
-            message: cleanStr(lead.message),
-            source_page: cleanStr(body.sourcePage, 500),
-            form_name: cleanStr(body.formName, 200) || lead.formName || '',
-            sms_consent: Boolean(lead.smsConsent),
-            utm_source: cleanStr(attribution.utm_source, 200),
-            utm_medium: cleanStr(attribution.utm_medium, 200),
-            utm_campaign: cleanStr(attribution.utm_campaign, 200),
-            gclid: cleanStr(attribution.gclid, 500),
-            landing_page: cleanStr(attribution.landing_page, 1000),
-            referrer: cleanStr(attribution.referrer, 1000),
-        };
+        const payload = buildGhlPayload(lead, body, req);
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), GHL_TIMEOUT_MS);
         fetch(GHL_LEAD_WEBHOOK_URL, {
@@ -457,7 +639,7 @@ app.post('/api/contact', async (req, res) => {
         // Durable capture FIRST — log every real submission to disk before
         // reCAPTCHA / Brevo can reject or fail, so a lead is never lost.
         if (email || phone || name) {
-            logLead({ source: service || 'Contact Form', name, email, phone, service, message, consentPromo, consentService });
+            logLead({ source: service || 'Contact Form', name, email, phone, service, message, consentPromo, consentService, attribution: buildAttributionFields(req.body, req) });
         }
 
         // Basic validation
@@ -488,7 +670,7 @@ app.post('/api/contact', async (req, res) => {
         const screen = screenLead({ phone, message, name, email }, req);
         if (screen.spam) {
             console.log(`Lead screened as spam [${service || 'Contact Form'}]: ${email || phone} (${screen.reasons.join(', ')})`);
-            logLead({ source: 'SCREENED-SPAM', name, email, phone, service, reasons: screen.reasons, country: screen.country });
+            logLead({ source: 'SCREENED-SPAM', name, email, phone, service, reasons: screen.reasons, country: screen.country, attribution: buildAttributionFields(req.body, req) });
             return res.status(200).json({ success: true, lead: false });
         }
 
@@ -497,7 +679,7 @@ app.post('/api/contact', async (req, res) => {
             name, email, phone, service, message,
             smsConsent: Boolean(consentPromo || consentService),
             formName: 'Contact Form',
-        }, req.body);
+        }, req.body, req);
 
         if (!process.env.BREVO_API_KEY) {
             console.error('Missing BREVO_API_KEY in .env');
@@ -927,14 +1109,14 @@ app.post('/api/audit/send-pin', async (req, res) => {
         if (!email) return res.status(400).json({ error: 'Email is required' });
 
         // Durable capture FIRST — survives any later failure.
-        logLead({ source: 'SEO Audit (PIN requested)', email, name, phone, businessName });
+        logLead({ source: 'SEO Audit (PIN requested)', email, name, phone, businessName, attribution: buildAttributionFields(req.body, req) });
         forwardLeadToGHL({
             name, email, phone,
             service: 'Free SEO Audit',
             message: businessName ? `SEO audit PIN requested for: ${businessName}` : 'SEO audit PIN requested',
             smsConsent: false,
             formName: 'SEO Audit',
-        }, req.body);
+        }, req.body, req);
 
         if (!process.env.BREVO_API_KEY) {
             return res.status(500).json({ error: 'Server configuration error' });
@@ -1702,7 +1884,7 @@ app.post('/api/partners/leads', async (req, res) => {
                 clientBusiness && `Business: ${clientBusiness}`, notes].filter(Boolean).join('\n'),
             smsConsent: false,
             formName: 'Partner Referral',
-        }, req.body);
+        }, req.body, req);
 
         // Admin Notification
         if (process.env.BREVO_API_KEY) {

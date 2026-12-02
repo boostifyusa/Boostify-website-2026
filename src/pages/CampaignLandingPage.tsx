@@ -95,7 +95,7 @@ const AuditForm = () => {
                 }
             }
 
-            if (await isRealLead(response)) trackLead('Campaign Landing Page', payload.service);
+            if (await isRealLead(response)) trackLead('Campaign Landing Page', payload.service, { phone: formData.phone });
             setSubmitted(true);
         } catch (err: any) {
             console.error('Submission error:', err);

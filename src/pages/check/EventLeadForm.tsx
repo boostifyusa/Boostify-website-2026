@@ -109,7 +109,7 @@ function FormInner({
         }
       }
 
-      if (await isRealLead(res)) trackLead(source, source);
+      if (await isRealLead(res)) trackLead(source, source, { email: form.email, phone: form.phone });
       setSubmitted(true);
     } catch (err: any) {
       setError(

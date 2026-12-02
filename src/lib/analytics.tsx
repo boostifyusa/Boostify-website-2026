@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { currentLeadId, getAttribution, recordPageView, rememberGaIds } from './attribution';
 
 /**
  * Google Analytics 4 for the SPA.
@@ -22,6 +23,15 @@ import { useLocation } from 'react-router-dom';
  * No PII goes to GA: no names, emails, phone numbers or messages.
  * - Microsoft Clarity loads with GA (same opt-out rules): recordings and heatmaps.
  *   Ad visits (gclid/gbraid/wbraid) carry the Clarity tag traffic=google_ads.
+ *   Tags: first-touch source/medium/campaign and the ad keyword/match type/ad group.
+ *   Events mirrored to Clarity: form_start, form_submit_click, generate_lead,
+ *   click_to_call, click_email, audit_signup. A lead sets lead=yes, upgrades the
+ *   session (kept) and identifies it with the random lead id the form sent to the
+ *   CRM; generate_lead carries the same lead_id, tying CRM, GA4 and Clarity together.
+ * - Enhanced conversions: the Ads lead conversion (and only it) carries the lead's
+ *   email and phone as user_data, which gtag hashes before sending. Never GA4 or Clarity.
+ * - The visit journey (pages + time on each) is recorded for the lead form on every
+ *   route change, even when GA is off (see attribution.ts).
  */
 
 declare global {
@@ -32,7 +42,7 @@ declare global {
 }
 
 const GA_ID: string = (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim();
-const GA_ID_LINKED: string = (import.meta.env.VITE_GA_MEASUREMENT_ID_LINKED || 'G-W4SZ0Y97QY').trim();
+const GA_ID_LINKED: string = (import.meta.env.VITE_GA_MEASUREMENT_ID_LINKED || '').trim();
 
 // Google Ads (account 592-137-4819). These IDs are public tag labels, not secrets.
 // Conversion actions were created 2026-12-01; each counts once per ad click.
@@ -82,15 +92,58 @@ function onForwardingNumber(formatted: string, mobile: string) {
     }
 }
 
-function adsConversion(label: string) {
+type UserData = { email?: string; phone_number?: string };
+
+function adsConversion(label: string, userData?: UserData) {
     if (!ADS_ID || !label || !enabled()) return;
     init();
     try {
-        window.gtag('event', 'conversion', { send_to: `${ADS_ID}/${label}`, transport_type: 'beacon' });
+        const params: Record<string, unknown> = { send_to: `${ADS_ID}/${label}`, transport_type: 'beacon' };
+        // Enhanced conversions: on this Ads conversion event only, never via gtag('set').
+        if (userData && (userData.email || userData.phone_number)) params.user_data = userData;
+        window.gtag('event', 'conversion', params);
     } catch { /* never break the page */ }
 }
 
+/** Email lowercased and trimmed; US phone in E.164 (+1XXXXXXXXXX). Empty values are left out. */
+function toUserData(contact?: { email?: string; phone?: string }): UserData | undefined {
+    if (!contact) return undefined;
+    try {
+        const out: UserData = {};
+        const email = String(contact.email || '').trim().toLowerCase();
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !email.endsWith('.local')) out.email = email;
+        const raw = String(contact.phone || '').trim();
+        const d = raw.replace(/\D/g, '');
+        if (raw.startsWith('+') && !raw.startsWith('+1') && d.length >= 8 && d.length <= 15) out.phone_number = `+${d}`;
+        else if (d.length === 10) out.phone_number = `+1${d}`;
+        else if (d.length === 11 && d[0] === '1') out.phone_number = `+${d}`;
+        return out.email || out.phone_number ? out : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
 type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+
+/** Calls Clarity if it was loaded (it only loads with GA). Never throws. */
+function clarity(...args: unknown[]) {
+    try {
+        const c = (window as unknown as { clarity?: ClarityFn }).clarity;
+        if (typeof c === 'function') c(...args);
+    } catch { /* never break the page */ }
+}
+
+const CLARITY_EVENTS = new Set(['form_start', 'form_submit_click', 'generate_lead', 'click_to_call', 'click_email', 'audit_signup']);
+
+/** Marks this Clarity session as a lead (kept, filterable) under the CRM's lead id. No PII. */
+function markClarityLead(kind: 'lead' | 'audit_signup', leadId: string) {
+    clarity('set', 'lead', kind === 'lead' ? 'yes' : 'audit');
+    if (leadId) {
+        clarity('set', 'lead_id', leadId);
+        clarity('identify', leadId, undefined, undefined, leadId);
+    }
+    clarity('upgrade', kind);
+}
 
 /** Loads Clarity once (Microsoft's standard snippet) and tags visits that came from a Google ad. */
 function initClarity() {
@@ -111,6 +164,13 @@ function initClarity() {
         if (p.has('gclid') || p.has('gbraid') || p.has('wbraid')) fn('set', 'traffic', 'google_ads');
         const campaign = p.get('utm_campaign');
         if (campaign) fn('set', 'utm_campaign', campaign.slice(0, 100));
+        // First-touch source and the ad that brought the visitor (no PII).
+        const a = getAttribution();
+        const tags: [string, string | undefined][] = [
+            ['first_source', a.source], ['first_medium', a.medium], ['first_campaign', a.utm_campaign],
+            ['kw', a.kw], ['mt', a.mt], ['adg', a.adg],
+        ];
+        for (const [k, v] of tags) if (v) fn('set', k, String(v).slice(0, 100));
     } catch { /* never break the page */ }
 }
 
@@ -131,12 +191,19 @@ function init() {
     };
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { send_page_view: false });
-    // Second GA4 property: the one in the Boostify USA GA account that is linked to
-    // Google Ads 592-137-4819 (set up Sep 2025 but never received live data).
+    // GA4 ids for the lead form (CRM link to the GA4 user). Cookies are the fallback.
+    try {
+        rememberGaIds({ measurement_id: GA_ID });
+        window.gtag('get', GA_ID, 'client_id', (id: unknown) => rememberGaIds({ client_id: String(id || '') }));
+        window.gtag('get', GA_ID, 'session_id', (id: unknown) => rememberGaIds({ session_id: String(id || '') }));
+    } catch { /* never break the page */ }
+    // Optional second GA4 property, off by default: set VITE_GA_MEASUREMENT_ID_LINKED
+    // to turn it on. (It used to default to the old "skunkworks" property
+    // G-W4SZ0Y97QY; Victor stopped that on 2026-12-01.)
     // Events without send_to go to every configured property.
     if (GA_ID_LINKED && GA_ID_LINKED !== GA_ID) window.gtag('config', GA_ID_LINKED, { send_page_view: false });
     // Ads config sets the conversion linker cookie from the ad click's gclid.
-    if (ADS_ID) window.gtag('config', ADS_ID);
+    if (ADS_ID) window.gtag('config', ADS_ID, { allow_enhanced_conversions: true });
     // Exposed so the swap can be checked in a browser console without an ad click.
     (window as unknown as { __phoneSwapTest?: typeof onForwardingNumber }).__phoneSwapTest = onForwardingNumber;
     if (ADS_ID && ADS_LABEL.webcall) {
@@ -278,20 +345,30 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
     if (!enabled()) return;
     init();
     try { window.gtag('event', name, params); } catch { /* never break the page */ }
+    if (CLARITY_EVENTS.has(name)) clarity('event', name);
 }
 
-export function trackLead(formName: string, serviceRequested?: string) {
+/**
+ * A lead the server accepted. `contact` (the form's email/phone) is used only for
+ * the Ads conversion's user_data; it never reaches GA4 or Clarity.
+ */
+export function trackLead(formName: string, serviceRequested?: string, contact?: { email?: string; phone?: string }) {
+    const leadId = currentLeadId();
     trackEvent('generate_lead', {
         form_name: formName,
         service_requested: serviceRequested || '',
         page: typeof window !== 'undefined' ? window.location.pathname : '',
+        lead_id: leadId,
     });
-    adsConversion(ADS_LABEL.lead);
+    if (enabled()) markClarityLead('lead', leadId);
+    adsConversion(ADS_LABEL.lead, toUserData(contact));
 }
 
 /** Free SEO audit signups: their own event and a secondary Ads conversion, not a lead. */
 export function trackAuditSignup() {
-    trackEvent('audit_signup', { page: typeof window !== 'undefined' ? window.location.pathname : '' });
+    const leadId = currentLeadId();
+    trackEvent('audit_signup', { page: typeof window !== 'undefined' ? window.location.pathname : '', lead_id: leadId });
+    if (enabled()) markClarityLead('audit_signup', leadId);
     adsConversion(ADS_LABEL.audit);
 }
 
@@ -312,6 +389,7 @@ export async function isRealLead(res: Response): Promise<boolean> {
 /** Mount once inside <Router>. Sends page_view on load and on each route change. */
 export function Analytics() {
     const { pathname, search } = useLocation();
+    useEffect(() => { recordPageView(pathname); }, [pathname]); // lead-form journey, GA or not
     useEffect(() => {
         if (!enabled()) return;
         init();

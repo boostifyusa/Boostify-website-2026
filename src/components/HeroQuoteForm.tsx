@@ -78,7 +78,7 @@ export function HeroQuoteForm({ className = '' }: { className?: string }) {
                 try { msg = (await res.json()).error || msg; } catch { /* html error page */ }
                 throw new Error(msg);
             }
-            if (await isRealLead(res)) trackLead('Homepage Quote Form', data.service);
+            if (await isRealLead(res)) trackLead('Homepage Quote Form', data.service, { email: data.email, phone: data.phone });
             setState('sent');
         } catch (err: any) {
             setError(err?.message === 'recaptcha' ? 'The spam check did not load.' : (err?.message || 'Something went wrong.'));
