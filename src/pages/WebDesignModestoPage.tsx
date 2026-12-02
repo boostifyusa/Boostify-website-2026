@@ -41,9 +41,9 @@ import {
 // /fresno-seo), and nothing promises a ranking.
 const faqs = [
     {
-        question: "You're in Fresno. Why would a Modesto business hire you?",
+        question: "Your office isn't in Modesto. Why would a Modesto business hire you?",
         answer:
-            "If you want a designer who can stop by your shop every week, hire one in Modesto. If a phone call and a screen share work for you, you get the same build our Fresno clients get, with the same redirect map, schema and speed budget. Our office is at 6362 N Figarden Dr, Suite 118, and the number is (559) 785-3834."
+            "If you want a designer who can stop by your shop every week, hire one in Modesto. If a phone call and a screen share work for you, you get the same build our local clients get, with the same redirect map, schema and speed budget. Our office is at 6362 N Figarden Dr, Suite 118, and the number is (559) 785-3834."
     },
     {
         question: "Can you guarantee I'll rank first on Google in Modesto?",
@@ -51,7 +51,7 @@ const faqs = [
             "No, and nobody can, because no agency controls Google. The ones who guarantee number one are either picking a keyword nobody searches or planning to blame you in month four. What you get from us is the process in writing and a monthly report with rankings, calls and form fills, slow months included."
     },
     {
-        question: 'Can you do SEO for my Modesto business from Fresno?',
+        question: 'Can you do SEO for my Modesto business from your office?',
         answer:
             "Yes. Google ranks local results on relevance, distance from the searcher and popularity, and none of those depend on where the person doing the work sits. What does matter is that your Google Business Profile uses the address where you actually work, because Google's guidelines make a virtual office ineligible for a profile."
     },
@@ -123,7 +123,7 @@ const advertiserSchema = {
     "@type": "ProfessionalService",
     "name": "Boostify USA Web Design & SEO",
     "url": "https://boostifyusa.com/modesto-web-design",
-    "description": "Website design and local SEO for Modesto businesses, built remotely from the Boostify USA office in Fresno.",
+    "description": "Website design and local SEO for Modesto businesses, built remotely from the Boostify USA office.",
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "6362 N Figarden Dr. #118",
@@ -134,7 +134,8 @@ const advertiserSchema = {
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 36.8250248, "longitude": -119.8684005 },
     "areaServed": [
-        { "@type": "City", "name": "Modesto" }
+        { "@type": "City", "name": "Modesto" },
+        { "@type": "AdministrativeArea", "name": "Stanislaus County, CA" }
     ],
     "founder": {
         "@type": "Person",
@@ -200,7 +201,7 @@ export function WebDesignModestoPage() {
         <div className="min-h-screen bg-white selection:bg-orange selection:text-white">
             <SeoHead
                 title="Website Design Modesto & Modesto SEO | Boostify USA"
-                description="Web design and Modesto SEO from Boostify USA, a Fresno shop that works remotely. Templates from $649, custom from $1,995, and you own the domain."
+                description="Web design and Modesto SEO from Boostify USA, a shop that works remotely. Templates from $649, custom from $1,995, and you own the domain."
                 canonicalUrl="/modesto-web-design"
             />
             <Helmet>
@@ -261,7 +262,7 @@ export function WebDesignModestoPage() {
                                 Modesto Web Design and SEO,<br />
                                 <span className="relative inline-block px-2 isolate">
                                     <span className="absolute inset-0 bg-orange/20 -skew-y-2 rounded-sm -z-10" />
-                                    <span className="text-orange relative z-10">Built in Our Fresno Office.</span>
+                                    <span className="text-orange relative z-10">Built in Our Office.</span>
                                 </span>
                             </h1>
                         </motion.div>
@@ -298,7 +299,7 @@ export function WebDesignModestoPage() {
                         >
                             <span className="flex items-center gap-2">
                                 <Check size={16} className="text-green-500" strokeWidth={3} />
-                                Fresno Office
+                                Office on Figarden Dr
                             </span>
                             <span className="flex items-center gap-2">
                                 <Check size={16} className="text-green-500" strokeWidth={3} />
@@ -426,7 +427,7 @@ export function WebDesignModestoPage() {
                                 <span className="text-red-500">call?</span>
                             </h2>
                             <p className="text-xl text-gray font-medium">
-                                By the time someone lands on your site, you already paid for that visit with ad money or with the years it took to earn a referral. These are the three spots where a Modesto site usually loses the call after that, and all three can be fixed from our office in Fresno.
+                                By the time someone lands on your site, you already paid for that visit with ad money or with the years it took to earn a referral. These are the three spots where a Modesto site usually loses the call after that, and all three can be fixed from our office.
                             </p>
                         </div>
 
@@ -517,7 +518,7 @@ export function WebDesignModestoPage() {
                             >
                                 <img
                                     src="/FTS-Mock.webp"
-                                    alt="Full Throttle Suspension website, designed and built by Boostify USA in Fresno"
+                                    alt="Full Throttle Suspension website, designed and built by Boostify USA"
                                     className="w-full h-auto rounded-2xl object-cover"
                                     fetchPriority="high"
                                 />
@@ -713,7 +714,7 @@ export function WebDesignModestoPage() {
                                         The full list of what&rsquo;s included is on the{' '}
                                         <Link to="/local-seo" className="text-dark font-bold hover:text-orange transition-colors">local SEO</Link>{' '}
                                         page, and{' '}
-                                        <Link to="/fresno-seo" className="text-dark font-bold hover:text-orange transition-colors">Fresno SEO</Link>{' '}
+                                        <Link to="/fresno-seo" className="text-dark font-bold hover:text-orange transition-colors">SEO page for our home area</Link>{' '}
                                         runs the same process for businesses near our office.
                                     </p>
                                 </div>
@@ -791,12 +792,12 @@ export function WebDesignModestoPage() {
                                     Victor Joaquin builds it.
                                 </h2>
                                 <p className="text-lg text-gray font-medium leading-relaxed max-w-[68ch] mb-4">
-                                    He started building websites at 16 and spent time inside several of the bigger agencies in Fresno before starting his own. The person on your first call is the person who writes the copy and builds the pages.
+                                    He started building websites at 16 and spent time inside several of the bigger agencies in the area before starting his own. The person on your first call is the person who writes the copy and builds the pages.
                                 </p>
                                 <p className="text-gray font-medium leading-relaxed max-w-[68ch] mb-6">
                                     He did the WordPress build for Fresno State&rsquo;s news site and trained their staff on it, and he runs workshops for the SBA. Every site on{' '}
                                     <Link to="/work" className="text-dark font-bold hover:text-orange transition-colors">our work page</Link>{' '}
-                                    is for a Fresno client, including Full Throttle Suspension, Martin Energy, Benchmark Pool Supply and Tint Headquarters.
+                                    is for a Central Valley client, including Full Throttle Suspension, Martin Energy, Benchmark Pool Supply and Tint Headquarters.
                                 </p>
 
                                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -839,7 +840,7 @@ export function WebDesignModestoPage() {
                                         Call before you <br /> hire anyone.
                                     </h2>
                                     <p className="text-lg font-medium text-white/90 mb-10 leading-relaxed max-w-md">
-                                        Ask every shop you call who will own the domain when the job is done, and get the answer in writing before you pay a deposit. Our answer is you, and <strong>(559) 785-3834</strong> rings at our office in Fresno.
+                                        Ask every shop you call who will own the domain when the job is done, and get the answer in writing before you pay a deposit. Our answer is you, and <strong>(559) 785-3834</strong> rings at our office.
                                     </p>
                                     <a href="tel:+15597853834" className="inline-flex items-center justify-center px-8 py-4 bg-white text-orange font-bold rounded-lg hover:bg-gray-50 transition-all shadow-xl hover:-translate-y-1">
                                         Call (559) 785-3834
@@ -848,7 +849,7 @@ export function WebDesignModestoPage() {
 
                                 <div className="space-y-4">
                                     {[
-                                        { title: 'Remote builds', desc: 'Modesto projects run over the phone and a screen share, and the build is the same one Fresno clients get.' },
+                                        { title: 'Remote builds', desc: 'Modesto projects run over the phone and a screen share, and the build is the same one our local clients get.' },
                                         { title: 'Prices in writing', desc: '$649 for a template, $1,995 and up for custom, and $595 a month for Local SEO.' },
                                         { title: 'No lock-in', desc: 'The domain, hosting account and code are yours, and the transfer is free.' }
                                     ].map((feature, i) => (

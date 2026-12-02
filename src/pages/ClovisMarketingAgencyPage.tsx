@@ -43,7 +43,7 @@ const faqs = [
     {
         question: 'Does my web designer need to be in Clovis?',
         answer:
-            "Clovis and Fresno share a border, and most of our work is already in one city or the other. We would rather meet at your shop than ours. Benchmark Pool Supply, whose Clovis store is at 811 Barstow Ave, is one of the businesses we built a website for. Whoever you hire, ask who owns the domain after you leave, because whoever holds that login controls the site and the email that runs on it."
+            "Our office is next to Clovis, and most of our work is already nearby. We would rather meet at your shop than ours. Benchmark Pool Supply, whose Clovis store is at 811 Barstow Ave, is one of the businesses we built a website for. Whoever you hire, ask who owns the domain after you leave, because whoever holds that login controls the site and the email that runs on it."
     },
     {
         question: 'How much does a website cost in Clovis?',
@@ -109,7 +109,7 @@ const advertiserSchema = {
     "@type": "ProfessionalService",
     "name": "Boostify USA Web Design & SEO",
     "url": "https://boostifyusa.com/clovis-web-design",
-    "description": "Web design and SEO for Clovis businesses from an office at 6362 N Figarden Dr in Fresno. Template sites are $649 and custom builds start at $1,995. You own your website and your domain.",
+    "description": "Web design and SEO for Clovis businesses from our office at 6362 N Figarden Dr. Template sites are $649 and custom builds start at $1,995. You own your website and your domain.",
     "hasMap": "https://www.google.com/maps?cid=5709723330865512710",
     "address": {
         "@type": "PostalAddress",
@@ -190,7 +190,7 @@ const breadcrumbSchema = {
 
 // City cross-link data
 const areaCities = [
-    { city: 'Fresno', path: '/', highlight: false },
+    { city: 'Our office', path: '/', highlight: false },
     { city: 'Clovis', path: '/clovis-web-design', highlight: true },
     { city: 'Visalia', path: '/visalia-web-design', highlight: false },
     { city: 'Madera', path: '/madera-marketing-agency', highlight: false },
@@ -431,7 +431,7 @@ export function ClovisMarketingAgencyPage() {
                                 <p className="text-lg text-gray font-medium mb-4 leading-relaxed">
                                     Benchmark Pool Supply sells pool supplies and replacement parts
                                     from two stores, one at 811 Barstow Ave in Clovis and one at 3017 W
-                                    Bullard Ave in Fresno. We did the web design and the local SEO for
+                                    Bullard Ave. We did the web design and the local SEO for
                                     them.
                                 </p>
                                 <p className="text-lg text-gray font-medium mb-8 leading-relaxed">
@@ -455,8 +455,8 @@ export function ClovisMarketingAgencyPage() {
                                 <p className="text-lg text-gray font-medium mb-4 leading-relaxed">
                                     Victor Joaquin builds it. He started building websites at 16 and
                                     spent time inside several of the bigger agencies in town before
-                                    starting his own. He also did the WordPress build for Fresno
-                                    State's news site and trained their staff to run it.
+                                    starting his own. He also did the WordPress build for a state
+                                    university's news site and trained their staff to run it.
                                 </p>
                                 <p className="text-lg text-gray font-medium mb-8 leading-relaxed">
                                     A custom build takes 3 to 5 weeks. What moves that number is how
@@ -567,7 +567,7 @@ export function ClovisMarketingAgencyPage() {
                                     someone picked a keyword nobody searches.{' '}
                                     <Link to="/local-seo" className="text-dark font-bold hover:text-orange transition-colors">Local SEO</Link>{' '}
                                     is $595 a month and Lite is $249 a month, both month to month. The{' '}
-                                    <Link to="/fresno-seo" className="text-dark font-bold hover:text-orange transition-colors">Fresno SEO page</Link>{' '}
+                                    <Link to="/fresno-seo" className="text-dark font-bold hover:text-orange transition-colors">full SEO page</Link>{' '}
                                     lays out the first 90 days.
                                 </p>
                                 <ul className="space-y-3">
@@ -628,8 +628,8 @@ export function ClovisMarketingAgencyPage() {
                             <p className="text-xl text-gray font-medium leading-relaxed">
                                 The office is at 6362 N Figarden Dr, Suite 118, off Figarden between
                                 Herndon and Bullard, and we would rather meet at your shop than ours.
-                                Most of our work is already in Fresno and Clovis, and a Fresno
-                                agency's homepage ranked fifth on Google for "web design clovis"
+                                Most of our work is already in and around Clovis, and an agency
+                                based outside Clovis ranked fifth on Google for "web design clovis"
                                 when we checked in September 2026.
                             </p>
                         </div>

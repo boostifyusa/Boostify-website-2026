@@ -136,7 +136,7 @@ const ssrMeta = new Map([
     }],
     ['/visalia-web-design', {
         title: "Visalia Web Design & SEO | Tulare County | Boostify USA",
-        description: "Visalia web design and SEO for Tulare County businesses from Boostify USA in Fresno. Websites from $649, local SEO from $595 a month, and you own the domain.",
+        description: "Visalia web design and SEO for Tulare County businesses from Boostify USA. Websites from $649, local SEO from $595 a month, and you own the domain.",
         canonical: `${SITE_URL}/visalia-web-design`
     }],
     ['/madera-marketing-agency', {
@@ -168,7 +168,7 @@ const ssrMeta = new Map([
     // ─── City Web Design Pages ───────────────────────────────────────────────
     ['/modesto-web-design', {
         title: 'Website Design Modesto & Modesto SEO | Boostify USA',
-        description: 'Web design and Modesto SEO from Boostify USA, a Fresno shop that works remotely. Templates from $649, custom from $1,995, and you own the domain.',
+        description: 'Web design and Modesto SEO from Boostify USA, a shop that works remotely. Templates from $649, custom from $1,995, and you own the domain.',
         canonical: `${SITE_URL}/modesto-web-design`
     }],
 ]);

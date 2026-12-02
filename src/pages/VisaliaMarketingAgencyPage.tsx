@@ -24,7 +24,7 @@ import {
 // Business Profile description. There is no Visalia client or office, and the
 // copy says so rather than implying one.
 const faqs = [
-    { question: "I'm in Visalia. Why would I hire a web designer in Fresno?", answer: "You don't have to. Hire whoever puts the domain in your name and gives you a price in writing, even if that's a designer down the street. Tulare County is inside our service area, the office is about an hour up Highway 99 in Fresno, and we'll drive out to your shop." },
+    { question: "I'm in Visalia. Why would I hire a web designer from outside Tulare County?", answer: "You don't have to. Hire whoever puts the domain in your name and gives you a price in writing, even if that's a designer down the street. Tulare County is inside our service area, the office is about an hour up Highway 99, and we'll drive out to your shop." },
     { question: 'Do I need a new website, or can you fix the one I have?', answer: "Often it can be fixed. If the platform is current and the problem is speed, structure or thin content, fixing it costs less than replacing it. If it's an abandoned WordPress theme carrying forty plugins, the repair costs more than a rebuild, because every fix has to be re-tested against every plugin. We'll tell you which one you have before you pay us anything." },
     { question: 'How much should I budget for the website, and for SEO after it?', answer: 'The template build is $649, paid once. A custom build starts at $1,995 and goes up with the page count and with how much has to be built rather than assembled. After launch, Local SEO is $595 a month, and Local SEO Lite is $249 a month with hosting, maintenance and baseline optimization bundled in. Both plans are month to month.' },
     { question: 'How long does the build take?', answer: "A custom build takes 3 to 5 weeks. Shoot twenty photos of real jobs on your phone before the first call, because stock photos of another company's crew cost you trust on the exact page where a visitor decides to call. What moves the timeline is how fast photos and feedback come back to us." },
@@ -44,7 +44,7 @@ const pricing = [
 const advertiserSchema = {
     "@context": "https://schema.org", "@type": "ProfessionalService",
     "name": "Boostify USA Web Design & SEO", "url": "https://boostifyusa.com/visalia-web-design",
-    "description": "Visalia web design and SEO for Tulare County businesses, from Boostify USA Web Design & SEO in Fresno, CA.",
+    "description": "Visalia web design and SEO for Tulare County businesses, from Boostify USA Web Design & SEO.",
     "hasMap": "https://www.google.com/maps?cid=5709723330865512710",
     "address": {
         "@type": "PostalAddress",
@@ -55,7 +55,7 @@ const advertiserSchema = {
         "addressCountry": "US"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 36.8250248, "longitude": -119.8684005 },
-    "areaServed": [{ "@type": "City", "name": "Visalia" }, { "@type": "City", "name": "Tulare" }, { "@type": "AdministrativeArea", "name": "Tulare County, CA" }],
+    "areaServed": [{ "@type": "City", "name": "Visalia" }, { "@type": "AdministrativeArea", "name": "Tulare County, CA" }],
     "hasOfferCatalog": {
         "@type": "OfferCatalog", "name": "Website design and local SEO", "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website design" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": "649", "priceCurrency": "USD" } },
@@ -97,7 +97,7 @@ const webPageSchema = {
 };
 
 const areaCities = [
-    { city: 'Fresno', path: '/', highlight: false },
+    { city: 'Our office', path: '/', highlight: false },
     { city: 'Clovis', path: '/clovis-web-design', highlight: false },
     { city: 'Visalia', path: '/visalia-web-design', highlight: true },
     { city: 'Madera', path: '/madera-marketing-agency', highlight: false },
@@ -127,7 +127,7 @@ export function VisaliaMarketingAgencyPage() {
     }, []);
     return (
         <div className="min-h-screen bg-white selection:bg-orange selection:text-white">
-            <SeoHead title="Visalia Web Design & SEO | Tulare County | Boostify USA" description="Visalia web design and SEO for Tulare County businesses from Boostify USA in Fresno. Websites from $649, local SEO from $595 a month, and you own the domain." canonicalUrl="/visalia-web-design" />
+            <SeoHead title="Visalia Web Design & SEO | Tulare County | Boostify USA" description="Visalia web design and SEO for Tulare County businesses from Boostify USA. Websites from $649, local SEO from $595 a month, and you own the domain." canonicalUrl="/visalia-web-design" />
             <Helmet>
                 <script type="application/ld+json">{JSON.stringify(advertiserSchema)}</script>
                 <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
@@ -153,8 +153,8 @@ export function VisaliaMarketingAgencyPage() {
                                 Visalia Web Design &amp; SEO <span className="text-orange">That Covers Tulare County</span>
                             </h1>
                             <p className="text-xl text-gray font-medium mb-10 leading-relaxed max-w-lg">
-                                Visalia web design and SEO for Tulare County businesses, from an
-                                office on Figarden Dr in Fresno. Custom builds
+                                Visalia web design and SEO for Tulare County businesses, from our
+                                office on Figarden Dr. Custom builds
                                 start at $1,995 and template builds are $649. You own the domain
                                 and the code.
                             </p>
@@ -169,7 +169,7 @@ export function VisaliaMarketingAgencyPage() {
                             <div className="flex items-center gap-6 text-sm font-bold text-dark/60">
                                 <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} /> You Own the Domain</span>
                                 <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} /> No Contracts</span>
-                                <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} /> Fresno Office</span>
+                                <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} /> Office on Figarden Dr</span>
                             </div>
                         </motion.div>
 
@@ -236,7 +236,7 @@ export function VisaliaMarketingAgencyPage() {
                             <h2 className="text-4xl md:text-5xl font-black text-dark mb-6 tracking-tight">
                                 I Need a New Website. <span className="text-red-500">What Do I Sort Out Before I Call Anyone?</span>
                             </h2>
-                            <p className="text-xl text-gray font-medium">None of this costs anything, and every one of them shortens a build no matter who you end up hiring in Visalia or Fresno.</p>
+                            <p className="text-xl text-gray font-medium">None of this costs anything, and every one of them shortens a build no matter who you end up hiring in Visalia or anywhere else.</p>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {[
@@ -473,7 +473,7 @@ export function VisaliaMarketingAgencyPage() {
                         <div className="text-center max-w-3xl mx-auto mb-16">
                             <div className="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center text-orange mb-6 mx-auto"><MapPin size={24} strokeWidth={2.5} /></div>
                             <h2 className="text-4xl md:text-5xl font-black text-dark mb-6 tracking-tight">Tulare County Is Inside <span className="text-orange">Our Service Area</span></h2>
-                            <p className="text-xl text-gray font-medium leading-relaxed">Our Google Business Profile covers Fresno, Madera and Tulare counties, so Visalia and Tulare are both inside it. There&rsquo;s no Visalia office. The office is at 6362 N Figarden Dr Ste 118 in Fresno, about an hour up Highway 99, and we&rsquo;ll drive out to your shop.</p>
+                            <p className="text-xl text-gray font-medium leading-relaxed">Our Google Business Profile covers three Central Valley counties, Tulare among them, so Visalia and Tulare are both inside it. There&rsquo;s no Visalia office. The office is at 6362 N Figarden Dr Ste 118 in Fresno, about an hour up Highway 99, and we&rsquo;ll drive out to your shop.</p>
                         </div>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                             {areaCities.map((item, i) => (

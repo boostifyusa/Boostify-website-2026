@@ -254,6 +254,11 @@ const proof = proofSlugs
   .map((s) => portfolio.find((p) => p.slug === s))
   .filter((p): p is (typeof portfolio)[number] => !!p);
 
+// This page is not the Fresno page, so client blurbs drop the city.
+const withoutCity = (s: string) => s
+  .replace(/\ba Fresno /g, 'a local ')
+  .replace(/the Big Fresno Hmong New Year/g, 'its Hmong New Year event');
+
 // Questions from Google's People Also Ask and the shop-owner threads.
 const faqs = [
   {
@@ -453,7 +458,7 @@ export function ManufacturingWebDesignPage() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold text-dark/60">
                 <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} />From $649</span>
                 <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} />You own the domain</span>
-                <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} />Fresno office, US-wide</span>
+                <span className="flex items-center gap-2"><Check size={16} className="text-green-500" strokeWidth={3} />Central Valley office, US-wide</span>
               </div>
             </motion.div>
 
@@ -483,7 +488,7 @@ export function ManufacturingWebDesignPage() {
                         <span className="font-black text-dark text-[12px] tracking-tight whitespace-nowrap">YOUR SHOP</span>
                         <span className="flex items-center gap-1 text-[10px] font-bold text-dark/60 truncate">
                           <MapPin size={11} className="text-orange shrink-0" strokeWidth={2.5} />
-                          <span className="sm:hidden">Street address</span><span className="hidden sm:inline">Your street address &middot; Fresno, CA</span>
+                          <span className="sm:hidden">Street address</span><span className="hidden sm:inline">Your street address &middot; Your city, CA</span>
                         </span>
                         <Callout n={1} />
                       </div>
@@ -617,8 +622,8 @@ export function ManufacturingWebDesignPage() {
               </p>
               <p className="text-gray font-medium leading-relaxed max-w-[70ch]">
                 <span className="font-black text-dark">Valley shops fail the check before a buyer reaches the equipment list.</span>{' '}
-                We looked up 601 machine, fab, welding and manufacturing shops on Google Maps across Fresno,
-                Visalia, Modesto, Bakersfield and Merced in October 2026. 352 had no website, a dead one, or a
+                We looked up 601 machine, fab, welding and manufacturing shops on Google Maps across five Central Valley
+                cities, including Visalia, Modesto, Bakersfield and Merced, in October 2026. 352 had no website, a dead one, or a
                 dated one: no phone layout, no HTTPS, or a copyright year of 2023 or older.
               </p>
             </div>
@@ -783,7 +788,7 @@ export function ManufacturingWebDesignPage() {
               className="order-2 lg:order-1 relative">
               <div className={`rounded-xl bg-white ring-1 ring-dark/10 overflow-hidden ${CARD_SHADOW}`} aria-label="Example job listing in Google search">
                 <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-light">
-                  <div className="flex-1 rounded-full border border-gray-light px-4 py-2 text-sm font-medium text-dark">welder jobs fresno</div>
+                  <div className="flex-1 rounded-full border border-gray-light px-4 py-2 text-sm font-medium text-dark">welder jobs near me</div>
                 </div>
                 <div className="px-5 py-4">
                   <p className="text-xs font-bold text-dark/50 mb-3">Jobs</p>
@@ -793,7 +798,7 @@ export function ManufacturingWebDesignPage() {
                       <div className="w-10 h-10 rounded-md bg-dark text-white flex items-center justify-center font-black text-xs shrink-0">YS</div>
                       <div>
                         <p className="font-black text-dark leading-tight">Welder / Fabricator</p>
-                        <p className="text-sm text-gray font-medium">Your Shop &middot; Fresno, CA</p>
+                        <p className="text-sm text-gray font-medium">Your Shop &middot; Your city, CA</p>
                         <p className="text-xs text-gray font-medium mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
                           <span className="inline-flex items-center gap-1"><Briefcase size={12} /> Full-time</span>
                           <span>via yourshop.com</span>
@@ -802,7 +807,7 @@ export function ManufacturingWebDesignPage() {
                     </div>
                   </div>
                   {[
-                    ['MIG Welder, 2nd shift', 'Staffing agency \u00b7 Fresno, CA', '3 days ago'],
+                    ['MIG Welder, 2nd shift', 'Staffing agency \u00b7 Madera, CA', '3 days ago'],
                     ['Welder Fabricator I', 'Manufacturer \u00b7 Selma, CA', '1 week ago']
                   ].map(([title, who, when]) => (
                     <div key={title} className="rounded-lg border border-gray-light p-4 mb-3 last:mb-0 flex items-start gap-3 opacity-55">
@@ -826,7 +831,7 @@ export function ManufacturingWebDesignPage() {
                 The welders you need are searching right now.
               </h2>
               <p className="text-lg text-gray font-medium leading-relaxed max-w-[58ch] mb-6">
-                In the Fresno area, &ldquo;welder jobs fresno&rdquo; gets about <span className="text-dark font-black">590 Google searches a month</span>,
+                The search &ldquo;welder jobs fresno&rdquo; gets about <span className="text-dark font-black">590 Google searches a month</span>,
                 nearly twice what &ldquo;machine shop near me&rdquo; gets. Most of those people land on a job board
                 and apply to whoever paid for the top spot.
               </p>
@@ -896,9 +901,9 @@ export function ManufacturingWebDesignPage() {
                         <img src={p.media.heroSm} alt={`${p.name} website`} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
                       </div>
                     </BrowserFrame>
-                    <p className="mt-5 text-xs font-bold uppercase tracking-[0.13em] text-orange-hover">{p.industry}{p.city ? `, ${p.city}` : ''}</p>
+                    <p className="mt-5 text-xs font-bold uppercase tracking-[0.13em] text-orange-hover">{p.industry}</p>
                     <h3 className="text-xl font-black text-dark tracking-tight mt-1 mb-2 group-hover:text-orange transition-colors">{p.name}</h3>
-                    <p className="text-gray font-medium leading-relaxed">{p.summary}</p>
+                    <p className="text-gray font-medium leading-relaxed">{withoutCity(p.summary)}</p>
                   </Link>
                 ))}
               </div>
