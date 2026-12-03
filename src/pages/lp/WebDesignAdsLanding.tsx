@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
-  ArrowRight, Phone, Star, Check, X, MapPin, Handshake, UtensilsCrossed, Send, PhoneCall,
-  PenTool, Rocket, KeyRound, Smartphone, LayoutTemplate, Clock, ShieldCheck,
+  ArrowRight, Phone, Star, Check, X, MapPin, Handshake, UtensilsCrossed,
+  KeyRound, Smartphone, LayoutTemplate, Clock, ShieldCheck,
 } from 'lucide-react';
 import { SeoHead } from '../../components/SeoHead';
 import { HeroQuoteForm } from '../../components/HeroQuoteForm';
@@ -229,8 +229,6 @@ function Hero() {
           <span>Custom sites from $1,995</span>
           <span className="sm:hidden text-white/30">/</span>
           <span className="sm:hidden">No contract</span>
-          <span className="hidden sm:inline text-white/30">/</span>
-          <span className="hidden sm:inline">Template sites from $649</span>
           <span className="hidden md:inline text-white/30">/</span>
           <span className="hidden md:inline">No contract</span>
         </div>
@@ -295,7 +293,7 @@ function Hero() {
           <div className="lg:col-span-5 relative">
             <div className="relative">
               <div className="relative mt-9 lg:mt-8 rounded-xl shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)]">
-                <HeroQuoteForm formId="quote" source={SOURCE} />
+                <HeroQuoteForm formId="quote" source={SOURCE} note="No contract. Custom sites from $1,995." />
               </div>
             </div>
             <div className="mt-5 flex items-center justify-center gap-2 text-sm text-gray">
@@ -310,9 +308,9 @@ function Hero() {
 }
 
 const PROBLEMS = [
-  { said: 'What are your hours?', cost: 'Your site should already tell them. Some people call to ask. The rest pick the next result.' },
-  { said: "I couldn't find your number.", cost: "On a phone the number isn't a button, so they hit back and call someone else." },
-  { said: 'Our web guy stopped answering.', cost: 'Nobody to change a price, fix the form, or tell you if the site still works.' },
+  { said: 'What are your hours?', cost: 'Your site should answer that. Most people won\'t call to ask. They pick the next result.' },
+  { said: "I couldn't find your number.", cost: "On a phone it isn't a tap-to-call button, so they call someone else." },
+  { said: 'Our web guy stopped answering.', cost: 'No one to change a price, fix the form or keep the site running.' },
 ];
 
 function Problems() {
@@ -324,7 +322,6 @@ function Problems() {
             If your website sounds like this,
             <span className="block">it's costing you calls</span>
           </h2>
-          <p className="mt-4 mx-auto max-w-xl text-gray text-[17px] md:text-lg font-medium">Things we hear on the first call, almost word for word.</p>
         </div>
         <div className="mt-9 md:mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7">
           {PROBLEMS.map((p, i) => (
@@ -340,24 +337,19 @@ function Problems() {
             </div>
           ))}
         </div>
-        <div className="mt-10 md:mt-16"><BigCTA where="after_problems" /></div>
       </div>
     </section>
   );
 }
 
-// Our work: Victor's Shots.so originals (FMC, Barmaids, DarkSigma Atlas) mixed with new studio shots of the live sites.
+// Our work: the six strongest local sites (Victor's Shots.so originals and studio shots of the live sites).
 const WORK = [
-  { slug: 'pro-one-design', name: 'Pro One Design', what: 'Suspension parts store with a fit finder', city: 'Madera' },
   { slug: 'apex-films', name: 'Apex Films', what: 'Window tint and paint protection', city: 'Fresno' },
+  { slug: 'triple-c-pressure-washing', name: 'Triple C Pressure Washing', what: 'Exterior cleaning', city: 'Fresno' },
+  { slug: 'pro-one-design', name: 'Pro One Design', what: 'Suspension parts store with a fit finder', city: 'Madera' },
   { slug: 'sequoia-air-co', name: 'Sequoia Air Co.', what: 'HVAC: new name, logo and website', city: 'Fresno' },
   { slug: 'green-and-clean', name: 'Green & Clean', what: 'General contractor and landscaping', city: 'Selma' },
-  { slug: 'darksigma', name: 'DarkSigma', what: 'Research technology company', city: 'Fresno' },
-  { slug: 'triple-c-pressure-washing', name: 'Triple C Pressure Washing', what: 'Exterior cleaning', city: 'Fresno' },
-  { slug: 'tcd-tech', name: 'TCD Tech', what: 'Tesla programming and diagnostics', city: 'Seattle' },
   { slug: 'fresno-management-company', name: 'Fresno Management Company', what: 'Property management', city: 'Fresno' },
-  { slug: 'darksigma-atlas', name: 'DarkSigma Atlas', what: 'A research search app', city: 'Fresno' },
-  { slug: 'barmaids-mobile-bar', name: 'Barmaids', what: 'Mobile bar service', city: 'Fresno' },
 ]
 
 function Work() {
@@ -366,8 +358,7 @@ function Work() {
       <Cover />
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl">
-          <h2 className="nb-display text-[2.1rem] md:text-[3.2rem] font-extrabold leading-[1.02]">Some of the sites we've built</h2>
-          <p className="mt-4 text-white/70 text-[17px] md:text-lg font-medium">Built for businesses here in the Valley and a few beyond it.</p>
+          <h2 className="nb-display text-[2.1rem] md:text-[3.2rem] font-extrabold leading-[1.02]">Sites we've built for Valley businesses</h2>
         </div>
         <ul className="mt-9 md:mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-14">
           {WORK.map(w => (
@@ -441,7 +432,7 @@ function Local() {
             <span className="block">you can look in the eye</span>
           </h2>
           <p className="mt-6 text-lg text-gray font-medium leading-relaxed max-w-[36rem]">
-            Most people who call us say the same thing: they want someone local. Someone who picks up, who they can sit across from, and who will still be here next year. Even if they never stop by, knowing they can is the point.
+            Most people who call us want someone local: someone who picks up, who they can sit across from, and who will still be here next year. We're a family-run shop of three, and none of the work is subcontracted.
           </p>
           <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-5">
             {LOCAL_NOTES.map(({ icon: I, t, b, tone }, i) => (
@@ -463,68 +454,7 @@ function Local() {
   );
 }
 
-const SWAPS = [
-  { before: 'Pinch and zoom to find the number.', after: 'The number is a button.', why: 'Most visitors are on phones.' },
-  { before: 'Email the web guy to change your hours.', after: 'Change hours, prices and photos yourself.', why: 'Stale hours cost you calls.' },
-  { before: 'A rebuild that wipes out your Google rankings.', after: 'Every old page redirected before launch.', why: '301 redirects keep the rankings you have.' },
-  { before: 'The developer holds your domain.', after: 'You own the domain, hosting, code and content.', why: 'Leave any time and take all of it.' },
-];
-
-function BeforeAfter() {
-  return (
-    <section className="relative bg-white py-14 md:py-28 px-5 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center">
-          <h2 className="nb-display text-[2.1rem] md:text-[3.2rem] font-extrabold leading-[1.02] text-dark">
-            Your website now,
-            <span className="block">and after we rebuild it</span>
-          </h2>
-        </div>
-        <div className="mt-9 md:mt-14 relative grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-0 items-stretch">
-          {/* Before: lined school paper, crossed out */}
-          <div className="nb-sheet nb-lined lg:rotate-[-1.5deg] lg:mr-[-10px] pl-6 md:pl-[74px] pr-6 md:pr-10 pt-8 pb-9 overflow-hidden">
-            <p className="nb-hand hidden md:block absolute right-6 top-5 text-[1.45rem] text-orange rotate-[-4deg]">sound familiar?</p>
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-gray">Before</p>
-            <p className="nb-display mt-1 text-[1.5rem] md:text-[1.6rem] font-extrabold leading-tight text-dark/70">Most sites we're asked to fix</p>
-            <ul className="mt-6 space-y-[18px]">
-              {SWAPS.map(s => (
-                <li key={s.before} className="relative flex gap-3 md:block">
-                  <X className="md:absolute md:-left-[46px] mt-0.5 shrink-0 w-5 h-5 text-orange" strokeWidth={3} />
-                  <p className="font-semibold leading-snug text-dark/60">{s.before}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* After: the dark notebook */}
-          <div className="nb-cover nb-spiral nb-spiral--dark rounded-[14px] lg:rotate-[1.2deg] lg:ml-[-10px] pl-6 md:pl-12 pr-6 md:pr-10 pt-8 pb-9 shadow-[0_40px_70px_-30px_rgba(17,17,17,0.6)]">
-            <Cover />
-            <span className="hidden lg:grid absolute left-1/2 lg:left-0 top-[-22px] lg:top-1/2 -translate-x-1/2 lg:-translate-y-1/2 z-20 place-items-center w-14 h-14 rounded-full bg-white text-dark nb-display font-extrabold shadow-lg ring-1 ring-dark/5">vs</span>
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange">After</p>
-            <p className="nb-display text-[1.6rem] font-extrabold">Built by Boostify</p>
-            <ul className="mt-6 divide-y divide-white/10">
-              {SWAPS.map(s => (
-                <li key={s.after} className="flex gap-3 py-3.5 first:pt-0">
-                  <span className="mt-0.5 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-[#FFA400]/90 text-dark"><Check className="w-3.5 h-3.5" strokeWidth={3.5} /></span>
-                  <span>
-                    <span className="block font-extrabold">{s.after}</span>
-                    <span className="block text-sm text-white/60">{s.why}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const TIERS = [
-  { name: 'Template build', price: '$649', unit: 'one time', who: 'up this month, nothing custom', points: ['Up to 5 pages', 'Mobile, SSL and basic schema', 'Live in about a week'] },
-  { name: 'Custom build', price: '$1,995', unit: 'starting', who: 'competes on Google, brings in work', points: ['Designed and coded for you', 'Full schema and Google Business Profile setup', 'Live in 3 to 5 weeks'], featured: true },
-  { name: 'Care plan', price: '$99', unit: 'per month', who: 'no update or backup worries', points: ['Content changes on request', 'Uptime and form monitoring', 'Cancel any month'] },
-];
+const CUSTOM = { name: 'Custom build', price: '$1,995', unit: 'starting', who: 'competes on Google, brings in work', points: ['Designed, written and coded for you', 'Google Business Profile setup and full schema', 'Loads in under 2 seconds on a phone', 'Live in 3 to 5 weeks'] };
 
 function Prices() {
   return (
@@ -536,21 +466,32 @@ function Prices() {
           </h2>
           <p className="mt-5 text-gray text-lg font-medium">The same numbers Victor quotes on the phone.</p>
         </div>
-        <div className="mt-9 md:mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7 items-stretch">
-          {TIERS.map((t, i) => (
-            <div key={t.name} className={`relative ${t.featured ? 'md:-mt-4' : ''}`}>
-              {t.featured ? (
-                <div className="nb-cover relative h-full rounded-[14px] p-7 pt-9 shadow-[0_40px_70px_-30px_rgba(232,89,12,0.55)] ring-2 ring-orange">
-                  <Cover glows="center" />
-                  <TierBody t={t} dark />
-                </div>
-              ) : (
-                <div className="nb-sheet h-full p-7 pt-9" style={{ transform: `rotate(${i === 0 ? -1 : 1}deg)` }}>
-                  <TierBody t={t} />
-                </div>
-              )}
+        <div className="mt-9 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 relative">
+            <span className="absolute z-20 -top-3.5 left-7 rounded-full bg-orange px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-white shadow">What most clients pick</span>
+            <div className="nb-cover relative h-full rounded-[14px] p-7 pt-9 shadow-[0_40px_70px_-30px_rgba(232,89,12,0.55)] ring-2 ring-orange">
+              <Cover glows="center" />
+              <TierBody t={CUSTOM} dark />
             </div>
-          ))}
+          </div>
+          <div className="lg:col-span-6">
+            <h3 className="nb-display text-[1.35rem] md:text-2xl font-extrabold text-dark">Every build includes</h3>
+            <ul className="mt-5 space-y-3.5">
+              {[
+                'You own the domain, hosting, code and content. Leave any time and take all of it.',
+                'Every old page gets a 301 redirect before launch, so you keep your Google rankings.',
+                'No contract.',
+              ].map(t => (
+                <li key={t} className="flex gap-3 text-[16px] font-medium text-dark/80">
+                  <Check className="w-5 h-5 mt-0.5 shrink-0 text-orange" strokeWidth={3} /> {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 rounded-xl bg-white p-5 ring-1 ring-dark/10">
+              <p className="font-bold text-dark">Not ready for custom? Template from $649, live in about a week.</p>
+              <p className="mt-1.5 text-[15px] text-gray font-medium">Care plans $99, $249 or $595 a month. Cancel any month.</p>
+            </div>
+          </div>
         </div>
         <p className="nb-hand mt-10 text-center text-[1.6rem] text-dark/70">
           Not sure which one you need? Victor will tell you on the call.
@@ -560,7 +501,7 @@ function Prices() {
   );
 }
 
-function TierBody({ t, dark = false }: { t: typeof TIERS[number]; dark?: boolean }) {
+function TierBody({ t, dark = false }: { t: typeof CUSTOM; dark?: boolean }) {
   return (
     <div className="flex flex-col h-full">
       <p className={`text-xs font-extrabold uppercase tracking-[0.16em] ${dark ? 'text-orange' : 'text-gray'}`}>{t.name}</p>
@@ -582,51 +523,6 @@ function TierBody({ t, dark = false }: { t: typeof TIERS[number]; dark?: boolean
     </div>
   );
 }
-
-const STEPS = [
-  { icon: Send, when: 'Today', t: 'Send the form or call', b: 'Tell us what you do and what the site needs to do. It takes a minute.' },
-  { icon: PhoneCall, when: 'Within a few hours', t: 'Victor calls with a price', b: 'A straight number on the first call, from the price list on this page.' },
-  { icon: Handshake, when: 'When it suits you', t: 'Meet in person if you want', b: 'At our office on Figarden, at your shop, or over the phone.' },
-  { icon: PenTool, when: '3 to 5 weeks', t: 'We write, design and build it', b: 'You see it and ask for changes before it goes live.' },
-  { icon: Rocket, when: 'Launch', t: 'Go live without losing Google', b: 'Old pages get 301 redirects, and we watch Search Console for two weeks.' },
-];
-
-function Process() {
-  return (
-    <section id="process" className="nb-cover scroll-mt-4 py-14 md:py-28 px-5">
-      <Cover glows="center" />
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center">
-          <h2 className="nb-display text-[2.1rem] md:text-[3.2rem] font-extrabold leading-[1.02]">
-            Here's what happens next
-          </h2>
-          <p className="mt-4 mx-auto max-w-xl text-white/70 text-[17px] md:text-lg font-medium">You stay in control the whole way. No contract, and if you ever leave, you take everything with you.</p>
-        </div>
-        <ol className="mt-9 md:mt-14 relative grid grid-cols-1 md:grid-cols-5 gap-0 md:gap-4">
-          <span aria-hidden="true" className="hidden md:block absolute left-[10%] right-[10%] top-[27px] border-t-2 border-dashed border-white/15" />
-          {STEPS.map(({ icon: I, when, t, b }, i) => (
-            <li key={t} className="relative flex md:block gap-4 md:rounded-2xl md:bg-white/[0.05] md:ring-1 md:ring-white/10 md:p-5 md:pt-4">
-              {i < STEPS.length - 1 && <span aria-hidden="true" className="md:hidden absolute left-[21px] top-12 bottom-[-12px] border-l-2 border-dashed border-white/15" />}
-              <span className="relative z-10 grid place-items-center w-11 h-11 shrink-0 rounded-full bg-orange nb-display text-lg font-extrabold text-white">{i + 1}</span>
-              <div className="pb-6 md:pb-0">
-                <p className="mt-1 md:mt-4 text-xs font-extrabold uppercase tracking-[0.14em] text-orange">{when}</p>
-                <p className="mt-1.5 flex items-start gap-2 font-extrabold text-[1.05rem] leading-snug"><I className="hidden md:block w-4 h-4 mt-1 shrink-0 text-white/50" />{t}</p>
-                <p className="mt-1.5 text-[15px] md:text-sm text-white/65 leading-relaxed">{b}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-10 md:mt-16"><BigCTA where="after_process" dark /></div>
-      </div>
-    </section>
-  );
-}
-
-const TURNDOWN = [
-  { job: 'A $200 website', why: 'Use Squarespace or Wix and build it yourself in a weekend.' },
-  { job: 'Guaranteed number one on Google', why: 'No agency controls Google. Skip anyone selling a guarantee.' },
-  { job: 'Live in 48 hours', why: 'Rushed launches skip the redirects that protect your rankings.' },
-];
 
 function Proof() {
   return (
@@ -681,68 +577,15 @@ function Proof() {
           </ul>
         </div>
 
-        {/* What we say no to: honesty as proof */}
-        <div className="mt-6 md:mt-8 nb-cover rounded-2xl px-6 py-7 md:px-10 md:py-9">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
-            <div className="lg:col-span-4">
-              <h3 className="nb-display text-[1.35rem] md:text-2xl font-extrabold">Jobs we turn down</h3>
-              <p className="mt-2 text-white/65 text-[15px] leading-relaxed">We'll tell you on the first call if we're the wrong fit, and what to do instead.</p>
-            </div>
-            <ul className="lg:col-span-8 divide-y divide-white/10">
-              {TURNDOWN.map(t => (
-                <li key={t.job} className="grid grid-cols-1 sm:grid-cols-[minmax(0,13rem)_1fr] gap-x-6 gap-y-1 py-4 first:pt-0 last:pb-0">
-                  <p className="font-extrabold text-white flex items-center gap-2.5"><X className="w-4 h-4 shrink-0 text-orange" strokeWidth={3} />{t.job}</p>
-                  <p className="text-[15px] text-white/65 leading-snug sm:pl-0 pl-[26px]">{t.why}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const SERVICES = [
-  { to: '/local-seo', name: 'Local SEO', b: 'Show up in the top three on Google Maps.' },
-  { to: '/local-marketing', name: 'Local Marketing', b: 'Profile management, Local Service Ads, reviews and call tracking.' },
-  { to: '/maintenance', name: 'Website Care', b: 'Updates, backups, uptime and form monitoring, from $99 a month.' },
-  { to: '/app-development', name: 'App Development', b: 'Customer portals, booking and internal tools.' },
-  { to: '/ai-automation', name: 'AI Automation', b: 'Intake, follow-up and after-hours replies.' },
-];
-
-function Services() {
-  return (
-    <section className="relative bg-[#F4F5F7] py-16 md:py-24 px-5">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
-        <div className="lg:col-span-4">
-          <h2 className="nb-display text-[2.1rem] md:text-[2.8rem] font-extrabold leading-[1.02] text-dark">Need more than a website?</h2>
-          <p className="mt-4 text-gray text-lg font-medium">The same team runs the rest of your local marketing.</p>
-        </div>
-        <ul className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {SERVICES.map(s => (
-            <li key={s.to}>
-              <Link to={s.to} className="group flex h-full items-start justify-between gap-4 rounded-xl bg-white p-5 ring-1 ring-dark/[0.07] hover:ring-orange/50 transition-colors">
-                <span>
-                  <span className="block font-extrabold text-dark">{s.name}</span>
-                  <span className="mt-1 block text-[15px] text-gray leading-snug">{s.b}</span>
-                </span>
-                <ArrowRight className="w-4 h-4 mt-1 shrink-0 text-gray/50 transition-transform group-hover:translate-x-0.5 group-hover:text-orange" />
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
 }
 
 const FAQS: { q: string; a: ReactNode }[] = [
-  { q: 'What does a website cost?', a: <>A template build is <span className="nb-hl">$649, paid once</span>. A custom build starts at $1,995. The care plan is $99 a month, and you can cancel any month.</> },
-  { q: 'How long does it take?', a: <>Two to three weeks for a simple site, <span className="nb-hl">three to five for a custom build</span>.</> },
+  { q: 'What does a website cost?', a: <>Custom builds start at <span className="nb-hl">$1,995</span>. Not ready for custom? A template build is $649, paid once. Care plans are $99, $249 or $595 a month, and you can cancel any month.</> },
   { q: 'Do I own the website?', a: <>Yes. If you ever leave, <span className="nb-hl">you take everything</span>: domain, hosting, code, content and analytics, at no charge.</> },
   { q: 'Will a new site hurt my Google rankings?', a: <>Not when it is done right. Every old page gets a <span className="nb-hl">301 redirect before launch</span>, and we watch Search Console for two weeks after.</> },
-  { q: 'Can I change things myself?', a: <>Yes. Hours, phone, staff, prices and photos are yours to edit. We build on WordPress when you want to edit often, and <span className="nb-hl">hand-code it when pages rarely change</span>.</> },
   { q: 'Do we have to meet in person?', a: <>Only if you want to. Come by the office at <span className="nb-hl">6362 N Figarden Dr. #118</span>, have us come to your shop, or do it all by phone.</> },
 ];
 
@@ -822,7 +665,7 @@ function FinalCta() {
             </div>
             <div className="lg:col-span-5 relative">
               <div className="rounded-2xl bg-white/[0.06] ring-1 ring-white/10 p-4 pt-12">
-                <HeroQuoteForm formId="quote-final" source={SOURCE} />
+                <HeroQuoteForm formId="quote-final" source={SOURCE} note="From $1,995. No contract." />
               </div>
             </div>
           </div>
@@ -863,11 +706,8 @@ export function WebDesignAdsLanding() {
       <Problems />
       <Work />
       <Local />
-      <BeforeAfter />
       <Prices />
-      <Process />
       <Proof />
-      <Services />
       <Faq />
       <FinalCta />
       <LpFooter />

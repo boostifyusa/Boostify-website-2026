@@ -45,7 +45,7 @@ const field = 'w-full h-12 px-4 rounded-lg border border-gray-light bg-white tex
 // `source` names the form in the lead email, GoHighLevel and the Ads/GA4 lead event, so a lead
 // from the ads landing page can be told apart from one off the homepage. `formId` lets a page
 // hold two copies without duplicate ids.
-export function HeroQuoteForm({ className = '', formId = 'quote', source = 'Homepage Quote Form' }: { className?: string; formId?: string; source?: string }) {
+export function HeroQuoteForm({ className = '', formId = 'quote', source = 'Homepage Quote Form', note = 'No contract. Prices from $649.' }: { className?: string; formId?: string; source?: string; note?: string }) {
     const [data, setData] = useState({ name: '', phone: '', email: '', service: '' });
     const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
     const [error, setError] = useState<string | null>(null);
@@ -150,7 +150,7 @@ export function HeroQuoteForm({ className = '', formId = 'quote', source = 'Home
                         )}
 
                         <p className="mt-3 flex items-center justify-center gap-1.5 text-[13px] text-gray font-medium">
-                            <Lock size={12} strokeWidth={2.5} /> No contract. Prices from $649.
+                            <Lock size={12} strokeWidth={2.5} /> {note}
                         </p>
                     </form>
                 )}
