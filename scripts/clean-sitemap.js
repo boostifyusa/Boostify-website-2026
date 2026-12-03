@@ -24,6 +24,7 @@ const EXCLUDE = new Set([
     '/links',            // link-in-bio page
     '/sms',              // SMS program terms
     '/sitemap',          // human sitemap
+    '/lp/web-design',    // Google Ads landing page, noindex
 ]);
 
 if (!fs.existsSync(SITEMAP_PATH)) {
