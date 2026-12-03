@@ -42,7 +42,10 @@ const SERVICES = [
 
 const field = 'w-full h-12 px-4 rounded-lg border border-gray-light bg-white text-[16px] text-dark font-medium placeholder:text-gray/60 focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange/15';
 
-export function HeroQuoteForm({ className = '' }: { className?: string }) {
+// `source` names the form in the lead email, GoHighLevel and the Ads/GA4 lead event, so a lead
+// from the ads landing page can be told apart from one off the homepage. `formId` lets a page
+// hold two copies without duplicate ids.
+export function HeroQuoteForm({ className = '', formId = 'quote', source = 'Homepage Quote Form' }: { className?: string; formId?: string; source?: string }) {
     const [data, setData] = useState({ name: '', phone: '', email: '', service: '' });
     const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
     const [error, setError] = useState<string | null>(null);
@@ -66,11 +69,11 @@ export function HeroQuoteForm({ className = '' }: { className?: string }) {
                     phone: data.phone,
                     email: data.email,
                     service: data.service || 'other',
-                    message: `Quote request from the homepage form. Needs: ${label}.`,
+                    message: `Quote request from the ${source === 'Homepage Quote Form' ? 'homepage form' : source}. Needs: ${label}.`,
                     consentPromo: false,
                     consentService: false,
                     recaptchaToken: token,
-                    ...leadContext('Homepage Quote Form'),
+                    ...leadContext(source),
                 }),
             });
             if (!res.ok) {
@@ -78,7 +81,7 @@ export function HeroQuoteForm({ className = '' }: { className?: string }) {
                 try { msg = (await res.json()).error || msg; } catch { /* html error page */ }
                 throw new Error(msg);
             }
-            if (await isRealLead(res)) trackLead('Homepage Quote Form', data.service, { email: data.email, phone: data.phone });
+            if (await isRealLead(res)) trackLead(source, data.service, { email: data.email, phone: data.phone });
             setState('sent');
         } catch (err: any) {
             setError(err?.message === 'recaptcha' ? 'The spam check did not load.' : (err?.message || 'Something went wrong.'));
@@ -87,7 +90,7 @@ export function HeroQuoteForm({ className = '' }: { className?: string }) {
     };
 
     return (
-        <div id="quote" className={`relative w-full scroll-mt-28 ${className}`}>
+        <div id={formId} className={`relative w-full scroll-mt-28 ${className}`}>
             {/* The person who calls back, straddling the card edge */}
             <div className="absolute left-1/2 -top-8 -translate-x-1/2 z-10 w-16 h-16 rounded-full overflow-hidden border-4 border-white shadow-lg">
                 <img src="/1733568683912.jpg" alt="Victor Joaquin, Boostify USA" width={200} height={200} className="w-full h-full object-cover" />

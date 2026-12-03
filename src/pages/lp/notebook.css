@@ -1,0 +1,211 @@
+/* Ads landing page: the "Fresno notebook" look. Scoped with .nb- prefixes so nothing leaks into
+   the rest of the site. Reference: nepqtraining.com/ask-2 (spiral binding, grid paper, washi tape,
+   sticky notes, handwriting, dark textured panels), rebuilt in Boostify's white + ink + orange with
+   cool grays. No beige or cream surfaces. */
+
+.nb-root {
+  --nb-ink: #111111;
+  --nb-orange: #E8590C;
+  --nb-orange-hi: #FF8A3D;
+  --nb-paper: #FBFBFC;
+  --nb-grid: rgba(17, 24, 39, 0.055);
+  --nb-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --nb-hand: 'Caveat', 'Bradley Hand', cursive;
+  /* One wire ring of the spiral binding: punched hole on the page, wire curling off the edge. */
+  --nb-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 34'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a3a8b0'/%3E%3Cstop offset='.45' stop-color='%23202124'/%3E%3Cstop offset='1' stop-color='%23575b62'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='31' cy='19' rx='3.6' ry='3.2' fill='%23cfd3d9'/%3E%3Cellipse cx='31' cy='19.6' rx='2.6' ry='2.2' fill='%238d939c'/%3E%3Cpath d='M31 19.5C27 8.5 9 5 4.5 13.5' fill='none' stroke='url(%23w)' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M27.5 12.2C22 8.4 12 7.6 7.4 11.2' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  color: var(--nb-ink);
+}
+/* Binding down the left edge of a full-width page section. */
+.nb-binding { position: absolute; top: 0; bottom: 0; left: 0; width: 44px; pointer-events: none; z-index: 3; background-image: var(--nb-ring); background-repeat: repeat-y; background-size: 44px 34px; background-position: 0 20px; }
+
+.nb-display { font-family: var(--nb-display); font-optical-sizing: auto; letter-spacing: -0.035em; }
+.nb-hand { font-family: var(--nb-hand); letter-spacing: 0; }
+
+/* ── Paper ─────────────────────────────────────────────────────── */
+.nb-paper {
+  background-color: var(--nb-paper);
+  background-image:
+    linear-gradient(var(--nb-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nb-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+/* Lined school paper with an orange margin rule. */
+.nb-lined {
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent var(--nb-margin, 54px), rgba(232, 89, 12, 0.45) var(--nb-margin, 54px), rgba(232, 89, 12, 0.45) calc(var(--nb-margin, 54px) + 2px), transparent calc(var(--nb-margin, 54px) + 2px)),
+    repeating-linear-gradient(180deg, transparent 0, transparent 35px, rgba(37, 99, 235, 0.13) 35px, rgba(37, 99, 235, 0.13) 36px);
+}
+/* Soft paper grain over any surface. */
+.nb-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A sheet of notebook paper: white card, grid, lifted shadow. */
+.nb-sheet {
+  position: relative;
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 1px 0 rgba(17, 17, 17, 0.04), 0 2px 6px -2px rgba(17, 17, 17, 0.08), 0 30px 60px -30px rgba(17, 17, 17, 0.28);
+}
+
+/* ── Spiral binding ────────────────────────────────────────────── */
+/* Wire rings along the left edge. The ring leaves a punched hole on the page and curls off the edge. */
+.nb-spiral { position: relative; }
+.nb-spiral::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: -16px;
+  width: 44px;
+  pointer-events: none;
+  z-index: 3;
+  background-repeat: repeat-y;
+  background-size: 44px 34px;
+  background-image: var(--nb-ring);
+}
+.nb-spiral--sm::before { background-size: 34px 26px; width: 34px; left: -13px; top: 14px; bottom: 14px; }
+.nb-spiral--dark::before { filter: brightness(1.6); }
+
+/* ── Washi tape ────────────────────────────────────────────────── */
+.nb-tape {
+  position: absolute;
+  width: 112px;
+  height: 30px;
+  z-index: 4;
+  pointer-events: none;
+  background-color: rgba(232, 89, 12, 0.2);
+  clip-path: polygon(0 6%, 4% 0, 8% 9%, 12% 1%, 16% 8%, 20% 0, 80% 0, 84% 7%, 88% 0, 92% 9%, 96% 1%, 100% 7%, 100% 94%, 96% 100%, 92% 91%, 88% 100%, 84% 92%, 80% 100%, 20% 100%, 16% 92%, 12% 100%, 8% 91%, 4% 100%, 0 93%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  mix-blend-mode: multiply;
+}
+.nb-tape--gray { background-color: rgba(17, 24, 39, 0.14); }
+.nb-tape--light { background-color: rgba(255, 255, 255, 0.28); mix-blend-mode: normal; }
+
+/* ── Sticky note with a folded corner ─────────────────────────── */
+.nb-sticky {
+  position: relative;
+  background: linear-gradient(180deg, #FFE8D3 0%, #FFDDBE 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  filter: drop-shadow(0 12px 14px rgba(154, 52, 18, 0.16));
+}
+.nb-sticky::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(to bottom right, #F6C79F 0%, #EBA672 50%, transparent 50%);
+}
+.nb-sticky--white { background: linear-gradient(180deg, #ffffff 0%, #F6F7F9 100%); }
+.nb-sticky--white::after { background: linear-gradient(to bottom right, #E5E7EB 0%, #D1D5DB 50%, transparent 50%); }
+
+/* ── Marker stroke under a phrase (wraps with the text) ─────────── */
+.nb-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 70 3, 160 2, 297 6' fill='none' stroke='%23FFA400' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 0.2em;
+  background-position: 0 98%;
+  padding-bottom: 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+h1, h2, h3 { text-wrap: balance; }
+.nb-root p { text-wrap: pretty; }
+/* Binding rings are a desktop flourish; on a phone they only crowd the text. */
+@media (max-width: 767px) { .nb-spiral::before { display: none; } }
+
+/* ── Marker highlight behind words ─────────────────────────────── */
+.nb-hl {
+  background-image: linear-gradient(100deg, transparent 0.5%, rgba(255, 164, 0, 0.30) 3%, rgba(253, 92, 0, 0.24) 96%, transparent 99%);
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.nb-hl--dark { background-image: linear-gradient(100deg, transparent 0.5%, rgba(255, 138, 0, 0.45) 3%, rgba(232, 89, 12, 0.38) 96%, transparent 99%); }
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+/* Same as the homepage CTA: flat brand orange, 8px radius, soft orange shadow, lifts on hover. */
+.nb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #fff;
+  border-radius: 8px;
+  background: #E8590C;
+  box-shadow: 0 20px 25px -5px rgba(232, 89, 12, 0.2), 0 8px 10px -6px rgba(232, 89, 12, 0.2);
+  transition: background-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+}
+.nb-btn:hover { background: #C44908; transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(232, 89, 12, 0.3), 0 8px 10px -6px rgba(232, 89, 12, 0.3); }
+.nb-btn:active { transform: scale(0.98); }
+.nb-btn:focus-visible { outline: 3px solid rgba(232, 89, 12, 0.35); outline-offset: 3px; }
+
+/* ── Dark "notebook cover" panels ──────────────────────────────── */
+.nb-cover { position: relative; overflow: hidden; color: #fff; isolation: isolate; background: radial-gradient(120% 70% at 50% 0%, #1d1d1f 0%, #121212 55%, #0c0c0c 100%); }
+.nb-cover__tex { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.16; z-index: -2; filter: saturate(0); mix-blend-mode: screen; }
+/* Phones: the leather reads as rock at this scale. Plain ink plus grain. */
+@media (max-width: 767px) { .nb-cover__tex { display: none; } .nb-lined { background-image: none; } }
+.nb-cover__glow { position: absolute; border-radius: 9999px; filter: blur(70px); z-index: -1; pointer-events: none; }
+
+/* ── Right-edge divider tabs (desktop) ─────────────────────────── */
+.nb-tabs { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 30; flex-direction: column; gap: 6px; }
+.nb-tab {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 16px 9px 16px 8px;
+  border-radius: 12px 0 0 12px;
+  transform: translateX(6px);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  box-shadow: -4px 6px 14px -8px rgba(17, 17, 17, 0.45);
+}
+.nb-tab:hover, .nb-tab.is-on { transform: translateX(0); }
+
+/* ── Small details ─────────────────────────────────────────────── */
+.nb-burst { position: absolute; pointer-events: none; }
+.nb-wobble { transform: rotate(var(--r, -1.5deg)); }
+
+@keyframes nb-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.nb-toast { animation: nb-in 420ms cubic-bezier(.2, .8, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-btn, .nb-tab { transition: none; }
+  .nb-toast { animation: none; }
+}
+
+/* On a phone the margin rule sits at the edge so the text gets the width. */
+@media (max-width: 767px) { .nb-lined { --nb-margin: 10px; } }
+
+/* ── iPad screen: the page scrolls past the fold and back while on screen ── */
+.nb-tablet { container-type: inline-size; }
+.nb-tablet-page { position: absolute; inset: 0 0 auto 0; width: 100%; height: auto; transform: translateY(0); will-change: transform; }
+.nb-tablet-page.is-live { animation: nb-tablet-scroll 22s cubic-bezier(.45, 0, .35, 1) 1.2s infinite; }
+@keyframes nb-tablet-scroll {
+  0%, 14% { transform: translateY(0); }
+  58%, 70% { transform: translateY(var(--nb-to, -150cqw)); }
+  100% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .nb-tablet-page.is-live { animation: none; } }
+
+/* Phones: no grid paper or grain (reads as generated at this size). A clean white page with a
+   soft warm glow behind the hero instead. Desktop keeps the notebook. */
+@media (max-width: 767px) {
+  .nb-paper { background-image: none; background-color: #fff; }
+  .nb-grain::after { display: none; }
+}

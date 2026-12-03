@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Star, ArrowRight, Check } from 'lucide-react';
-const testimonials = [
+export const testimonials = [
   {
     quote:
       'WOW! From day one, Victor made me feel like a close friend. He was quick to communicate and very reasonably priced. The work was done under a tight deadline and he delivered.',

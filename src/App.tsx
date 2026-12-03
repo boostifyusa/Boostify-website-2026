@@ -47,6 +47,7 @@ const TulareMarketingAgencyPage = lazy(() => import('./pages/TulareMarketingAgen
 const SangerMarketingAgencyPage = lazy(() => import('./pages/SangerMarketingAgencyPage').then(module => ({ default: module.SangerMarketingAgencyPage })));
 const WebDesignModestoPage = lazy(() => import('./pages/WebDesignModestoPage').then(module => ({ default: module.WebDesignModestoPage })));
 const CampaignLandingPage = lazy(() => import('./pages/CampaignLandingPage').then(module => ({ default: module.CampaignLandingPage })));
+const WebDesignAdsLanding = lazy(() => import('./pages/lp/WebDesignAdsLanding').then(module => ({ default: module.WebDesignAdsLanding })));
 
 // Table Mountain 2026 — /check QR landing flow
 const CheckHubPage = lazy(() => import('./pages/check/CheckHubPage').then(module => ({ default: module.CheckHubPage })));
@@ -130,6 +131,8 @@ export function App() {
               <Route path="/modesto-web-design" element={<WebDesignModestoPage />} />
               <Route path="/fresno-web-design" element={<Navigate to="/" replace />} />
               <Route path="/campaign" element={<CampaignLandingPage />} />
+              {/* Google Ads landing page, Web Design Fresno ad group (noindex, not in the sitemap) */}
+              <Route path="/lp/web-design" element={<WebDesignAdsLanding />} />
 
               {/* Table Mountain 2026 — QR landing flow (fixes the deck/banner /check 404) */}
               <Route path="/check" element={<CheckHubPage />} />

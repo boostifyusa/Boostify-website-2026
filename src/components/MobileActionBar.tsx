@@ -10,7 +10,8 @@ import { trackEvent } from '../lib/analytics';
 //
 // Hidden on pages that are already a single conversion step (contact, the QR
 // /check flow, partner tools), where a second CTA would only compete.
-const HIDDEN_PREFIXES = ['/contact', '/check', '/partners', '/referral', '/campaign', '/links'];
+// /lp/* (ads landing pages) carry their own bar that scrolls to the page's form.
+const HIDDEN_PREFIXES = ['/contact', '/check', '/partners', '/referral', '/campaign', '/links', '/lp'];
 
 const PHONE = '+15597853834';
 
