@@ -25,6 +25,7 @@ const EXCLUDE = new Set([
     '/sms',              // SMS program terms
     '/sitemap',          // human sitemap
     '/lp/web-design',    // Google Ads landing page, noindex
+    '/lp/diseno-web',    // Spanish Google Ads landing page, noindex
 ]);
 
 if (!fs.existsSync(SITEMAP_PATH)) {

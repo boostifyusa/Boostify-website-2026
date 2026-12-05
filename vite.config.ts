@@ -43,7 +43,9 @@ const dynamicRoutes = [
   '/check/audit',
   // Google Ads landing page: prerendered so it returns 200; dropped from the
   // final sitemap by clean-sitemap.js (noindex).
-  '/lp/web-design'
+  '/lp/web-design',
+  // Spanish Google Ads landing page, same treatment.
+  '/lp/diseno-web'
 ]
 
 // https://vitejs.dev/config/
