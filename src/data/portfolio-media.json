@@ -48,39 +48,39 @@
   }
  },
  "triple-c-pressure-washing": {
-  "hero": "/work/triple-c-pressure-washing/hero.webp?v=5151fc46",
-  "heroSm": "/work/triple-c-pressure-washing/hero-sm.webp?v=3efb1d01",
+  "hero": "/work/triple-c-pressure-washing/hero.webp?v=6cc1686c",
+  "heroSm": "/work/triple-c-pressure-washing/hero-sm.webp?v=075ab92b",
   "full": {
-   "src": "/work/triple-c-pressure-washing/full.webp?v=bee39d0d",
+   "src": "/work/triple-c-pressure-washing/full.webp?v=b54fa5dc",
    "w": 900,
-   "h": 5333
+   "h": 5387
   },
-  "mobile": "/work/triple-c-pressure-washing/mobile.webp?v=0ff3fb6f",
+  "mobile": "/work/triple-c-pressure-washing/mobile.webp?v=a0a6a0ee",
   "inner": [
    {
-    "src": "/work/triple-c-pressure-washing/inner-1.webp?v=4ca8da49",
+    "src": "/work/triple-c-pressure-washing/inner-1.webp?v=0885d411",
     "full": {
-     "src": "/work/triple-c-pressure-washing/inner-1-full.webp?v=fea4a7a1",
+     "src": "/work/triple-c-pressure-washing/inner-1-full.webp?v=bc71fbf4",
      "w": 900,
-     "h": 2399
+     "h": 2418
     },
     "path": "/services",
     "title": "Services"
    },
    {
-    "src": "/work/triple-c-pressure-washing/inner-2.webp?v=e6c52981",
+    "src": "/work/triple-c-pressure-washing/inner-2.webp?v=b017f95e",
     "full": {
-     "src": "/work/triple-c-pressure-washing/inner-2-full.webp?v=e5225e53",
+     "src": "/work/triple-c-pressure-washing/inner-2-full.webp?v=b37f019b",
      "w": 900,
-     "h": 2923
+     "h": 2969
     },
     "path": "/gallery",
     "title": "Gallery"
    },
    {
-    "src": "/work/triple-c-pressure-washing/inner-3.webp?v=3ee15e22",
+    "src": "/work/triple-c-pressure-washing/inner-3.webp?v=472bfe35",
     "full": {
-     "src": "/work/triple-c-pressure-washing/inner-3-full.webp?v=8bc24807",
+     "src": "/work/triple-c-pressure-washing/inner-3-full.webp?v=65cd910c",
      "w": 900,
      "h": 3279
     },
@@ -88,9 +88,9 @@
     "title": "About"
    }
   ],
-  "mobileTop": "#363333",
+  "mobileTop": "#353333",
   "mobileFull": {
-   "src": "/work/triple-c-pressure-washing/mobile-full.webp?v=babefb41",
+   "src": "/work/triple-c-pressure-washing/mobile-full.webp?v=c7cee93b",
    "w": 520,
    "h": 9000
   }
@@ -144,19 +144,19 @@
   }
  },
  "sequoia-air-co": {
-  "hero": "/work/sequoia-air-co/hero.webp?v=5fc50369",
-  "heroSm": "/work/sequoia-air-co/hero-sm.webp?v=34099f1b",
+  "hero": "/work/sequoia-air-co/hero.webp?v=3354a973",
+  "heroSm": "/work/sequoia-air-co/hero-sm.webp?v=86039d75",
   "full": {
-   "src": "/work/sequoia-air-co/full.webp?v=29a637ef",
+   "src": "/work/sequoia-air-co/full.webp?v=3ccc3c9e",
    "w": 900,
    "h": 5813
   },
-  "mobile": "/work/sequoia-air-co/mobile.webp?v=ea88b5f9",
+  "mobile": "/work/sequoia-air-co/mobile.webp?v=cd2bb17f",
   "inner": [
    {
-    "src": "/work/sequoia-air-co/inner-1.webp?v=6eef7521",
+    "src": "/work/sequoia-air-co/inner-1.webp?v=e23ed941",
     "full": {
-     "src": "/work/sequoia-air-co/inner-1-full.webp?v=b73cc01e",
+     "src": "/work/sequoia-air-co/inner-1-full.webp?v=e7bcf152",
      "w": 900,
      "h": 2646
     },
@@ -164,9 +164,9 @@
     "title": "About"
    },
    {
-    "src": "/work/sequoia-air-co/inner-2.webp?v=ab90925b",
+    "src": "/work/sequoia-air-co/inner-2.webp?v=dec176b5",
     "full": {
-     "src": "/work/sequoia-air-co/inner-2-full.webp?v=f0f48332",
+     "src": "/work/sequoia-air-co/inner-2-full.webp?v=8a0098c6",
      "w": 900,
      "h": 2883
     },
@@ -174,11 +174,11 @@
     "title": "AC repair"
    },
    {
-    "src": "/work/sequoia-air-co/inner-3.webp?v=b181171b",
+    "src": "/work/sequoia-air-co/inner-3.webp?v=47cf4425",
     "full": {
-     "src": "/work/sequoia-air-co/inner-3-full.webp?v=9d29ef83",
+     "src": "/work/sequoia-air-co/inner-3-full.webp?v=a91745ed",
      "w": 900,
-     "h": 2868
+     "h": 2883
     },
     "path": "/services/air-conditioning-service",
     "title": "AC tune-up"
@@ -186,47 +186,47 @@
   ],
   "mobileTop": "#ffffff",
   "mobileFull": {
-   "src": "/work/sequoia-air-co/mobile-full.webp?v=6e3f519e",
+   "src": "/work/sequoia-air-co/mobile-full.webp?v=7464d825",
    "w": 520,
    "h": 9000
   }
  },
  "the-hmong-inc": {
-  "hero": "/work/the-hmong-inc/hero.webp?v=38afd6eb",
-  "heroSm": "/work/the-hmong-inc/hero-sm.webp?v=28b104b7",
+  "hero": "/work/the-hmong-inc/hero.webp?v=8296ecf0",
+  "heroSm": "/work/the-hmong-inc/hero-sm.webp?v=f8ec24f9",
   "full": {
-   "src": "/work/the-hmong-inc/full.webp?v=6b1be9ca",
+   "src": "/work/the-hmong-inc/full.webp?v=b5989325",
    "w": 900,
-   "h": 5814
+   "h": 5941
   },
-  "mobile": "/work/the-hmong-inc/mobile.webp?v=2d7d913d",
+  "mobile": "/work/the-hmong-inc/mobile.webp?v=6050e943",
   "inner": [
    {
-    "src": "/work/the-hmong-inc/inner-1.webp?v=f8b2eb6b",
+    "src": "/work/the-hmong-inc/inner-1.webp?v=29d7f99f",
     "full": {
-     "src": "/work/the-hmong-inc/inner-1-full.webp?v=27c0561c",
+     "src": "/work/the-hmong-inc/inner-1-full.webp?v=997dd9d6",
      "w": 900,
-     "h": 2622
+     "h": 3369
     },
     "path": "/events",
     "title": "Events"
    },
    {
-    "src": "/work/the-hmong-inc/inner-2.webp?v=7101d324",
+    "src": "/work/the-hmong-inc/inner-2.webp?v=be6228c9",
     "full": {
-     "src": "/work/the-hmong-inc/inner-2-full.webp?v=f4b93ef5",
+     "src": "/work/the-hmong-inc/inner-2-full.webp?v=a90234d8",
      "w": 900,
-     "h": 1843
+     "h": 1982
     },
     "path": "/gallery",
     "title": "Gallery"
    },
    {
-    "src": "/work/the-hmong-inc/inner-3.webp?v=2c38aa63",
+    "src": "/work/the-hmong-inc/inner-3.webp?v=d8129fc1",
     "full": {
-     "src": "/work/the-hmong-inc/inner-3-full.webp?v=76c677e8",
+     "src": "/work/the-hmong-inc/inner-3-full.webp?v=4e2f9d2f",
      "w": 900,
-     "h": 4459
+     "h": 4179
     },
     "path": "/about",
     "title": "About & board"
@@ -234,45 +234,45 @@
   ],
   "mobileTop": "#b3123a",
   "mobileFull": {
-   "src": "/work/the-hmong-inc/mobile-full.webp?v=2c45ae46",
+   "src": "/work/the-hmong-inc/mobile-full.webp?v=e102cf50",
    "w": 520,
    "h": 9000
   }
  },
  "apex-films": {
-  "hero": "/work/apex-films/hero.webp?v=482e6932",
-  "heroSm": "/work/apex-films/hero-sm.webp?v=7373f6d5",
+  "hero": "/work/apex-films/hero.webp?v=ed5da35c",
+  "heroSm": "/work/apex-films/hero-sm.webp?v=8c406b32",
   "full": {
-   "src": "/work/apex-films/full.webp?v=5291f025",
+   "src": "/work/apex-films/full.webp?v=83dc0721",
    "w": 900,
-   "h": 3426
+   "h": 3690
   },
-  "mobile": "/work/apex-films/mobile.webp?v=71790d3c",
+  "mobile": "/work/apex-films/mobile.webp?v=47e7fca0",
   "inner": [
    {
-    "src": "/work/apex-films/inner-1.webp?v=f99f4fa2",
+    "src": "/work/apex-films/inner-1.webp?v=4b9526f4",
     "full": {
-     "src": "/work/apex-films/inner-1-full.webp?v=021c4985",
+     "src": "/work/apex-films/inner-1-full.webp?v=2ccb0633",
      "w": 900,
-     "h": 4087
+     "h": 4351
     },
     "path": "/services/ceramic-coatings",
     "title": "Ceramic coatings"
    },
    {
-    "src": "/work/apex-films/inner-2.webp?v=a86d5f4f",
+    "src": "/work/apex-films/inner-2.webp?v=bbfcc674",
     "full": {
-     "src": "/work/apex-films/inner-2-full.webp?v=bc0a80fc",
+     "src": "/work/apex-films/inner-2-full.webp?v=73f38e15",
      "w": 900,
-     "h": 2859
+     "h": 3123
     },
     "path": "/gallery",
     "title": "Gallery"
    },
    {
-    "src": "/work/apex-films/inner-3.webp?v=56eb38eb",
+    "src": "/work/apex-films/inner-3.webp?v=26db4cc3",
     "full": {
-     "src": "/work/apex-films/inner-3-full.webp?v=c29161e2",
+     "src": "/work/apex-films/inner-3-full.webp?v=add93a50",
      "w": 900,
      "h": 2432
     },
@@ -282,25 +282,25 @@
   ],
   "mobileTop": "#090909",
   "mobileFull": {
-   "src": "/work/apex-films/mobile-full.webp?v=1e89d52c",
+   "src": "/work/apex-films/mobile-full.webp?v=766db89c",
    "w": 520,
-   "h": 6200
+   "h": 9000
   }
  },
  "green-and-clean": {
-  "hero": "/work/green-and-clean/hero.webp?v=ae749fd7",
-  "heroSm": "/work/green-and-clean/hero-sm.webp?v=2fc014b8",
+  "hero": "/work/green-and-clean/hero.webp?v=fd174952",
+  "heroSm": "/work/green-and-clean/hero-sm.webp?v=b268f407",
   "full": {
-   "src": "/work/green-and-clean/full.webp?v=0dee6cd6",
+   "src": "/work/green-and-clean/full.webp?v=bd15d957",
    "w": 900,
    "h": 3568
   },
-  "mobile": "/work/green-and-clean/mobile.webp?v=836fc4d6",
+  "mobile": "/work/green-and-clean/mobile.webp?v=2e4661ef",
   "inner": [
    {
-    "src": "/work/green-and-clean/inner-1.webp?v=42ff5bba",
+    "src": "/work/green-and-clean/inner-1.webp?v=cc7081e8",
     "full": {
-     "src": "/work/green-and-clean/inner-1-full.webp?v=d0209b00",
+     "src": "/work/green-and-clean/inner-1-full.webp?v=866db317",
      "w": 900,
      "h": 6400
     },
@@ -308,9 +308,9 @@
     "title": "Projects"
    },
    {
-    "src": "/work/green-and-clean/inner-2.webp?v=6fb05e06",
+    "src": "/work/green-and-clean/inner-2.webp?v=06e444ce",
     "full": {
-     "src": "/work/green-and-clean/inner-2-full.webp?v=6d5a1ad6",
+     "src": "/work/green-and-clean/inner-2-full.webp?v=7997f8da",
      "w": 900,
      "h": 1648
     },
@@ -318,59 +318,59 @@
     "title": "About"
    },
    {
-    "src": "/work/green-and-clean/inner-3.webp?v=57f49652",
+    "src": "/work/green-and-clean/inner-3.webp?v=cf233b9b",
     "full": {
-     "src": "/work/green-and-clean/inner-3-full.webp?v=65795c02",
+     "src": "/work/green-and-clean/inner-3-full.webp?v=e135e8dd",
      "w": 900,
-     "h": 4489
+     "h": 4232
     },
     "path": "/general-construction",
     "title": "General contracting"
    }
   ],
-  "mobileTop": "#243b42",
+  "mobileTop": "#4c5a50",
   "mobileFull": {
-   "src": "/work/green-and-clean/mobile-full.webp?v=d38d1062",
+   "src": "/work/green-and-clean/mobile-full.webp?v=dc470929",
    "w": 520,
-   "h": 6200
+   "h": 9000
   }
  },
  "fresno-management-company": {
-  "hero": "/work/fresno-management-company/hero.webp?v=2364cd47",
-  "heroSm": "/work/fresno-management-company/hero-sm.webp?v=4322ddde",
+  "hero": "/work/fresno-management-company/hero.webp?v=796faf7c",
+  "heroSm": "/work/fresno-management-company/hero-sm.webp?v=951bc7fe",
   "full": {
-   "src": "/work/fresno-management-company/full.webp?v=8339e69d",
+   "src": "/work/fresno-management-company/full.webp?v=c2af9c1a",
    "w": 900,
-   "h": 3547
+   "h": 3681
   },
-  "mobile": "/work/fresno-management-company/mobile.webp?v=c78742a8",
+  "mobile": "/work/fresno-management-company/mobile.webp?v=6c26acc4",
   "inner": [
    {
-    "src": "/work/fresno-management-company/inner-1.webp?v=95fd9051",
+    "src": "/work/fresno-management-company/inner-1.webp?v=2c96720b",
     "full": {
-     "src": "/work/fresno-management-company/inner-1-full.webp?v=c82ca13d",
+     "src": "/work/fresno-management-company/inner-1-full.webp?v=074416b2",
      "w": 900,
-     "h": 3471
+     "h": 3882
     },
     "path": "/services",
     "title": "Services"
    },
    {
-    "src": "/work/fresno-management-company/inner-2.webp?v=68a84e13",
+    "src": "/work/fresno-management-company/inner-2.webp?v=16c30df5",
     "full": {
-     "src": "/work/fresno-management-company/inner-2-full.webp?v=0e5ddf13",
+     "src": "/work/fresno-management-company/inner-2-full.webp?v=727e82f7",
      "w": 900,
-     "h": 3105
+     "h": 3224
     },
     "path": "/residential-management",
     "title": "Residential"
    },
    {
-    "src": "/work/fresno-management-company/inner-3.webp?v=7d48bac5",
+    "src": "/work/fresno-management-company/inner-3.webp?v=7c5e1d91",
     "full": {
-     "src": "/work/fresno-management-company/inner-3-full.webp?v=8a92cadd",
+     "src": "/work/fresno-management-company/inner-3-full.webp?v=f5645916",
      "w": 900,
-     "h": 5159
+     "h": 5251
     },
     "path": "/commercial-management",
     "title": "Commercial"
@@ -378,7 +378,7 @@
   ],
   "mobileTop": "#f0f6fc",
   "mobileFull": {
-   "src": "/work/fresno-management-company/mobile-full.webp?v=ff04cd4d",
+   "src": "/work/fresno-management-company/mobile-full.webp?v=cf7dd4b9",
    "w": 520,
    "h": 9000
   }
@@ -892,68 +892,68 @@
   }
  },
  "tcd-tech": {
-  "hero": "/work/tcd-tech/hero.webp?v=76f1acb2",
-  "heroSm": "/work/tcd-tech/hero-sm.webp?v=dbd1e564",
+  "hero": "/work/tcd-tech/hero.webp?v=18eff92b",
+  "heroSm": "/work/tcd-tech/hero-sm.webp?v=68a2ae50",
   "full": {
-   "src": "/work/tcd-tech/full.webp?v=3bfa7842",
+   "src": "/work/tcd-tech/full.webp?v=0ba8c523",
    "w": 900,
    "h": 6351
   },
-  "mobile": "/work/tcd-tech/mobile.webp?v=8bd7d9a1",
+  "mobile": "/work/tcd-tech/mobile.webp?v=f9eb1196",
   "inner": [],
-  "mobileTop": "#2e2e2f",
+  "mobileTop": "#171e25",
   "mobileFull": {
-   "src": "/work/tcd-tech/mobile-full.webp?v=5030823e",
+   "src": "/work/tcd-tech/mobile-full.webp?v=d958c554",
    "w": 520,
    "h": 9000
   }
  },
  "darksigma": {
-  "hero": "/work/darksigma/hero.webp?v=9411d5b8",
-  "heroSm": "/work/darksigma/hero-sm.webp?v=98aa8464",
+  "hero": "/work/darksigma/hero.webp?v=b2b35104",
+  "heroSm": "/work/darksigma/hero-sm.webp?v=17b4f279",
   "full": {
-   "src": "/work/darksigma/full.webp?v=359d57ed",
+   "src": "/work/darksigma/full.webp?v=19c43c45",
    "w": 900,
-   "h": 3768
+   "h": 3675
   },
-  "mobile": "/work/darksigma/mobile.webp?v=8ca418d1",
+  "mobile": "/work/darksigma/mobile.webp?v=e0d4b325",
   "inner": [
    {
-    "src": "/work/darksigma/inner-1.webp?v=70de6aa0",
+    "src": "/work/darksigma/inner-1.webp?v=59892ffd",
     "full": {
-     "src": "/work/darksigma/inner-1-full.webp?v=d479f73b",
+     "src": "/work/darksigma/inner-1-full.webp?v=61c4eafd",
      "w": 900,
-     "h": 2241
+     "h": 4164
     },
-    "path": "/about/culture",
-    "title": "Culture"
+    "path": "/use-cases",
+    "title": "Use cases"
    },
    {
-    "src": "/work/darksigma/inner-2.webp?v=73380dfa",
+    "src": "/work/darksigma/inner-2.webp?v=34391973",
     "full": {
-     "src": "/work/darksigma/inner-2-full.webp?v=68d6bd55",
+     "src": "/work/darksigma/inner-2-full.webp?v=4c6a931d",
      "w": 900,
-     "h": 2779
+     "h": 2466
+    },
+    "path": "/how-it-works",
+    "title": "How it works"
+   },
+   {
+    "src": "/work/darksigma/inner-3.webp?v=1cf00b0e",
+    "full": {
+     "src": "/work/darksigma/inner-3-full.webp?v=cce47e0b",
+     "w": 900,
+     "h": 4806
     },
     "path": "/thesis",
     "title": "Thesis"
-   },
-   {
-    "src": "/work/darksigma/inner-3.webp?v=fab49ceb",
-    "full": {
-     "src": "/work/darksigma/inner-3-full.webp?v=63b43465",
-     "w": 900,
-     "h": 4008
-    },
-    "path": "/method",
-    "title": "Method"
    }
   ],
-  "mobileTop": "#1e1e1e",
+  "mobileTop": "#422e20",
   "mobileFull": {
-   "src": "/work/darksigma/mobile-full.webp?v=1ce05c14",
+   "src": "/work/darksigma/mobile-full.webp?v=e008999c",
    "w": 520,
-   "h": 9000
+   "h": 5093
   }
  },
  "high-throne-rentals": {
